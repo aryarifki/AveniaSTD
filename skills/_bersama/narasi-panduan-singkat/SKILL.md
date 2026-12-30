@@ -73,6 +73,25 @@ Contoh pemetaan janji ke isi dari video referensi pertama:
   mengatur setiap gerakannya.
 - CTA: ikuti akun untuk insight dan tips berikutnya.
 
+Contoh pemetaan video referensi kedua, bentuk tesis tanpa poin:
+
+- Hook tesis: editan yang terlihat mahal bukan karena banyaknya efek,
+  tetapi karena editornya tahu kapan harus membuat sesuatu bergerak
+  dan kapan harus membiarkannya diam.
+- Elaborasi satu: visual yang sederhana dengan komposisi yang tepat
+  bisa jauh lebih menarik daripada puluhan animasi yang berlebihan.
+- Elaborasi dua sekaligus simpulan: editing bukan tentang seberapa
+  banyak efek yang digunakan, tetapi seberapa kuat pesan yang bisa
+  disampaikan.
+- CTA: ikuti akun untuk insight dan tips berikutnya.
+
+Perhatikan bedanya dengan video pertama: tidak ada janji jumlah dan
+tidak ada poin bernomor. Satu tesis di hook, dua kalimat elaborasi
+yang mempertajam kontras sederhana lawan berlebihan, lalu simpulan
+mengulang kerangka bukan-X-tapi-Y dengan ukuran baru, kuatnya pesan.
+Seluruh isi tetap membayar janji hook, yaitu menjelaskan apa yang
+membuat editan terlihat mahal.
+
 ## Badan: poin bernomor jangan–lakukan–rasakan
 
 Untuk video panduan berpoin, tiap poin tiga langkah tetap:
