@@ -1,0 +1,9 @@
+artifacts/*
+!artifacts/README.md
+artifacts/_shared/
+*.mp4
+*.wav
+*.mp3
+__pycache__/
+.DS_Store
+.env

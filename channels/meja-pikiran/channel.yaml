@@ -1,0 +1,10 @@
+    # Meja Pikiran
+    slug: meja-pikiran
+    name: "Meja Pikiran"
+    vo_model: gemini-3.8-flash-lite-tts
+    vo_voice: Sulafat
+    intro: "ya, 8 detik mulai episode kedua"
+    watermark: "ya"
+    render: InstaBox utama, VM cadangan, engine raea terpin
+    fokus: ya, bersama Berkas Warga
+catatan: kurang verifikasi nomor untuk thumbnail kustom/Related/pin

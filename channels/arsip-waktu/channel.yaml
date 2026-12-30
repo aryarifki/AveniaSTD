@@ -1,0 +1,10 @@
+    # Arsip Waktu
+    slug: arsip-waktu
+    name: "Arsip Waktu"
+    vo_model: gemini-3.8-flash-lite-tts
+    vo_voice: Orus
+    intro: "ya, 8 detik mulai episode kedua"
+    watermark: "ya"
+    render: InstaBox utama, VM cadangan, engine raea terpin
+    suara: Orus bawaan (tidak ada pengecualian tercatat)
+catatan: kurang verifikasi nomor untuk thumbnail kustom/Related/pin

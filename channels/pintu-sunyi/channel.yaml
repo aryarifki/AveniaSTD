@@ -1,0 +1,9 @@
+# Pintu Sunyi
+slug: pintu-sunyi
+name: "Pintu Sunyi"
+vo_model: gemini-3.8-flash-lite-tts
+vo_voice: Algieba
+intro: "ya, 8 detik mulai episode kedua"
+watermark: "ya"
+render: InstaBox utama, VM cadangan, engine raea terpin
+catatan: verifikasi nomor dinyatakan sudah dilakukan Adryan 2026-12-29

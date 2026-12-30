@@ -1,0 +1,10 @@
+    # Anatomi Pasar
+    slug: anatomi-pasar
+    name: "Anatomi Pasar"
+    vo_model: gemini-3.8-flash-lite-tts
+    vo_voice: Rasalgethi
+    intro: "ya, 8 detik mulai episode kedua"
+    watermark: "ya"
+    render: InstaBox utama, VM cadangan, engine raea terpin
+    suara_terkunci: Rasalgethi
+catatan: kurang verifikasi nomor untuk thumbnail kustom/Related/pin

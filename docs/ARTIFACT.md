@@ -1,0 +1,52 @@
+# Kontrak Artifact
+
+Dibawa dari Vexy/Wealthnest (terkunci 2026-12-11), engine kini `raea`.
+
+## Struktur
+
+```
+artifacts/
+├── _shared/                  # cache lintas-episode, TIDAK di-commit
+└── <kanal>/
+    └── <ep-id>_<slug>/
+        ├── manifest.json     # pusat kebenaran episode
+        ├── 00_plan/          # RESEARCH.md, SCRIPT.md, TIMELINE.json, scene-spec.json
+        ├── 01_audio/         # takes/, VO.wav, WORDS.tsv, mix.wav
+        ├── 02_assets/        # gambar/video, STYLE_LOCK
+        ├── 03_chunks/        # chunk render raea + json per chunk
+        ├── 04_qc/            # contact sheet, QC_REPORT.md, hasil preflight
+        └── 05_publish/       # master final, thumbnail, metadata, signoff.json
+```
+
+## Aturan
+
+- Tahap N hanya membaca tahap < N dan menulis ke foldernya sendiri.
+- Penulisan atomik (tulis temp, rename). `05_publish` immutable,
+  revisi membuat sub-versi (v2/, v3/), tidak menimpa.
+- Artifacts di-gitignore kecuali README; `_shared/` tidak di-commit.
+- Prune intermediate episode yang sudah terbit minimal 14 hari;
+  master, aset, dan arsip tidak pernah auto-hapus.
+- Sesudah terbit: master, VO, mix, gambar, manifest arsip dingin ke Drive.
+
+## Kontrak manifest.json
+
+- `channel`, `episode`, `slug`, `title`.
+- `master_spec`: width/height/fps/codec/profile/audio_sr. `timescale`
+  hanya catatan profil (`timescale_note`), bukan gerbang gabung.
+- `timeline`: `{path, sha256}` menunjuk `00_plan/TIMELINE.json`;
+  isi timeline tidak disalin ke manifest.
+- `scene_spec`: `{path, sha256}` menunjuk scene spec yang lulus preflight.
+- `audio`: path VO/mix + sha256 + durasi.
+- `chunks[]`: id, engine (`raea`), start/end, expected_frames, path,
+  input_hash, output_sha256, status. `tools/gabung.py` membaca urutan
+  dari manifest, bukan glob, dan memverifikasi output_sha256 sebelum
+  stream-copy.
+- `qc_gates`: status tiap gerbang + nilai ukur; tanpa lulus diam-diam
+  (lulus terukur / gagal dengan pengecualian tertulis / tidak terbukti /
+  N/A tertulis).
+- `assets[]`: registri lisensi per berkas: path, source, license.
+- `beban_biaya`: waktu mulai-selesai per tahap dicatat saat tahap
+  berjalan, biaya per video (kredit, jumlah generate, lisensi aset).
+- `publish`: URL per permukaan (IG, FB, YouTube, TikTok) sesudah terbit.
+
+Buat dan validasi dengan `tools/manifest.py`.
