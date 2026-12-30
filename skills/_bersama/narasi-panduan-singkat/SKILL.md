@@ -34,6 +34,29 @@ identitas tiap kanal AveniaSTD, bukan meniru kreator referensi.
    sesudahnya adalah pembuktian satu kalimat itu. Bentuk ini untuk
    video pendapat/prinsip tanpa daftar poin.
 
+## Janji hook dibayar isi
+
+Kalimat hook adalah janji yang harus dibayar seluruh isi video.
+Contoh polanya dari video referensi: hook menjanjikan rahasia membuat
+animasi motion graphic tidak kaku, lalu isi video menjelaskan satu
+per satu apa saja yang membuat animasi tidak kaku, dan simpulan
+menjawab janji itu. Tidak ada poin yang melenceng dari janji hook.
+
+- Tulis janji hook sebagai satu pertanyaan yang harus dijawab video:
+  "apa saja yang membuat X tidak Y?" Setiap poin badan adalah satu
+  jawaban atas pertanyaan itu.
+- Poin yang tidak menjawab janji hook dibuang, sebagus apa pun
+  poinnya. Poin bagus yang melenceng adalah bahan video berikutnya.
+- Urutan poin adalah urutan jawaban: dari penyebab paling mendasar
+  sampai yang paling terasa, sehingga penonton merasa janjinya
+  dibayar bertahap, bukan ditunda ke akhir.
+- Simpulan kembali ke kata-kata hook: hasil akhir yang dijanjikan di
+  kalimat pertama disebut lagi sebagai keadaan yang sekarang bisa
+  dicapai penonton. Lingkaran janji tertutup.
+- Uji naskah: baca hook dan simpulan saja, keduanya harus terasa
+  satu pasangan janji dan pembayaran. Baca hook dan tiap poin, tiap
+  poin harus terdengar sebagai jawaban, bukan topik baru.
+
 ## Badan: poin bernomor jangan–lakukan–rasakan
 
 Untuk video panduan berpoin, tiap poin tiga langkah tetap:
