@@ -8,8 +8,12 @@ penghapusan adalah langkah paling akhir.
 
 Yang dibawa dari sistem lama hanya dua: **cara menangani artifact** dan
 **QC preflight** (ditulis ulang melawan scene spec RAEA). Aturan produksi
-terkunci masuk sebagai data konfigurasi. Sisanya mulai dari awal: 62 gaya
-Vexy dan kit Remotion tidak dibawa, gaya baru lahir dari pilot yang lulus.
+terkunci masuk sebagai data konfigurasi. Sisanya mulai dari awal. **Gaya
+semua kanal dirombak total besar-besaran** atas keputusan Adryan 30 Desember
+2026: Format 1/2/4 Jaritangan dan 62 gaya Vexy gugur sebagai sistem aktif,
+tidak dibawa dan tidak jadi templat. `channels/<kanal>/styles/` mulai
+kosong; gaya baru hanya masuk sesudah pilot lulus vonis mata Adryan,
+menunggu sistem gaya baru dari Adryan.
 
 Delapan kanal: Jaritangan, enam niche Vexy (Berkas Warga, Mesin Bantu,
 Meja Pikiran, Anatomi Pasar, Pintu Sunyi, Arsip Waktu), dan Format 3
@@ -23,7 +27,7 @@ AveniaSTD/
 │   └── <kanal>/
 │       ├── channel.yaml # identitas kanal + aturan khas
 │       ├── accounts/    # per akun platform, hanya config terbit
-│       ├── styles/      # per gaya kanal ini, lahir dari pilot lulus
+│       ├── styles/      # gaya dirombak total; kosong, gaya baru sesudah pilot lulus vonis mata
 │       └── episodes/    # penunjuk ke artifacts/<kanal>/
 ├── kit/                 # primitif adegan RAEA bersama lintas kanal
 ├── scenes/contoh/       # scene spec contoh + adegan raea contoh

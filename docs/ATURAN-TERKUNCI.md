@@ -73,9 +73,12 @@ Anatomi Pasar, Pintu Sunyi, Arsip Waktu, Format 3.
 
 ## Khas kanal
 
-- Jaritangan: kanal psikologi uang, logo sidik jari. Format 1 Maskot /
-  2 Kinetik / 4 Infografis Data Dinamis; sebelum produksi tanya format
-  dan rekomendasikan satu, keputusan Adryan. Pra-produksi Gemini web/app
+- Jaritangan: kanal psikologi uang, logo sidik jari. Gaya semua kanal
+  dirombak total besar-besaran atas keputusan Adryan 30 Desember 2026:
+  Format 1 Maskot / 2 Kinetik / 4 Infografis Data Dinamis dan 62 gaya
+  Vexy adalah warisan lama yang gugur, bukan sistem aktif dan bukan
+  templat; sistem gaya baru menunggu Adryan, gaya baru masuk hanya
+  sesudah pilot lulus vonis matanya. Pra-produksi Gemini web/app
   kecuali Adryan memerintahkan GRIM menulis langsung; wajib jangkar
   terverifikasi, sisanya PERLU VERIFIKASI GRIM.
 - Berkas Warga: membahas masalah dan alur hukum penyelidikan sampai

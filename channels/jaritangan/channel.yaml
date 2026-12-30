@@ -8,6 +8,6 @@ watermark: "ya"
 render: InstaBox utama, VM cadangan, engine raea terpin
 kanal: psikologi uang
 logo: sidik jari
-format: [format1-maskot, format2-kinetik, format4-infografis]
-aturan_format: sebelum produksi tanya format dan rekomendasikan satu, keputusan Adryan
+gaya: []  # dirombak total 30 Des 2026; Format 1/2/4 warisan lama yang gugur, bukan sistem aktif
+aturan_gaya: sistem gaya baru menunggu Adryan; gaya baru masuk hanya sesudah pilot lulus vonis matanya
 praproduksi: Gemini web/app kecuali Adryan memerintahkan GRIM menulis langsung
