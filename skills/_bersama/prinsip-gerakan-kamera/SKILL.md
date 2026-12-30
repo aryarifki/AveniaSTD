@@ -114,7 +114,7 @@ untuk momen realisasi saja.
 ### 12. Drone reveal, terbang tinggi membuka pemandangan
 
 Kamera naik dan mundur jauh sampai lanskap penuh terbuka, subjek
-jadi titik kecil. Rasa: skala dunia, penutup besar.
+jadi titik kecil. Rasa: skala dunia, penutup besar, janji seri.
 RAEA: crane yang diteruskan sampai frame penuh lanskap, subjek
 tetap terbaca sebagai titik fokus. Cocok penutup episode panjang
 dan pembuka yang langsung menunjukkan dunia.

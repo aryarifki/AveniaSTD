@@ -151,3 +151,10 @@ Adryan.
 
 Dokumen ini dipertahankan sebagai riwayat keputusan; nama kanal dan
 aturan lama di dalamnya adalah catatan sejarah, bukan aturan aktif.
+
+Koreksi Adryan 31 Desember 2026 00.11 WIB: enam skill sebelum tiga
+skill workflow (poster-editorial-kinetik, gerak-hemat,
+narasi-panduan-singkat, bedah-video-referensi,
+animasi-karakter-bergerak, prinsip-gerakan-kamera) tidak boleh diubah
+sama sekali, di repo maupun salinan global. Rujukan lama di dalamnya,
+bila ada, adalah sisa yang disengaja atas perintah itu.
