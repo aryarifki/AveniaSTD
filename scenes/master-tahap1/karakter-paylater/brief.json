@@ -9,16 +9,16 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration_s": 30,
-    "frames": 900,
+    "duration_s": 21,
+    "frames": 630,
     "audio_sample_rate": 48000,
-    "audio_samples": 1440000
+    "audio_samples": 1008000
   },
   "segments": [
     {
       "id": "s1",
-      "start_s": 0,
-      "end_s": 5,
+      "start_s": 0.0,
+      "end_s": 3.5,
       "narration": "Paylater terasa seperti uang tambahan.",
       "keyword": "tambahan",
       "motion_principles": [
@@ -30,8 +30,8 @@
     },
     {
       "id": "s2",
-      "start_s": 5,
-      "end_s": 10,
+      "start_s": 3.5,
+      "end_s": 7.0,
       "narration": "Padahal itu gajimu bulan depan.",
       "keyword": "depan",
       "motion_principles": [
@@ -42,8 +42,8 @@
     },
     {
       "id": "s3",
-      "start_s": 10,
-      "end_s": 15,
+      "start_s": 7.0,
+      "end_s": 10.5,
       "narration": "Sekali klik, tagihannya datang belakangan.",
       "keyword": "belakangan",
       "motion_principles": [
@@ -54,8 +54,8 @@
     },
     {
       "id": "s4",
-      "start_s": 15,
-      "end_s": 20,
+      "start_s": 10.5,
+      "end_s": 14.0,
       "narration": "Cek dulu total bayarnya, bukan cicilannya.",
       "keyword": "total",
       "motion_principles": [
@@ -66,8 +66,8 @@
     },
     {
       "id": "s5",
-      "start_s": 20,
-      "end_s": 25,
+      "start_s": 14.0,
+      "end_s": 17.5,
       "narration": "Kalau ragu, tunda sampai besok pagi.",
       "keyword": "besok",
       "motion_principles": [
@@ -78,8 +78,8 @@
     },
     {
       "id": "s6",
-      "start_s": 25,
-      "end_s": 30,
+      "start_s": 17.5,
+      "end_s": 21.0,
       "narration": "Utang yang sadar lebih ringan dijaga.",
       "keyword": "sadar",
       "motion_principles": [

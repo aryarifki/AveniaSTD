@@ -100,3 +100,18 @@ telinga Adryan, bukan klaim mesin.
   serangan pribadi Format3 ke naskah.
 - Time-stretch, sambungan di tengah kata, jeda tanpa hitungan
   sampel, alignment dari VO mentah dipakai untuk VO final.
+
+## Jalur generate VO jaritangan
+
+Jalur VO disamakan dengan Jaritangan Studio atas perintah Adryan
+31 Desember 2026: alat `tools/vo-gemini.py`, Gemini TTS REST, model
+utama `gemini-3.8-flash-tts` dengan fallback
+`gemini-2.5-flash-preview-tts` lalu `gemini-3.1-flash-tts-preview`,
+suara Orus, WAV 24 kHz mono 16-bit, gaya pengarahan narator edukasi
+keuangan dibungkus blok DIRECTOR'S NOTES terpisah dari TRANSCRIPT.
+API key dari env `GEMINI_API_KEY` atau ekstraksi programatis
+`~/telegram_bot.py`; key tidak pernah dicetak, ditulis, atau
+dilaporkan. Cek kewajaran durasi wajib: durasi jauh di atas perkiraan
+jumlah kata berarti teks gaya mungkin ikut terbaca, periksa ASR dan
+generate ulang dengan model fallback yang patuh gaya. Alignment kata
+whisper.cpp dari VO final untuk caption.
