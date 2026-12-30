@@ -29,6 +29,7 @@ AveniaSTD/
 │       ├── accounts/    # per akun platform, hanya config terbit
 │       ├── styles/      # gaya dirombak total; kosong, gaya baru sesudah pilot lulus vonis mata
 │       └── episodes/    # penunjuk ke artifacts/<kanal>/
+├── skills/_bersama/     # skill lintas kanal: poster-editorial-kinetik, gerak-hemat
 ├── kit/                 # primitif adegan RAEA bersama lintas kanal
 ├── scenes/contoh/       # scene spec contoh + adegan raea contoh
 ├── workflow/            # pipa 01-07, satu README per tahap
