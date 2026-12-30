@@ -5,6 +5,7 @@ Ditulis ulang dari daftar periksa Wealthnest + Vexy (docs/PREFLIGHT.md),
 melawan scene spec JSON, bukan props Remotion / HTML HyperFrames.
 
 Pakai: python3 tools/preflight.py <scene-spec.json>
+       python3 tools/preflight.py <brief.json>   (brief terukur, ada kunci "spec")
 Status per pemeriksaan: LULUS / GAGAL / TIDAK BISA DIPERIKSA.
 Kode keluar: 0 = tidak ada GAGAL, 1 = ada GAGAL, 2 = masukan tidak terbaca.
 """
@@ -39,13 +40,92 @@ def teks_layar(spec):
             if el.get("type") == "text":
                 yield seg.get("id", "?"), el
 
+def periksa_brief(brief):
+    """Brief terukur (workflow/01-riset-naskah/BRIEF-TERUKUR.md):
+    angka persis yang bisa diaudit mesin sebelum render."""
+    for kunci in ("channel", "account", "style", "hook_promise"):
+        if not str(brief.get(kunci, "")).strip():
+            gagal("BRIEF-IDENTITAS", f"{kunci} kosong")
+    if not any(k == "BRIEF-IDENTITAS" for _, k, _ in hasil):
+        lulus("BRIEF-IDENTITAS", "kanal/akun/gaya/janji hook terisi")
+
+    spec = brief.get("spec") or {}
+    durasi, fps = spec.get("duration_s"), spec.get("fps")
+    sr = spec.get("audio_sample_rate")
+    if not all(isinstance(v, (int, float)) and v > 0 for v in (durasi, fps)):
+        gagal("BRIEF-FRAME", f"duration_s/fps tidak sah: {durasi}/{fps}")
+    elif spec.get("frames") == durasi * fps:
+        lulus("BRIEF-FRAME", f"{durasi} dtk x {fps} fps = tepat {spec['frames']} frame")
+    else:
+        gagal("BRIEF-FRAME", f"frames={spec.get('frames')} bukan {durasi}*{fps}={durasi * fps}")
+    if not isinstance(sr, (int, float)) or not sr or not isinstance(durasi, (int, float)):
+        takbisa("BRIEF-SAMPEL", "audio_sample_rate/duration_s tidak ada")
+    elif spec.get("audio_samples") == durasi * sr:
+        lulus("BRIEF-SAMPEL", f"{durasi} dtk x {sr} Hz = tepat {spec['audio_samples']} sampel")
+    else:
+        gagal("BRIEF-SAMPEL", f"audio_samples={spec.get('audio_samples')} bukan {durasi}*{sr}={durasi * sr}")
+    if spec.get("width") and spec.get("height"):
+        lulus("BRIEF-RESOLUSI", f"{spec['width']}x{spec['height']}")
+    else:
+        gagal("BRIEF-RESOLUSI", "width/height tidak ada")
+
+    segs = brief.get("segments") or []
+    masalah = []
+    if not segs:
+        masalah.append("segments kosong")
+    else:
+        if segs[0].get("start_s") != 0:
+            masalah.append(f"segmen pertama mulai {segs[0].get('start_s')}, bukan 0")
+        for a, b in zip(segs, segs[1:]):
+            if a.get("end_s") != b.get("start_s"):
+                masalah.append(f"celah/tumpang tindih {a.get('id')} akhir {a.get('end_s')} -> {b.get('id')} mulai {b.get('start_s')}")
+        if isinstance(durasi, (int, float)) and segs[-1].get("end_s") != durasi:
+            masalah.append(f"segmen terakhir akhir {segs[-1].get('end_s')}, bukan durasi {durasi}")
+        for s in segs:
+            if not (isinstance(s.get("start_s"), (int, float)) and isinstance(s.get("end_s"), (int, float))
+                    and s["end_s"] > s["start_s"]):
+                masalah.append(f"{s.get('id')}: rentang waktu tidak sah")
+    if masalah: gagal("BRIEF-SEGMEN", "; ".join(masalah))
+    else: lulus("BRIEF-SEGMEN", f"{len(segs)} segmen berurutan menutup 0-{durasi} dtk")
+
+    tanpa_kata = [s.get("id", "?") for s in segs if not str(s.get("keyword", "")).strip()]
+    if tanpa_kata: gagal("BRIEF-KATA-KUNCI", f"segmen tanpa kata kunci: {tanpa_kata}")
+    else: lulus("BRIEF-KATA-KUNCI", "kata kunci terisi tiap segmen")
+    tanpa_prinsip = [s.get("id", "?") for s in segs if not s.get("motion_principles")]
+    if tanpa_prinsip: gagal("BRIEF-PRINSIP", f"segmen tanpa prinsip gerak: {tanpa_prinsip}")
+    else: lulus("BRIEF-PRINSIP", "prinsip gerak disebut tiap segmen")
+    tanpa_narasi = [s.get("id", "?") for s in segs if not str(s.get("narration", "")).strip()]
+    if tanpa_narasi: gagal("BRIEF-NARASI", f"segmen tanpa kalimat narasi: {tanpa_narasi}")
+    else: lulus("BRIEF-NARASI", "kalimat narasi terisi tiap segmen")
+
+    if brief.get("forbidden"):
+        lulus("BRIEF-LARANGAN", f"{len(brief['forbidden'])} larangan eksplisit")
+    else:
+        gagal("BRIEF-LARANGAN", "forbidden kosong, brief wajib menyebut larangan")
+    aset = brief.get("assets")
+    if aset is None:
+        takbisa("BRIEF-ASET", "assets tidak ada di brief")
+    else:
+        buruk = [a.get("path", "?") for a in aset
+                 if not str(a.get("source", "")).strip() or not str(a.get("license", "")).strip()]
+        if buruk: gagal("BRIEF-ASET", f"aset tanpa source/license: {buruk}")
+        else: lulus("BRIEF-ASET", f"{len(aset)} aset berlisensi tercatat")
+
 def main():
     if len(sys.argv) != 2:
-        print("pakai: preflight.py <scene-spec.json>"); return 2
+        print("pakai: preflight.py <scene-spec.json|brief.json>"); return 2
     try:
         spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     except Exception as e:
         print(f"TIDAK BISA DIPERIKSA MASUKAN: {e}"); return 2
+
+    if "spec" in spec:  # brief terukur, bukan scene spec
+        periksa_brief(spec)
+        for status, kode, pesan in hasil:
+            print(f"{status} {kode}: {pesan}")
+        n_gagal = sum(1 for s, _, _ in hasil if s == "GAGAL")
+        print(f"--- {len(hasil)} pemeriksaan brief, {n_gagal} GAGAL")
+        return 1 if n_gagal else 0
 
     segs = spec.get("segments")
     if not segs:

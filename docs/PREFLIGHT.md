@@ -36,3 +36,38 @@ Dari Vexy:
 
 Belum diotomatiskan (tetap manual/sampel): lebar tinta font nyata per
 font kanal, dominansi ilustrasi yang terasa, audit mata frame sampel.
+
+## Brief terukur (sebelum render)
+
+Prinsip diadaptasi dari format brief terukur code2video-nano
+(Apache 2.0). Tiap episode punya `00_plan/brief.json` pendamping
+`BRIEF.md` (templat `workflow/01-riset-naskah/BRIEF-TERUKUR.md`),
+diaudit alat yang sama:
+
+`python3 tools/preflight.py artifacts/<kanal>/<ep>/00_plan/brief.json`
+
+- BRIEF-IDENTITAS: kanal, akun, gaya, janji hook terisi.
+- BRIEF-FRAME: frames tepat durasi x fps. BRIEF-SAMPEL: audio_samples
+  tepat durasi x sample rate. BRIEF-RESOLUSI: width/height ada.
+- BRIEF-SEGMEN: segmen berurutan tanpa celah/tumpang tindih, mulai 0,
+  berakhir tepat di durasi target.
+- BRIEF-KATA-KUNCI / BRIEF-PRINSIP / BRIEF-NARASI: tiap segmen punya
+  kata kunci, prinsip gerak yang disebut namanya, kalimat narasi.
+- BRIEF-LARANGAN: larangan eksplisit tidak kosong.
+  BRIEF-ASET: aset berlisensi tercatat.
+
+Contoh: `scenes/contoh/brief.json` (lulus) dan
+`scenes/contoh/brief-cacat.json` (wajib gagal).
+
+## Gerbang angka QC (sesudah render)
+
+`python3 tools/qc-angka.py <master> 00_plan/brief.json --out-dir 04_qc/keyframes`
+
+Memeriksa master lawan brief dengan ffprobe/ffmpeg: QC-RESOLUSI,
+QC-FPS, QC-FRAME (jumlah frame persis), QC-DURASI, QC-SAMPLE-RATE,
+QC-SAMPEL (jumlah sampel per kanal, toleransi dari
+`verification.toleransi_sampel`, bawaan 2048 untuk padding AAC),
+QC-PEAK dan QC-RMS (batas dB dari `verification` brief), dan
+QC-KEYFRAME mengekstrak keyframe tengah tiap segmen untuk audit mata.
+Status dan kode keluar sama seperti preflight. Gerbang ini menambah,
+bukan mengganti, freezedetect dan sweep frame QC pasca-render.
