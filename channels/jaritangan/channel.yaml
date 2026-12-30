@@ -6,4 +6,8 @@ profil_narasi: "psikologi uang, orang kedua, hangat dan menusuk pelan, contoh do
 vo_voice: "Orus (Gemini TTS), diputuskan Adryan 31 Des 2026 00.18 WIB memakai suara jaritangan sebelumnya"
 gaya: [karakter, poster-kinetik, infografis-data]  # pilot tahap 1 LULUS vonis mata Adryan 30 Des 2026 23.44 WIB
 aturan_gaya: gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan; antrean perkaya custom font berlisensi tercatat dan animasi transisi antar beat
-vo_jalur: "tools/vo-gemini.py, Gemini TTS REST jalur Jaritangan Studio, model gemini-3.8-flash-tts fallback gemini-2.5-flash-preview-tts dan gemini-3.1-flash-tts-preview, WAV 24kHz mono 16-bit, key env GEMINI_API_KEY atau ekstraksi programatis ~/telegram_bot.py, key tidak pernah dicetak"
+vo_jalur: "tools/vo-gemini.py, Gemini TTS REST jalur Jaritangan Studio, WAV 24kHz mono 16-bit, key env GEMINI_API_KEY atau ekstraksi programatis ~/telegram_bot.py, key tidak pernah dicetak"
+vo_model_wajib: "gemini-3.8-flash-tts suara Orus; dilarang diam-diam ganti model fallback karena mengubah karakter, ekspresi, kecepatan; model utama gagal atau membaca teks gaya berarti take GAGAL, laporkan dan minta vonis Adryan; model penghasil VO dicatat di VO-STATUS dan manifest"
+vo_kecepatan_target: "125-140 kata per menit dari durasi total, jeda antar kalimat sekitar 0,85-1,00 detik, hasil audit 31 Des 2026 lawan VO studio Dana Pinjol dan Dividen 130-133 kpm jeda 0,90-0,93 dtk"
+vo_sinkronisasi: "batas beat dari alignment kata sebenarnya, pembagian durasi sama rata dilarang, kata kunci tampil selaras ucapan toleransi maksimal 3 frame"
+caption: "caption karaoke/kalimat berjalan dibakar ke video dilarang kecuali Adryan memintanya untuk episode itu; alignment hanya alat sinkronisasi beat"

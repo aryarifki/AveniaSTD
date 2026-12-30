@@ -29,12 +29,20 @@ dibuktikan pilot bila menyangkut gaya.
   tidak naik naskah. Data contoh ilustrasi dilabeli sebagai contoh.
 - **Teks layar hanya teks penonton**: label beat, segmen, nomor
   internal, dan istilah produksi dilarang tampil di frame.
+- **VO Jaritangan sama dengan studio**: suara Orus model
+  `gemini-3.8-flash-tts`, kecepatan 125-140 kata per menit, jeda
+  antar kalimat sekitar 0,85-1,00 detik. Dilarang diam-diam ganti
+  model fallback; model utama gagal berarti take gagal dan vonis
+  Adryan diminta. Beat visual mengikuti alignment kata sebenarnya,
+  toleransi kata kunci maksimal 3 frame.
+- **Tanpa caption bakar**: caption karaoke atau kalimat berjalan
+  dibakar ke video dilarang kecuali Adryan memintanya untuk episode
+  itu.
 
 ## Belum diputuskan
 
-- Suara VO Jaritangan dan Format 3: belum dipilih, menunggu
-  vonis Adryan. Model dan layanan VO dipilih bersama suara itu,
-  dengan persetujuan biaya bila berbayar.
+- Suara VO Format 3: belum dipilih, menunggu vonis Adryan.
+  Suara Jaritangan sudah diputuskan Orus 31 Desember 2026.
 - Custom font dan animasi transisi tiga gaya resmi Jaritangan:
   antrean perkaya, dirancang dan dipilotkan sebelum jadi aturan.
 - Gaya resmi Format 3: belum ada, lahir lewat pilot bervonis.
