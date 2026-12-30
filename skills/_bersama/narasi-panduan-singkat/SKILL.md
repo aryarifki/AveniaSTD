@@ -92,6 +92,28 @@ mengulang kerangka bukan-X-tapi-Y dengan ukuran baru, kuatnya pesan.
 Seluruh isi tetap membayar janji hook, yaitu menjelaskan apa yang
 membuat editan terlihat mahal.
 
+## Sebelum membagi beat: perubahan penonton
+
+- Tulis dulu satu kalimat tentang perubahan yang dialami penonton
+  dari awal sampai akhir video: dari belum tahu atau salah sangka
+  menjadi paham, yakin, atau ingin bertindak. Kalimat ini bukan
+  hook dan tidak diucapkan; ia alat ukur untuk menilai tiap poin.
+  Poin yang tidak menggerakkan penonton ke arah perubahan itu
+  dibuang, sama seperti poin yang melenceng dari janji hook.
+- Bedakan dua pekerjaan yang sering tertukar: teks menyatakan,
+  gambar membuat penonton mengalami. Narasi dan kata kunci poster
+  menyatakan gagasannya dengan jelas; visual dan gerak menunjukkan
+  peristiwa, perbandingan, atau akibatnya supaya penonton
+  merasakannya sendiri. Beat yang hanya menampilkan teks yang sama
+  dengan yang diucapkan, tanpa peristiwa visual, adalah beat lemah
+  kecuali beat diam yang memang disengaja.
+- Pisahkan fakta dan konsep sejak naskah: angka, nama, dan klaim
+  yang dinyatakan sebagai fakta wajib berjangkar terverifikasi,
+  sedangkan gambaran kiasan atau contoh rekaan ditandai sebagai
+  konsep di catatan produksi dan tidak dibacakan seolah kejadian
+  nyata. Tangkapan layar atau dokumen asli dipakai sebagai bukti
+  bila memang membuktikan, bukan jadi wadah semua poin.
+
 ## Badan: poin bernomor jangan–lakukan–rasakan
 
 Untuk video panduan berpoin, tiap poin tiga langkah tetap:
@@ -168,3 +190,14 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
 - Simpulan berbentuk bukan-X-tapi-Y, CTA satu dan berupa janji seri.
 - Total kata sesuai target durasi pada tempo ±2 kata per detik,
   sudah termasuk tambahan jeda VO universal.
+- Satu kalimat perubahan penonton tertulis sebelum beat dibagi;
+  tiap poin menggerakkan penonton ke arah perubahan itu.
+- Tiap beat jelas pembagian kerjanya: teks menyatakan, gambar
+  membuat mengalami. Fakta berjangkar, konsep ditandai konsep.
+
+---
+
+Sebagian prinsip pengarahan di skill ini diadaptasi dengan parafrase
+dari skill openmotion-director, proyek OpenMotion
+(github.com/nexu-io/openmotion), lisensi Apache 2.0. Mesin dan alat
+OpenMotion tidak dipakai; implementasi tetap RAEA murni.

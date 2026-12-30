@@ -113,6 +113,48 @@ dipakai untuk topik lain.
 - Durasi gerak masuk singkat dan tegas; yang lama adalah diamnya,
   bukan geraknya.
 
+## Prinsip pengarahan gerak
+
+- **Konsistensi lintas beat**: subjek, benda jangkar, dan elemen yang
+  muncul di beberapa beat mempertahankan identitasnya, bentuk, warna,
+  skala relatif, dan arah cahaya yang sama. Beat baru meneruskan
+  keadaan akhir beat sebelumnya atau memutusnya dengan sengaja dan
+  terbaca sebagai keputusan, bukan lompatan yang membingungkan.
+  Elemen yang berubah peran, misalnya lingkaran menyusut jadi titik,
+  berubah di depan mata penonton, tidak berganti diam-diam.
+- **Tangga keputusan bahan**: urutkan cara membuat tiap elemen dari
+  yang paling bisa dikendalikan. Pertama pakai ulang aset kita yang
+  sudah berlisensi tercatat. Kedua gambar dengan kode native RAEA,
+  teks, bentuk, diagram, kamera, dan gerak lapisan selalu kode.
+  Ketiga gambar diam hasil generate yang digerakkan kode native.
+  Terakhir, hanya bila tiga cara di atas tidak sanggup, klip generate,
+  dan itu pun lewat gerbang persetujuan biaya Adryan. Generate tidak
+  pernah menggantikan struktur gerak yang sudah dirancang; ia hanya
+  mengisi bagian yang kode tidak bisa buat, misalnya foto subjek.
+- **Relasi suara dan gambar**: suara ikut bercerita, bukan tempelan.
+  Titik jangkar suara, onset kata kunci, jeda VO, bunyi masuk elemen,
+  dirancang bersama beat-nya dan diperiksa dari dua arah, dari gambar
+  ke suara dan suara ke gambar. Backsound mengikuti bab dan emosi
+  beat; SFX menandai peristiwa gerak yang benar terjadi di layar.
+- **Perubahan yang terbaca**: tiap beat penting dirumuskan sebagai
+  perubahan keadaan yang menghasilkan pemahaman atau rasa tertentu.
+  Kalau beat hanya memindah, memperbesar, dan memudarkan elemen tanpa
+  menunjukkan hubungan baru, beat itu penataan ulang, bukan gerak
+  yang bercerita, dan harus dirancang ulang.
+- **Uji risiko terbesar dulu**: sebelum render penuh, buat sampel
+  pendek yang memuat gerak paling berisiko beserta konteks beat
+  sebelum dan sesudahnya, termasuk serah terima antar-beat. Sampel
+  yang membongkar masalah struktur diperbaiki di susunannya, bukan
+  dipoles easing-nya. Sesudah render, periksa dari yang besar ke
+  kecil: ungkapan dan struktur, lalu ritme, terakhir detail gerak.
+  Berhenti saat sudah memenuhi brief, jangan menambah efek tanpa
+  henti.
+- **Jangan dipaksa templat**: tidak ada kuota jumlah beat, durasi per
+  beat, atau kewajiban transisi. Diam, potong keras, dan perubahan
+  bentuk menerus semuanya sah bila isinya menuntut. Keseragaman yang
+  dijaga adalah identitas kanal dan logika geraknya, bukan kecepatan
+  dan easing yang sama untuk semua benda.
+
 ## Larangan
 
 - Gerak linear monoton, gerak serentak berkelompok tanpa jeda,
@@ -134,3 +176,14 @@ dipakai untuk topik lain.
 - Tiap beat punya masa diam sesudah gerak, dan ada minimal satu beat
   diam yang ditahan.
 - Tepat satu gerak utama per beat; onset gerak menempel onset kata VO.
+- Subjek dan elemen jangkar konsisten identitasnya lintas beat;
+  bahan tiap elemen mengikuti tangga keputusan, kode native dulu.
+- Titik jangkar suara dan gambar dirancang bersama dan diperiksa
+  dua arah.
+
+---
+
+Sebagian prinsip pengarahan di skill ini diadaptasi dengan parafrase
+dari skill openmotion-director, proyek OpenMotion
+(github.com/nexu-io/openmotion), lisensi Apache 2.0. Mesin dan alat
+OpenMotion tidak dipakai; implementasi tetap RAEA murni.
