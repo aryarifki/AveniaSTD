@@ -131,3 +131,23 @@ mata.
 Ditolak dari mereka: gaya visual per kanal karangan, blokir render
 arsip-waktu, rumus frame pembulatan, penomoran tahap artifact mereka,
 contoh jangkar fakta ilustrasi yang tampak terverifikasi.
+
+## Keputusan akhir pembersihan, 31 Desember 2026
+
+Adryan mengoreksi arah: rombak total berarti aturan produksi lama
+tidak dibawa, dan enam kanal YouTube dianggap tidak ada. Keputusan
+31 Desember 2026 00.06 WIB: tinggal Jaritangan dan Format 3, aturan
+lama dibuang.
+
+Yang dieksekusi sesudah keputusan itu: enam folder kanal dihapus;
+aturan lama dibuang dari dokumen, workflow, konfigurasi kanal, dan
+skill; tiga skill workflow diganti basisnya dengan rancangan agent
+lain yang dibersihkan menjadi dua kanal, tanpa gaya visual karangan
+per kanal, tanpa penomoran tahap artifact mereka, tanpa rumus frame
+pembulatan, dan tanpa aturan lama. Tiga gaya pilot Jaritangan tetap
+resmi dengan nama AveniaSTD: karakter, poster-kinetik,
+infografis-data. Suara VO kedua kanal belum dipilih, menunggu vonis
+Adryan.
+
+Dokumen ini dipertahankan sebagai riwayat keputusan; nama kanal dan
+aturan lama di dalamnya adalah catatan sejarah, bukan aturan aktif.

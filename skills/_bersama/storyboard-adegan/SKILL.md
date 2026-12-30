@@ -1,132 +1,110 @@
 ---
 name: storyboard-adegan
-description: Storyboard AveniaSTD yang sama persis dengan adegan yang dirender RAEA. Per beat frame kunci, teks layar persis, gerakan kamera bernama, prinsip gerak dan karakter bernama, timing frame, transisi, zona aman, aset dan lisensi. Storyboard adalah scene spec, bukan gambar janji. Dipakai workflow 03-04 sebelum preflight dan render.
+description: Storyboard adegan RAEA dua kanal AveniaSTD yang sama persis dengan yang dirender. Skema beat terstruktur rentang frame setengah terbuka, jangkar kata, teks layar persis, kamera dan prinsip gerak bernama, zona aman berangka, sampel sebelum render penuh, status mesin terpisah dari vonis mata Adryan. Dipakai di workflow 03-05 sesudah brief terukur lulus.
 ---
 
 # Storyboard Adegan
 
-Storyboard di AveniaSTD bukan gambar janji yang nanti ditafsirkan
-ulang saat render. Storyboard adalah scene spec itu sendiri:
-apa yang tertulis dan tergambar di storyboard adalah apa yang
-dirender RAEA, frame demi frame. Bila hasil render beda dari
-storyboard, salah satunya salah dan harus dinyatakan, bukan
-dibiarkan beda diam-diam.
+Basis rancangan: struktur agent lain yang dibandingkan 30 Desember
+2026, dibersihkan atas keputusan Adryan 31 Desember 2026 menjadi dua
+kanal dan tanpa aturan produksi lama. Storyboard adalah scene spec
+yang dirender, bukan gambar janji yang berbeda dari hasil.
 
-Masukan: brief terukur dan naskah per beat (skill
-perancang-vo-narasi), alignment kata sesudah jeda VO bila VO sudah
-ada, gaya kanal di `channels/<kanal>/styles/`. Keluaran: scene spec
-JSON di `00_plan/scene-spec.json` plus frame kunci per beat di
-`04_qc/`, siap diaudit `tools/preflight.py` di workflow 04.
+Masukan: brief terukur lulus preflight, naskah beat, alignment kata
+bila ada VO. Keluaran: `00_plan/scene-spec.json` dan adegan RAEA di
+artifact episode, workflow 03-05, kontrak artifact `00_plan` sampai
+`05_publish` sesuai docs/ARTIFACT.md.
 
-## Satu beat, satu baris storyboard
+## Skema beat terstruktur
 
-Tiap segmen brief terukur menjadi satu baris storyboard berisi:
+Tiap beat di scene spec field minimal:
 
-- **Waktu dan frame.** Mulai dan akhir dalam detik dan nomor frame
-  persis pada fps brief. Beat berasal dari alignment kata
-  sebenarnya bila VO ada, bukan tebakan.
-- **Frame kunci.** Sketsa atau frame hasil render sampel beat itu:
-  komposisi, subjek, jangkar visual, dan keadaan akhir gerak.
-  Frame kunci dibuat dengan kit dan aset yang sama dengan render
-  final, bukan gambar contoh dari gaya lain.
-- **Teks layar persis.** Kata demi kata sebagaimana tampil,
-  termasuk kata kunci dan label konsep. Hanya teks penonton;
-  label beat, nomor internal, dan istilah produksi dilarang di
-  frame, termasuk di transisi.
-- **Gerakan kamera bernama.** Satu gerakan dari skill
-  prinsip-gerakan-kamera, atau diam yang dirancang, beserta
-  tujuannya: mengikuti, mengungkapkan, menekankan, melepaskan.
-- **Prinsip gerak dan karakter bernama.** Dari skill gerak-hemat
-  dan animasi-karakter-bergerak, disebut bersama geraknya, maksimal
-  dua prinsip menonjol per beat.
-- **Transisi masuk dan keluar.** Cara beat ini datang dan pergi,
-  elemen lama yang dibawa menjadi elemen baru, atau potong bersih
-  yang disengaja. Tanpa kata "Selanjutnya" di transisi. Transisi
-  animasi hanya bila tempat atau keadaan benar-benar berubah;
-  latar sama tidak butuh transisi.
-- **Zona aman.** Posisi teks dan subjek utama di dalam zona aman
-  platform, diperiksa di frame awal, tengah, dan akhir gerakan.
-- **Aset dan lisensi.** Berkas yang dipakai beat ini, sumber, dan
-  lisensinya, sama dengan registri `assets[]` di manifest. Aset
-  tanpa lisensi tercatat tidak masuk storyboard.
+```json
+{
+  "id": "b1", "in_frame": 0, "out_frame": 150,
+  "in_sample": 0, "out_sample": 240000,
+  "word_anchor": {"first": "", "last": ""},
+  "screen_text": "", "keyword": "",
+  "layout": "", "camera": {"move": "", "purpose": ""},
+  "motion_principles": [""], "transition": "",
+  "safe_zone": {"x_min": 0, "x_max": 0, "y_min": 0, "y_max": 0},
+  "audio_cue": "", "assets": [{"path": "", "source": "", "license": ""}],
+  "fact_refs": [""], "verify": [""]
+}
+```
 
-## Storyboard sama dengan scene spec
+- Rentang frame interval setengah terbuka `[in_frame, out_frame)`:
+  beat berikutnya mulai tepat di `out_frame` beat ini, tanpa celah
+  dan tanpa tumpang tindih. Beat terakhir berakhir tepat di frames
+  brief.
+- Rentang sampel mengikuti brief persis: frames tepat durasi kali
+  fps dan audio_samples tepat durasi kali sample rate. Konversi
+  sampel ke frame dinyatakan, tidak dibulatkan untuk menoleransi
+  audio tidak pas; selisih adalah GAGAL.
+- `word_anchor` mengikat beat ke kata pertama dan terakhir alignment
+  sebenarnya bila ada VO; tanpa VO, jangkar ke segmen brief.
+- `screen_text` persis yang tampil. Label beat, segmen, nomor
+  internal, nama prinsip, dan istilah produksi dilarang tampil.
+- `fact_refs` menunjuk jangkar fakta kartu ide; klaim
+  `PERLU VERIFIKASI` tidak tampil sebagai teks atau angka.
+- `verify` kriteria per beat yang bisa diperiksa pada keyframe dan
+  sampel.
 
-- Angka storyboard dan scene spec satu sumber: mengubah timing,
-  teks, atau kamera di satu tempat wajib mengubah tempat lain pada
-  perubahan yang sama. Dua versi kebenaran adalah cacat.
-- Sidik jari tata letak per beat tidak berulang berurutan dan tidak
-  dipakai lebih dari dua beat; storyboard adalah tempat pengulangan
-  itu terlihat sebelum render, bukan sesudahnya.
-- Daftar poin bukan panggung utama beat. Panggungnya ilustrasi
-  atau animasi yang hidup; daftar hanya label pendukung.
-- Stok bebas lisensi hanya untuk niche Sejarah; kanal lain
-  storyboard-nya dibangun dari adegan RAEA sendiri, bukan slide
-  statis dan bukan stok.
-- Warisan aturan diperiksa di storyboard: intro hanya Vexy mulai
-  episode kedua, watermark kanan atas, gaya kanal yang berlaku,
-  pengecualian bernama per kanal tidak bocor ke kanal lain.
+Parameter primitif dan shader hidup di adegan RAEA, bukan disalin
+ke storyboard; storyboard menyebut gerak dan maksudnya, scene spec
+tetap sumber yang dirender.
 
-## Sampel frame kunci sebelum render penuh
+## Gerak dan kamera bernama
 
-- Render sampel frame kunci tiap beat, atau sampel 30 detik untuk
-  episode panjang, dari scene spec yang sama persis dengan render
-  penuh. Sampel dari adegan lain tidak membuktikan apa-apa.
-- Periksa sampel sebagai penonton di ukuran ponsel: teks terbaca,
-  kata kunci mendarat di beat-nya, subjek tidak keluar zona aman,
-  tidak ada label internal bocor, anatomi dan tangan karakter
-  masuk akal, transisi hanya di tempat yang berubah.
-- Vonis sampel bukan persetujuan cacat: cacat yang terlihat di
-  sampel diperbaiki di scene spec dan storyboard sekaligus, lalu
-  sampel diulang untuk beat yang berubah.
+- Gerakan kamera disebut namanya dan motifnya mengikuti skill
+  prinsip-gerakan-kamera: mengikuti, mengungkapkan, menekankan,
+  atau melepaskan. Diam yang dirancang dinyatakan sebagai diam.
+- Prinsip gerak dan karakter disebut namanya mengikuti gerak-hemat
+  dan animasi-karakter-bergerak; maksimal dua prinsip menonjol per
+  beat, satu gerak utama.
+- Transisi antar beat dirancang sebagai perpindahan elemen, bukan
+  potongan tanpa alasan; whip pan dan efek khusus seperlunya,
+  tercatat di beat.
+- Gaya visual mengikuti gaya resmi kanal di
+  `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis
+  mata Adryan dinyatakan pilot, bukan dianggap resmi.
 
-## Pemeriksaan lawan brief dan preflight
+## Zona aman berangka
 
-- Segmen storyboard sama hitungan dan waktunya dengan segmen brief
-  terukur; kalimat narasi, kata kunci, dan prinsip tiap segmen
-  sama persis.
-- `tools/preflight.py` lulus atas scene spec dan brief sebelum
-  render penuh: zona aman, kata terlarang, nomor internal, sidik
-  jari, kamera terdaftar, beat dari alignment, lisensi, panggung.
-- Status tiap pemeriksaan LULUS, GAGAL, atau TIDAK BISA DIPERIKSA
-  dengan alasan; tidak ada lulus diam-diam. Hasil disimpan di
-  `04_qc/` dan qc_gates manifest.
+Teks dan subjek utama di dalam zona aman platform tujuan, dinyatakan
+berangka di scene spec, bukan perkiraan. Patokan awal vertikal
+1080x1920: margin samping 8% lebar, atas 15% tinggi, bawah 20%
+tinggi, disesuaikan dan dicatat bila platform atau gaya menuntut
+lain. Preflight memeriksa elemen terhadap angka itu.
 
-## Vonis teknis dan kreatif terpisah
+## Sampel sebelum render penuh
 
-- **Vonis teknis** milik pemeriksaan terukur: preflight, frame dan
-  sampel persis, zona aman, lisensi, alignment. Gagal teknis
-  menghentikan render tanpa perlu menunggu selera.
-- **Vonis kreatif** milik mata Adryan: gaya terasa hidup, kamera
-  terasa sinematik, komposisi enak dilihat. Sampel frame kunci
-  adalah bahan vonis kreatif sebelum render penuh membakar waktu.
-- Lulus teknis tidak berarti lulus kreatif, dan vonis kreatif atas
-  sampel tidak membatalkan kegagalan teknis. Keduanya dicatat
-  terpisah di manifest.
+Sampel dipilih ditentukan, bukan acak: beat hook, beat terpadat,
+beat penutup, dan klip gerak terkompleks. Sampel diperiksa sebagai
+penonton pada ukuran ponsel: teks terbaca, anatomi dan konsistensi
+karakter, zona aman, transisi. Vonis sampel bukan persetujuan
+cacat di bagian lain.
 
-## Masukan dan keluaran antar tahap
+Dua keluarga status tidak dicampur: status mesin preflight
+`LULUS` / `GAGAL` / `TIDAK BISA DIPERIKSA`, dan vonis mata Adryan
+`PENDING` / `APPROVED` / `REJECTED`. Render penuh menunggu preflight
+lulus dan sampel APPROVED.
 
-- Masukan workflow 03: brief terukur, naskah, alignment, gaya
-  kanal, aset berlisensi.
-- Keluaran workflow 04: scene spec dan frame kunci siap preflight.
-- Keluaran ke workflow 05: scene spec yang lulus preflight dan
-  sampel, tidak diubah diam-diam saat render; perubahan sesudah
-  lulus mengulang preflight beat yang berubah.
+## Sampul dan metadata
 
-## Larangan
+Slot sampul dan draf metadata ditentukan sejak storyboard: frame
+atau adegan sampul, judul, dan teks sampul persis, supaya tidak
+dikejar sesudah render. Metadata final dan posting menunggu
+persetujuan Adryan di workflow 07.
 
-- Storyboard gambar janji yang beda dari adegan render.
-- Teks layar ditulis ulang dari ingatan; salin persis dari naskah
-  dan brief.
-- Gerakan kamera atau prinsip gerak tanpa nama di baris beat.
-- Render penuh sebelum preflight lulus dan sampel diperiksa.
-- Memakai gaya, aset, atau templat warisan Wealthnest/Vexy lama;
-  gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan.
+## Aset dan larangan
 
-## Pemeriksaan sebelum render penuh
-
-- Tiap beat lengkap: frame, teks persis, kamera, prinsip, timing,
-  transisi, zona aman, aset berlisensi.
-- Storyboard, scene spec, dan brief terukur satu angka.
-- Preflight lulus, sampel frame kunci diperiksa di ukuran ponsel.
-- Vonis teknis dan kreatif tercatat terpisah.
+- Setiap aset, termasuk font, lisensinya tercatat per berkas sebelum
+  render; aset berbayar butuh persetujuan Adryan.
+- Dilarang storyboard yang berbeda dari adegan render, beat tanpa
+  rentang frame, teks layar berisi label internal, daftar poin
+  sebagai panggung utama, klaim belum terverifikasi tampil, dan
+  mengubah `05_publish` yang sudah terbit.
+- Pemeriksaan sebelum render: skema beat lengkap, rentang menutup
+  frames brief persis, kamera dan prinsip bernama, zona aman
+  berangka lulus, aset berlisensi, sampel APPROVED.

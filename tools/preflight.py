@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Preflight AveniaSTD — gerbang mekanis SEBELUM render RAEA.
 
-Ditulis ulang dari daftar periksa Wealthnest + Vexy (docs/PREFLIGHT.md),
-melawan scene spec JSON, bukan props Remotion / HTML HyperFrames.
+Daftar periksa docs/PREFLIGHT.md, melawan scene spec JSON dan brief terukur.
 
 Pakai: python3 tools/preflight.py <scene-spec.json>
        python3 tools/preflight.py <brief.json>   (brief terukur, ada kunci "spec")
@@ -215,15 +214,6 @@ def main():
                  if not str(a.get("source", "")).strip() or not str(a.get("license", "")).strip()]
         if buruk: gagal("LISENSI", f"aset tanpa source/license: {buruk}")
         else: lulus("LISENSI", f"{len(aset)} aset berlisensi tercatat")
-
-    # HASHTAG
-    meta = spec.get("metadata") or {}
-    if "hashtags" not in meta:
-        takbisa("HASHTAG", "metadata.hashtags tidak ada")
-    elif 3 <= len(meta["hashtags"]) <= 5:
-        lulus("HASHTAG", f"{len(meta['hashtags'])} hashtag tertarget")
-    else:
-        gagal("HASHTAG", f"{len(meta['hashtags'])} hashtag, wajib 3-5")
 
     for status, kode, pesan in hasil:
         print(f"{status} {kode}: {pesan}")

@@ -1,152 +1,119 @@
 ---
 name: pencari-perancang-konten
-description: Mencari dan merancang konten AveniaSTD per kanal, dari sumber ide sampai kartu ide siap brief terukur. Uji kelayakan satu topik sempit, janji hook bisa dibayar, jangkar fakta terverifikasi, pemisahan fakta dan konsep, antrean dan prioritas. Dipakai di workflow 01 sebelum naskah; pasangan narasi-panduan-singkat dan bedah-video-referensi.
+description: Mencari dan merancang konten dua kanal AveniaSTD, jaritangan psikologi uang dan format3 satir orang pertama. Kartu ide terstruktur, jangkar fakta per kanal, uji kejenuhan, brief terukur di 00_plan, status mesin terpisah dari persetujuan Adryan. Dipakai di workflow 01 sebelum naskah, VO, dan storyboard.
 ---
 
 # Pencari dan Perancang Konten
 
-Tahap paling depan pipa: memutuskan episode apa yang layak dibuat,
-untuk kanal mana, dengan gaya apa, sebelum satu kalimat naskah
-ditulis. Keluaran skill ini bukan naskah, melainkan kartu ide yang
-cukup lengkap untuk langsung menjadi brief terukur
-(`workflow/01-riset-naskah/BRIEF-TERUKUR.md`). Ide yang tidak lulus
-uji kelayakan tidak masuk antrean, sebagus apa pun kedengarannya.
+Basis rancangan: struktur agent lain yang dibandingkan 30 Desember
+2026, dibersihkan atas keputusan Adryan 31 Desember 2026 menjadi dua
+kanal dan tanpa aturan produksi lama. Yang dipertahankan dari sistem
+sebelumnya hanya kontrak artifact dan QC preflight.
 
-Delapan kanal: Jaritangan (psikologi uang), Berkas Warga (masalah
-dan alur hukum penyelidikan sampai keputusan hakim, bukan dokumen),
-Mesin Bantu (Android+AI, tolak menyempit), Meja Pikiran, Anatomi
-Pasar, Pintu Sunyi, Arsip Waktu, Format 3 (orang pertama, roasting
-logika bukan orang). Aturan khas kanal di `docs/ATURAN-TERKUNCI.md`
-dan `channels/<kanal>/channel.yaml`; jangan bocorkan aturan satu
-kanal ke kanal lain.
+Keluaran tahap ini: kartu ide dan brief terukur di
+`artifacts/<kanal>/<ep-id>_<slug>/00_plan/`, tercatat di
+`manifest.json`, siap dinilai Adryan lalu diteruskan ke
+perancang-vo-narasi dan storyboard-adegan. Workflow 01, artifact
+`00_plan` sampai `05_publish` sesuai docs/ARTIFACT.md.
 
-## Sumber ide, urut kepercayaan
+## Dua kanal, dipilih dulu
 
-1. **Janji seri episode sebelumnya.** Gantungan seri yang sudah
-   diucapkan ke penonton adalah utang; episode berikutnya yang
-   membayar utang itu didahulukan dari ide baru.
-2. **Pertanyaan penonton.** Komentar, CTA satu kata episode lalu,
-   dan pertanyaan berulang adalah bukti permintaan, bukan tebakan.
-3. **Data dan berita berjangkar.** Angka resmi, putusan, peraturan,
-   laporan, dan peristiwa yang bisa ditunjuk sumbernya. Tiap ide
-   dari sini wajib membawa jangkarnya sejak kartu ide.
-4. **Bedah referensi.** Video atau karya orang lain dibedah dengan
-   skill bedah-video-referensi: sistemnya diambil, isinya diganti
-   milik kanal kita. Referensi bukan sumber fakta.
-5. **Pengamatan sendiri.** Pengalaman dan kegelisahan Adryan sah
-   sebagai bahan, terutama Format 3, tetapi klaim faktual di
-   dalamnya tetap butuh jangkar atau ditandai konsep.
+- `jaritangan`: psikologi uang, orang kedua, hangat dan menusuk
+  pelan, contoh dompet sehari-hari.
+- `format3`: satir orang pertama, roasting frontal bertegangan,
+  serang logika bukan orang.
 
-Pra-produksi Jaritangan biasanya lewat Gemini web/app kecuali
-Adryan memerintahkan GRIM menulis langsung; skill ini tetap yang
-menilai hasilnya. Ide dari mana pun masuk lewat pintu yang sama:
-kartu ide dan uji kelayakan.
+Kanal dipilih sebelum hook dirancang; bentuk hook mengikuti profil
+narasi kanal itu. Ide yang tidak jelas kanalnya belum jadi kartu.
 
-## Kanal dulu, baru bentuk hook
+## Sumber ide
 
-Gaya narasi tiap kanal berbeda (koreksi Adryan 30 Desember 2026).
-Pencari konten memilih kanal dulu, baru bentuk hook, sudut pandang,
-tempo, dan kosakata mengikuti profil narasi kanal itu di skill
-perancang-vo-narasi dan `channels/<kanal>/channel.yaml`
-(`profil_narasi`). Hook yang sama bunyinya untuk Jaritangan dan
-Pintu Sunyi adalah tanda kanal belum dipilih. Kartu ide menyebut
-profil narasi kanal yang dipakai, dan brief terukur menunjuk
-profil yang sama.
+Pertanyaan dan keluhan penonton, data atau peristiwa berjangkar,
+pengamatan sendiri, dan bedah referensi dengan skill
+bedah-video-referensi. Sistem referensi boleh dipelajari, isi, aset,
+dan kata referensi tidak disalin. Satu kartu satu topik sempit yang
+janjinya bisa dibayar isi dalam durasi target.
 
-## Uji kelayakan, semua harus lulus
+## Jangkar fakta
 
-- **Satu topik sempit.** Satu video satu pertanyaan. Bila kartu ide
-  butuh kata "dan juga" untuk menjelaskan isinya, pecah jadi dua
-  kartu.
-- **Janji hook bisa dibayar.** Hook ditulis di kartu, dan tiap poin
-  adalah satu jawaban atas janji itu, mengikuti skill
-  narasi-panduan-singkat. Poin yang tidak menjawab hook dibuang ke
-  kartu lain.
-- **Jangkar fakta terverifikasi.** Setiap angka, nama, tanggal, dan
-  klaim sebab-akibat punya sumber yang bisa dibuka. Yang belum
-  terverifikasi ditandai **PERLU VERIFIKASI** di kartu dan tidak
-  boleh naik jadi naskah sebelum diverifikasi.
-- **Fakta dan konsep terpisah.** Yang berjangkar dinyatakan sebagai
-  fakta; yang merupakan tafsir, kerangka berpikir, atau pendapat
-  ditandai konsep di kartu dan nanti di naskah. Konsep tidak boleh
-  menyamar jadi fakta demi hook yang lebih keras.
-- **Beda dari episode lalu.** Bukan pengulangan topik, sudut, atau
-  sidik jari tata letak episode sebelumnya di kanal yang sama.
-  Sekuel sah bila membayar janji seri, bukan bila mengulang.
-- **Kanal dan gaya jelas.** Kartu menyebut satu kanal, satu akun
-  tujuan, dan gaya di `channels/<kanal>/styles/` yang akan dipakai,
-  atau menyatakan gaya baru yang butuh pilot dan vonis mata Adryan
-  dulu. Ide bagus untuk kanal yang salah tetap ide yang salah.
-- **Bisa divisualkan.** Tiap poin punya bayangan adegan yang
-  bergerak, bukan daftar poin sebagai panggung utama. Poin yang
-  hanya bisa ditampilkan sebagai teks adalah poin yang belum
-  dirancang.
-- **Risiko klaim tercatat.** Janji kaya, rekomendasi beli/jual,
-  nasihat hukum atau medis yang menyamar jadi kepastian, dan
-  serangan ke orang adalah risiko yang ditulis di kartu, bukan
-  ditemukan belakangan di preflight.
+Setiap klaim faktual dicatat empat unsur: klaim, sumber, tanggal
+cek, status `TERVERIFIKASI` atau `PERLU VERIFIKASI`. Klaim
+`PERLU VERIFIKASI` tidak naik naskah. Dua jalan keluar bila jangkar
+tidak kunjung terverifikasi: buang klaimnya, atau tahan kartunya di
+`00_plan`.
 
-## Kartu ide, keluaran wajib
+Jangkar wajib per kanal:
 
-Satu kartu per ide, disimpan di antrean kanal, berisi:
+- Jaritangan: angka uang punya hitungan yang bisa diaudit dan
+  konteksnya (per hari, per bulan, per tahun); data contoh ilustrasi
+  dilabeli contoh, bukan data survei; produk atau layanan keuangan
+  disebut dengan nama resmi dan tanggal ceknya; janji hasil dan
+  rekomendasi beli/jual dilarang.
+- Format3: teks klaim asli yang disatirkan dicatat apa adanya dengan
+  sumber dan tanggalnya; bedakan fakta, kutipan, dan tafsir satir;
+  sasaran adalah logika klaim, bukan pribadi orang.
 
-- Kanal, akun tujuan, gaya yang diusulkan.
-- Janji hook satu kalimat dan perubahan penonton satu kalimat.
-- Poin-poin jawaban hook, urut, masing-masing satu kalimat, dengan
-  kata kunci calonnya.
-- Jangkar fakta per poin: sumber, tanggal, dan status verifikasi;
-  penanda PERLU VERIFIKASI bila belum.
-- Penanda fakta lawan konsep per poin.
-- Risiko klaim dan cara menghindarinya.
-- Hubungan dengan seri: membayar janji episode mana, membuka
-  gantungan apa.
-- Perkiraan durasi dan bentuk: vertikal singkat, episode panjang
-  ber-chunk, atau Short turunan.
+Konsep dan opini ditandai sebagai konsep, tidak menyamar jadi fakta.
 
-Kartu yang lengkap langsung bisa diisi menjadi `BRIEF.md` dan
-`brief.json` terukur tanpa riset ulang. Kartu yang masih butuh
-riset dinyatakan begitu, bukan dipoles seolah siap.
+## Uji kejenuhan dan duplikasi
 
-## Antrean dan prioritas
+- Bentuk hook atau sub-tema yang sama maksimal dua episode
+  berurutan di kanal yang sama; yang ketiga wajib ganti sudut.
+- Kartu dibandingkan dengan episode dan kartu sebelumnya di kanal
+  itu: topik, hook, kata kunci, dan simpulan tidak mengulang tanpa
+  sudut baru yang dinyatakan.
+- Ide harus bisa divisualkan sebagai adegan bergerak, bukan hanya
+  daftar poin di layar.
 
-- Antrean per kanal, bukan satu tumpukan campur. Fokus produksi
-  mengikuti keputusan Adryan; kanal lain bergilir, bukan berebut.
-- Urutan prioritas: utang janji seri, pertanyaan penonton yang
-  berulang, momen data/berita yang jendelanya sempit, baru ide
-  evergreen.
-- Ide bermomen dicatat tanggal kedaluwarsanya; lewat tanggal,
-  kartu dinilai ulang, bukan diproduksi karena sudah terlanjur ada.
-- Saat Adryan bertanya mau produksi apa, tawarkan satu rekomendasi
-  utama dari antrean beserta alasannya dan satu cadangan, bukan
-  daftar panjang tanpa vonis. Keputusan akhir Adryan.
+## Kartu ide terstruktur
 
-## Masukan dan keluaran antar tahap
+Kartu disimpan `00_plan/kartu-ide.json` plus ringkasan terbaca
+`00_plan/KARTU-IDE.md`, field minimal:
 
-- Masukan: janji seri dan CTA episode sebelumnya, komentar
-  penonton, sumber data/berita, hasil bedah referensi, arahan
-  Adryan.
-- Keluaran ke workflow 01: kartu ide lulus uji, siap menjadi brief
-  terukur dan naskah lewat skill perancang-vo-narasi.
-- Gerbang Adryan: pilihan topik dan gaya adalah keputusannya.
-  Skill ini menyaring dan merekomendasikan, tidak memproduksi
-  diam-diam.
+```json
+{
+  "id": "", "channel": "jaritangan|format3", "style": "",
+  "hook_promise": "", "points": [""],
+  "keywords": [""], "duration_s": 30,
+  "anchors": [{"claim": "", "source": "", "checked_at": "",
+               "status": "TERVERIFIKASI|PERLU VERIFIKASI"}],
+  "risks": [""], "status_plan": "DRAF|SIAP_VONIS|TAHAN_VERIFIKASI"
+}
+```
 
-## Larangan
+`style` hanya gaya resmi kanal itu di `channels/<kanal>/styles/`
+atau `pilot-baru` bila episode ini pilot gaya; gaya baru tidak
+dianggap resmi sebelum pilotnya lulus vonis mata Adryan.
 
-- Mengarang fakta, angka, kutipan, atau sumber. Tidak tahu
-  dinyatakan tidak tahu.
-- Mengangkat ide tanpa jangkar menjadi naskah dengan label
-  PERLU VERIFIKASI masih menempel.
-- Menyalin isi, aset, atau kata referensi; sistemnya saja yang
-  diambil.
-- Clickbait yang janjinya tidak dibayar isi. Clickbait jujur saja.
-- Menambah kanal, niche, atau gaya baru tanpa keputusan Adryan;
-  analisis cakupan dulu, satu/beberapa/semua.
+## Brief terukur dan manifest
 
-## Pemeriksaan sebelum lanjut ke brief
+Kartu yang lolos uji menjadi `00_plan/BRIEF.md` dan
+`00_plan/brief.json` mengikuti
+`workflow/01-riset-naskah/BRIEF-TERUKUR.md`: segmen menutup durasi
+penuh tanpa celah, frames tepat durasi kali fps, audio_samples tepat
+durasi kali sample rate, kata kunci dan prinsip gerak per segmen,
+larangan eksplisit, aset berlisensi tercatat. Tidak ada pembulatan
+toleran; angka tidak pas berarti brief gagal preflight.
 
-- Kartu lengkap: hook, poin jawaban, kata kunci, jangkar, risiko.
-- Semua PERLU VERIFIKASI sudah terverifikasi atau poinnya dibuang.
-- Kanal, akun, gaya terisi dan sesuai aturan khas kanal itu.
-- Beda dari episode lalu dan hubungan serinya jelas.
-- Satu rekomendasi utama siap diajukan ke Adryan.
+Pemetaan ke manifest: kanal, episode, slug, judul, `master_spec`,
+jangkar fakta, aset dan lisensi, beban biaya, status tahap.
+Dua keluarga status tidak dicampur:
+
+- Status mesin: hasil preflight `LULUS` / `GAGAL` /
+  `TIDAK BISA DIPERIKSA` per pemeriksaan.
+- Status persetujuan: `PENDING` / `APPROVED` / `REJECTED` untuk
+  vonis Adryan. Mesin lulus bukan berarti Adryan menyetujui, dan
+  sebaliknya.
+
+## Gerbang dan larangan
+
+- Satu rekomendasi utama diajukan ke Adryan beserta alasannya, bukan
+  daftar tanpa penilaian. Naskah penuh menunggu kartu disetujui,
+  kecuali Adryan memerintahkan jalan langsung.
+- Generate berbayar dan posting butuh persetujuan Adryan.
+- Dilarang mengarang fakta, angka, sumber, atau tanggal cek;
+  mengutip contoh ilustrasi seolah terverifikasi; menjanjikan hasil
+  keuangan; menyerang pribadi di Format3.
+- Pemeriksaan sebelum lanjut: kanal dan gaya jelas, janji hook
+  terbayar poin, semua jangkar inti TERVERIFIKASI, uji kejenuhan
+  lulus, brief terukur lulus `tools/preflight.py`.

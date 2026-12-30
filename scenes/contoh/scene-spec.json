@@ -1,6 +1,6 @@
 {
-  "id": "contoh-anatomi-pasar",
-  "channel": "anatomi-pasar",
+  "id": "contoh-jaritangan",
+  "channel": "jaritangan",
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -105,11 +105,6 @@
     }
   ],
   "metadata": {
-    "title": "IHSG Turun Sendirian",
-    "hashtags": [
-      "#IHSG",
-      "#Saham",
-      "#PasarModal"
-    ]
+    "title": "IHSG Turun Sendirian"
   }
 }

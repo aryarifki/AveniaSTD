@@ -1,3 +1,5 @@
 # 03-aset — Aset
 
-Backsound flowmusic.app per video dinamis per bab (Vexy: tegang mengacak emosi), gambar/ilustrasi, SFX CC0 berlisensi tercatat per berkas. Registri lisensi masuk manifest assets[]. Keluaran 02_assets/.
+Gambar, ilustrasi, musik, dan SFX hanya yang lisensinya tercatat per
+berkas di manifest assets[]. Generate berbayar butuh persetujuan
+Adryan. Keluaran 02_assets/.

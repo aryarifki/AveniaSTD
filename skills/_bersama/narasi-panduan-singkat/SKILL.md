@@ -1,6 +1,6 @@
 ---
 name: narasi-panduan-singkat
-description: Pola narasi panduan singkat hasil bedah transkrip dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Hook rahasia atau tesis kontrarian, janji jumlah, poin bernomor jangan-lakukan-rasakan, simpulan bukan-X-tapi-Y, CTA janji seri. Pasangan skill poster-editorial-kinetik dan gerak-hemat; satu kalimat narasi = satu beat visual.
+description: Pola narasi panduan singkat hasil bedah transkrip dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Hook rahasia atau tesis kontrarian, janji jumlah, poin bernomor jangan-lakukan-rasakan, simpulan bukan-X-tapi-Y, CTA satu ajakan. Pasangan skill poster-editorial-kinetik dan gerak-hemat; satu kalimat narasi = satu beat visual.
 ---
 
 # Narasi Panduan Singkat
@@ -141,10 +141,8 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
   menggeser ukuran keberhasilan penonton dari kuantitas ke kualitas.
 - Sebelum simpulan, satu kalimat jembatan yang merangkum manfaat
   seluruh poin dalam bahasa hasil, bukan mengulang daftar poin.
-- CTA satu kalimat janji seri: ikuti akun untuk insight dan tips
-  berikutnya. CTA menyebut manfaat lanjutan, bukan memohon. Sesuaikan
-  dengan aturan CTA satu kata terkunci tiap kanal bila kanal itu
-  memilikinya; jangan dua CTA dalam satu video.
+- CTA satu kalimat ajakan penutup yang selaras janji hook.
+  CTA menyebut manfaat, bukan memohon; jangan dua CTA dalam satu video.
 
 ## Bahasa
 
@@ -163,7 +161,7 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
 - Label konsep poin adalah beat diagram: visual menunjukkan larangan
   dan perintahnya, bukan sekadar menghias istilahnya.
 - Beat diam ditaruh pada kalimat simpulan atau kata kunci terpenting,
-  sejalan hukum jeda VO universal: jeda sesudah hook, antar poin, dan
+  sejalan jeda narasi yang dirancang per episode: jeda sesudah hook, antar poin, dan
   sebelum simpulan dirancang di naskah, bukan ditambal di render.
 - Kata yang diucapkan dan kata yang tampil sama. Poster tidak
   menampilkan kalimat yang tidak ada di narasi, narasi tidak menyebut
@@ -187,9 +185,9 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
   perintah, dan rasa.
 - Tiap kalimat 8–16 kata, kata kunci di akhir kalimat, satu beat
   per kalimat.
-- Simpulan berbentuk bukan-X-tapi-Y, CTA satu dan berupa janji seri.
+- Simpulan berbentuk bukan-X-tapi-Y, CTA satu ajakan penutup.
 - Total kata sesuai target durasi pada tempo ±2 kata per detik,
-  sudah termasuk tambahan jeda VO universal.
+  sudah termasuk jeda yang dirancang.
 - Satu kalimat perubahan penonton tertulis sebelum beat dibagi;
   tiap poin menggerakkan penonton ke arah perubahan itu.
 - Tiap beat jelas pembagian kerjanya: teks menyatakan, gambar

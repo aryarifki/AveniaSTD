@@ -1,6 +1,6 @@
 {
   "id": "contoh-cacat",
-  "channel": "anatomi-pasar",
+  "channel": "jaritangan",
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -105,9 +105,6 @@
     }
   ],
   "metadata": {
-    "title": "IHSG Turun Sendirian",
-    "hashtags": [
-      "#satu"
-    ]
+    "title": "IHSG Turun Sendirian"
   }
 }

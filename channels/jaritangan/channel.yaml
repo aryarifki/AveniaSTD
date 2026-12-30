@@ -1,14 +1,8 @@
 # jaritangan.studio
 slug: jaritangan
 name: "jaritangan.studio"
-vo_model: gemini-3.8-flash-lite-tts
-vo_voice: Orus
-intro: "tidak"
-watermark: "ya"
-render: InstaBox utama, VM cadangan, engine raea terpin
 kanal: psikologi uang
-logo: sidik jari
-gaya: [format1-karakter, format2-poster-kinetik, format4-infografis-data]  # pengganti resmi Format 1/2/4 Wealthnest, pilot tahap 1 LULUS vonis Adryan 30 Des 2026 23.44 WIB
-aturan_gaya: gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan; antrean perkaya tiga gaya resmi custom font (lisensi tercatat) dan animasi transisi antar beat
-praproduksi: Gemini web/app kecuali Adryan memerintahkan GRIM menulis langsung
-profil_narasi: "psikologi uang, orang kedua, hangat dan menusuk pelan, contoh dompet sehari-hari; suara Orus"  # profil awal rombakan 30 Des 2026, vonis Adryan yang mengunci
+profil_narasi: "psikologi uang, orang kedua, hangat dan menusuk pelan, contoh dompet sehari-hari"
+vo_voice: "belum dipilih, menunggu vonis Adryan"
+gaya: [karakter, poster-kinetik, infografis-data]  # pilot tahap 1 LULUS vonis mata Adryan 30 Des 2026 23.44 WIB
+aturan_gaya: gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan; antrean perkaya custom font berlisensi tercatat dan animasi transisi antar beat

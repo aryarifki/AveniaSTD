@@ -60,8 +60,8 @@ Adryan 30 Desember 2026: RAEA berjalan sendiri dulu.
 - Minimal satu beat per video hampir sepenuhnya diam: satu ikon, satu
   kata kunci, ditahan. Diam di tengah video yang bergerak terasa mahal;
   gerak tanpa henti terasa murah.
-- Diam visual sejalan dengan hukum jeda VO universal AveniaSTD: jeda
-  suara dan jeda gerak dirancang bersama, bukan saling menimpa.
+- Diam visual sejalan dengan jeda narasi yang dirancang per episode:
+  jeda suara dan jeda gerak dirancang bersama, bukan saling menimpa.
 
 ## Isi poin dari video referensi
 

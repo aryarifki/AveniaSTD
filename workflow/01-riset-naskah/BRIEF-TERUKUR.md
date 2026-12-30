@@ -34,7 +34,7 @@ sesudah render. Lihat `docs/PREFLIGHT.md`.
 - Resolusi: <lebar>x<tinggi> · fps: <fps>
 - Durasi target: <detik> detik = tepat <durasi*fps> frame
 - Audio: sample rate <Hz>, tepat <durasi*sample_rate> sampel per kanal
-- Suara VO: <suara terkunci kanal> · Backsound: Flow per video
+- Suara VO: <belum dipilih, menunggu vonis Adryan> · Musik/SFX: <sumber + lisensi tercatat>
 
 ## Segmen
 

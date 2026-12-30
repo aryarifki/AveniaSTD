@@ -1,6 +1,6 @@
 # Kontrak Artifact
 
-Dibawa dari Vexy/Wealthnest (terkunci 2026-12-11), engine kini `raea`.
+Kontrak artifact AveniaSTD, engine `raea`.
 
 ## Struktur
 

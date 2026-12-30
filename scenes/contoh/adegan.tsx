@@ -1,6 +1,6 @@
 import { film, mix, ramp, useFrame } from "raea";
 
-// Adegan contoh AveniaSTD, berdasar uji raea 30 Des 2026 (gaya Anatomi Pasar).
+// Adegan contoh AveniaSTD, berdasar uji raea 30 Des 2026 .
 // 1920x1080, 30fps, 90 frame = 3 detik. Bukan pilot episode.
 const CANDLES = [0.72,0.78,0.74,0.80,0.76,0.82,0.79,0.75,0.77,0.71,0.74,0.69,0.72,0.66,0.69,0.63,0.66,0.60,0.63,0.57,0.60,0.54,0.57,0.51,0.54,0.48,0.50,0.44];
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));

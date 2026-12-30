@@ -3,7 +3,7 @@
 
 Kontrak: docs/ARTIFACT.md. Satu manifest.json pusat kebenaran per episode.
 Pakai:
-  manifest.py create --channel anatomi-pasar --episode ep04 --slug contoh \
+  manifest.py create --channel jaritangan --episode ep01 --slug contoh \
       --title "Judul" --width 1920 --height 1080 --out manifest.json
   manifest.py validate manifest.json
   manifest.py hash berkas.mp4
