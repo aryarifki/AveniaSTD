@@ -1,0 +1,118 @@
+{
+  "id": "master-tahap1-infografis-harga-naik",
+  "channel": "jaritangan",
+  "account": "instagram-jaritangan.studio",
+  "style": "infografis-data",
+  "title": "Harga Naik, Gaji Diam",
+  "hook_promise": "kenaikan harga kecil yang terasa sepele terlihat jumlah pindahnya dalam setahun saat gaji diam",
+  "segments": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 5,
+      "narration": "Harga naik pelan-pelan, gajimu diam.",
+      "keyword": "diam",
+      "motion_principles": [
+        "easing",
+        "stagger"
+      ]
+    },
+    {
+      "id": "b2",
+      "start_s": 5,
+      "end_s": 10,
+      "narration": "Contohnya belanja lima ratus ribu sebulan.",
+      "keyword": "lima ratus ribu",
+      "motion_principles": [
+        "easing",
+        "anticipation"
+      ]
+    },
+    {
+      "id": "b3",
+      "start_s": 10,
+      "end_s": 15,
+      "narration": "Naik lima persen jadi lima ratus dua puluh lima.",
+      "keyword": "lima ratus dua puluh lima",
+      "motion_principles": [
+        "anticipation",
+        "easing"
+      ]
+    },
+    {
+      "id": "b4",
+      "start_s": 15,
+      "end_s": 20,
+      "narration": "Selisihnya dua puluh lima ribu tiap bulan.",
+      "keyword": "dua puluh lima ribu",
+      "motion_principles": [
+        "staging",
+        "easing"
+      ]
+    },
+    {
+      "id": "b5",
+      "start_s": 20,
+      "end_s": 25,
+      "narration": "Setahun, tiga ratus ribu ikut berpindah.",
+      "keyword": "tiga ratus ribu",
+      "motion_principles": [
+        "stagger",
+        "easing"
+      ]
+    },
+    {
+      "id": "b6",
+      "start_s": 25,
+      "end_s": 30,
+      "narration": "Sadari polanya, atur ulang prioritasmu.",
+      "keyword": "prioritasmu",
+      "motion_principles": [
+        "moving-hold",
+        "anticipation"
+      ]
+    }
+  ],
+  "spec": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 30,
+    "frames": 900,
+    "audio_sample_rate": 48000,
+    "audio_samples": 1440000
+  },
+  "forbidden": [
+    "mengklaim angka contoh ilustrasi sebagai data survei, data inflasi resmi, atau fakta lapangan",
+    "menyebut 5% sebagai tingkat inflasi Indonesia",
+    "janji kaya, janji hasil, atau rekomendasi produk keuangan",
+    "label beat, segmen, nomor internal, atau istilah produksi di teks layar",
+    "infografis statis gaya presentasi tanpa gerak data",
+    "mesin atau pustaka gerak kedua selain RAEA",
+    "menerbitkan atau mengunggah master ini tanpa persetujuan Adryan"
+  ],
+  "assets": [
+    {
+      "path": "dibuat-di-raea",
+      "source": "dibuat-sendiri",
+      "license": "milik sendiri"
+    },
+    {
+      "path": "data-contoh-ilustrasi",
+      "source": "hitungan contoh: 500.000 x 5% = 25.000; 525.000; 25.000 x 12 = 300.000",
+      "license": "contoh ilustrasi, bukan data survei"
+    }
+  ],
+  "verification": {
+    "kriteria": [
+      "keyframe enam beat bersih label internal",
+      "angka di layar cocok hitungan contoh ilustrasi 500.000/525.000/25.000/300.000",
+      "label Contoh ilustrasi, bukan data survei tampil di semua beat",
+      "master visual tanpa trek audio; VO Orus ditangani induk, gerbang audio qc-angka gagal diharapkan dan dicatat, bukan ditambal trek diam"
+    ],
+    "peak_max_db": -1.0,
+    "rms_max_db": -10.0,
+    "rms_min_db": -40.0,
+    "toleransi_sampel": 2048
+  }
+}

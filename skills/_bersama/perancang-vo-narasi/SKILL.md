@@ -7,9 +7,11 @@ description: Merancang narasi dan VO dua kanal AveniaSTD, jaritangan psikologi u
 
 Basis rancangan: struktur agent lain yang dibandingkan 30 Desember
 2026, dibersihkan atas keputusan Adryan 31 Desember 2026 menjadi dua
-kanal dan tanpa aturan produksi lama. Suara VO kedua kanal belum
-dipilih; generate VO menunggu vonis suara Adryan dan, bila berbayar,
-persetujuan biayanya.
+kanal dan tanpa aturan produksi lama. Suara VO jaritangan: Orus
+(Gemini TTS), diputuskan Adryan 31 Desember 2026 memakai suara
+jaritangan sebelumnya. Suara format3 belum dipilih; generate VO
+format3 menunggu vonis suara Adryan dan, bila berbayar, persetujuan
+biayanya.
 
 ## Profil narasi dua kanal
 

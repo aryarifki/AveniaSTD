@@ -1,0 +1,125 @@
+{
+  "id": "master-tahap1-karakter-paylater",
+  "channel": "jaritangan",
+  "account": "instagram-jaritangan.studio",
+  "style": "karakter",
+  "title": "Paylater Bukan Uang Tambahan",
+  "hook_promise": "paylater terasa seperti uang tambahan, padahal itu gaji bulan depan; cek total bayarnya dan tunda sampai besok pagi bila ragu",
+  "spec": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 30,
+    "frames": 900,
+    "audio_sample_rate": 48000,
+    "audio_samples": 1440000
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 5,
+      "narration": "Paylater terasa seperti uang tambahan.",
+      "keyword": "tambahan",
+      "motion_principles": [
+        "anticipation",
+        "staging",
+        "arcs",
+        "exaggeration"
+      ]
+    },
+    {
+      "id": "s2",
+      "start_s": 5,
+      "end_s": 10,
+      "narration": "Padahal itu gajimu bulan depan.",
+      "keyword": "depan",
+      "motion_principles": [
+        "arcs",
+        "secondary-action",
+        "timing"
+      ]
+    },
+    {
+      "id": "s3",
+      "start_s": 10,
+      "end_s": 15,
+      "narration": "Sekali klik, tagihannya datang belakangan.",
+      "keyword": "belakangan",
+      "motion_principles": [
+        "timing",
+        "smear-frame",
+        "exaggeration"
+      ]
+    },
+    {
+      "id": "s4",
+      "start_s": 15,
+      "end_s": 20,
+      "narration": "Cek dulu total bayarnya, bukan cicilannya.",
+      "keyword": "total",
+      "motion_principles": [
+        "staging",
+        "moving-hold",
+        "timing"
+      ]
+    },
+    {
+      "id": "s5",
+      "start_s": 20,
+      "end_s": 25,
+      "narration": "Kalau ragu, tunda sampai besok pagi.",
+      "keyword": "besok",
+      "motion_principles": [
+        "moving-hold",
+        "secondary-action",
+        "arcs"
+      ]
+    },
+    {
+      "id": "s6",
+      "start_s": 25,
+      "end_s": 30,
+      "narration": "Utang yang sadar lebih ringan dijaga.",
+      "keyword": "sadar",
+      "motion_principles": [
+        "anticipation",
+        "arcs",
+        "exaggeration"
+      ]
+    }
+  ],
+  "forbidden": [
+    "label internal, nomor segmen, nama prinsip, atau istilah produksi di teks layar",
+    "janji kaya, rekomendasi produk/layanan paylater tertentu, atau sinyal beli/jual",
+    "nama merek paylater dan tarif produk nyata; angka hanya contoh ilustrasi berlabel",
+    "maskot atau aset kanal lama di luar karakter gaya resmi hasil pilot; props wajib primitif RAEA",
+    "publish ke platform mana pun sebelum persetujuan Adryan",
+    "catatan pengarahan ikut terkirim sebagai teks ucap VO"
+  ],
+  "assets": [
+    {
+      "path": "dibuat-di-raea",
+      "source": "dibuat-sendiri",
+      "license": "milik sendiri"
+    },
+    {
+      "path": "scenes/master-tahap1/karakter-paylater/adegan.tsx",
+      "source": "dibuat-sendiri",
+      "license": "milik sendiri"
+    }
+  ],
+  "verification": {
+    "kriteria": [
+      "tepat 900 frame, 1080x1920, 30fps, 30 detik",
+      "keyframe tiap segmen bersih label internal dan teks di zona aman x 86-994, y 288-1536",
+      "VO Orus ditangani induk; master render ini tanpa audio sehingga QC audio diperkirakan gagal dan dilaporkan, bukan ditambal trek diam",
+      "moving hold mencegah frame beku total pada freezedetect",
+      "angka contoh ilustrasi berlabel Contoh di layar dan hitungannya auditable di kartu ide"
+    ],
+    "peak_max_db": -1.0,
+    "rms_max_db": -10.0,
+    "rms_min_db": -40.0,
+    "toleransi_sampel": 2048
+  }
+}
