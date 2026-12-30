@@ -108,3 +108,16 @@ persetujuan Adryan di workflow 07.
 - Pemeriksaan sebelum render: skema beat lengkap, rentang menutup
   frames brief persis, kamera dan prinsip bernama, zona aman
   berangka lulus, aset berlisensi, sampel APPROVED.
+
+## Durasi menyesuaikan isi
+
+Keputusan Adryan 31 Desember 2026: durasi tidak ditetapkan angka
+tetap. Jumlah beat storyboard mengikuti isi: satu beat per gagasan
+yang benar-benar ada di naskah, hook, tiap poin dan contohnya,
+simpulan, CTA. Beat tidak ditambah untuk memanjangkan dan tidak
+digabung untuk memendekkan mengejar angka. Rentang frame brief
+diturunkan dari durasi isi itu dan alignment VO final. Storyboard
+konten master siap unggah wajib menunjukkan keutuhan isi pada
+daftar beat-nya sebelum render; daftar beat yang lebih miskin dari
+pilot tanpa alasan isi dinyatakan di storyboard adalah tanda isi
+belum utuh.

@@ -117,3 +117,17 @@ Dua keluarga status tidak dicampur:
 - Pemeriksaan sebelum lanjut: kanal dan gaya jelas, janji hook
   terbayar poin, semua jangkar inti TERVERIFIKASI, uji kejenuhan
   lulus, brief terukur lulus `tools/preflight.py`.
+
+## Durasi menyesuaikan isi
+
+Keputusan Adryan 31 Desember 2026: durasi tidak ditetapkan angka
+tetap. Durasi diturunkan dari isi konten, bukan isi dipaksa masuk
+angka. Kartu ide menetapkan kedalaman isi lebih dulu: janji hook,
+jumlah poin, contoh yang membuktikan tiap poin, simpulan, dan CTA,
+lalu perkiraan durasi dihitung dari perkiraan jumlah kata naskah
+pada kecepatan target kanal. Kartu yang isinya belum cukup untuk
+terasa utuh belum jadi kartu master, seberapa pun pas durasinya.
+Pilot boleh pendek karena tugasnya membuktikan gaya; konten master
+siap unggah wajib terasa utuh, hook terbayar, poin bercontoh,
+simpulan kembali ke hook, dan tidak boleh lebih pendek dari pilot
+tanpa alasan isi yang dinyatakan di kartu.

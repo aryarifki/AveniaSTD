@@ -178,3 +178,16 @@ Bila Adryan meminta caption, bentuknya mengikuti permintaannya;
 usulan bawaan caption kalimat utuh yang berganti per kalimat tanpa
 sorotan kata berjalan, dan keputusan bentuknya vonis mata Adryan
 sebelum render penuh.
+
+## Durasi menyesuaikan isi
+
+Keputusan Adryan 31 Desember 2026: durasi tidak ditetapkan angka
+tetap. Naskah ditulis sampai janji hook terbayar utuh, hook, poin
+dengan contoh, simpulan, CTA, bukan dipotong mengejar angka dan
+bukan dipanjangkan mengisi angka. Jumlah kata naskah adalah
+turunan kedalaman isi; perkiraan durasi dihitung dari jumlah kata
+pada kecepatan target kanal dan dilaporkan sebelum generate.
+Konten master siap unggah yang naskahnya hanya cukup untuk durasi
+pilot adalah naskah belum utuh, bukan master yang efisien. Durasi
+hasil akhir dilaporkan bersama alasan isinya: berapa poin, contoh
+apa, dan kenapa isi itu butuh durasi tersebut.
