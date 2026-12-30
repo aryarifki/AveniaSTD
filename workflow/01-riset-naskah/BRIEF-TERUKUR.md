@@ -24,6 +24,8 @@ sesudah render. Lihat `docs/PREFLIGHT.md`.
 # Brief — <judul episode>
 
 - Kanal: <kanal> · Akun: <akun tujuan terbit> · Gaya: <gaya di styles/>
+- Profil narasi: <profil_narasi kanal di channels/<kanal>/channel.yaml;
+  gaya narasi tiap kanal berbeda, skill perancang-vo-narasi>
 - Janji hook: <satu kalimat janji yang dibayar seluruh isi>
 - Perubahan penonton: <satu kalimat, penonton berubah dari apa jadi apa>
 
