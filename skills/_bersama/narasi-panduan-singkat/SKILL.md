@@ -1,0 +1,112 @@
+---
+name: narasi-panduan-singkat
+description: Pola narasi panduan singkat hasil bedah transkrip dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Hook rahasia atau tesis kontrarian, janji jumlah, poin bernomor jangan-lakukan-rasakan, simpulan bukan-X-tapi-Y, CTA janji seri. Pasangan skill poster-editorial-kinetik dan gerak-hemat; satu kalimat narasi = satu beat visual.
+---
+
+# Narasi Panduan Singkat
+
+Hasil transkrip dan bedah narasi dua video referensi @saungmedia yang
+diberikan Adryan 30 Desember 2026: video 46 detik berisi panduan tiga
+teknik motion graphics, video 27 detik berisi tesis tentang editing.
+Keduanya video panduan, dan narasinya adalah kurikulumnya: visual
+mengikuti kalimat, bukan sebaliknya. Yang diambil pola susunannya,
+bukan teksnya. Nada suara, pilihan kata sapaan, dan CTA akhir mengikuti
+identitas tiap kanal AveniaSTD, bukan meniru kreator referensi.
+
+## Ukuran
+
+- Satu video satu topik sempit. Durasi 25–50 detik, sekitar 55–110 kata,
+  tempo bicara ±2 kata per detik. Lebih dari itu, topiknya dipecah jadi
+  seri, bukan dipadatkan.
+- Satu kalimat = satu gagasan = satu beat visual. Kalimat 8–16 kata,
+  satu napas. Kalimat yang butuh dua napas dipecah dua beat.
+- Kata kunci ditaruh di akhir kalimat (end-loaded) supaya kata besar
+  di poster mendarat tepat saat kalimat selesai diucapkan.
+
+## Dua bentuk hook
+
+1. **Hook rahasia + masalah**: janji rahasia di kalimat pertama, lalu
+   kalimat kedua menyebut masalah penonton apa adanya, lalu janji
+   jumlah yang akan dibahas ("tiga hal ini"). Penonton tahu dalam
+   sembilan detik: ini tentang apa, untuk siapa, dan berapa poinnya.
+2. **Hook tesis kontrarian**: kalimat pertama membantah dugaan umum
+   dengan kerangka "bukan karena X, tapi karena Y". Seluruh video
+   sesudahnya adalah pembuktian satu kalimat itu. Bentuk ini untuk
+   video pendapat/prinsip tanpa daftar poin.
+
+## Badan: poin bernomor jangan–lakukan–rasakan
+
+Untuk video panduan berpoin, tiap poin tiga langkah tetap:
+
+1. **Label konsep**: nomor urut + satu istilah, istilah teknis boleh
+   bahasa Inggris dan menjadi kata kunci besar di poster beat itu.
+2. **Larangan**: satu kalimat "jangan ..." yang menyebut kebiasaan
+   salah yang paling umum, konkret dan bisa dibayangkan.
+3. **Perintah + rasa**: satu kalimat perintah sederhana, ditutup
+   manfaat yang dirasakan, bukan spesifikasi teknis.
+
+Tiga poin adalah ukuran baku. Dua poin terasa kurang, empat poin
+memaksa tempo naik dan beat diam hilang. Poin diurutkan dari yang
+paling mendasar ke yang paling terasa hasilnya.
+
+Untuk video tesis tanpa poin: badan adalah dua kalimat elaborasi yang
+mempertajam kontras hook, contoh sederhana lawan contoh berlebihan,
+lalu berhenti. Tidak ditambah poin baru di tengah.
+
+## Simpulan dan CTA
+
+- Simpulan memakai kerangka yang sama di kedua video referensi:
+  "bukan tentang seberapa banyak X, tapi seberapa Y". Kerangka
+  bukan-X-tapi-Y ini adalah tanda tangan penutupnya; pakai untuk
+  menggeser ukuran keberhasilan penonton dari kuantitas ke kualitas.
+- Sebelum simpulan, satu kalimat jembatan yang merangkum manfaat
+  seluruh poin dalam bahasa hasil, bukan mengulang daftar poin.
+- CTA satu kalimat janji seri: ikuti akun untuk insight dan tips
+  berikutnya. CTA menyebut manfaat lanjutan, bukan memohon. Sesuaikan
+  dengan aturan CTA satu kata terkunci tiap kanal bila kanal itu
+  memilikinya; jangan dua CTA dalam satu video.
+
+## Bahasa
+
+- Sapaan akrab orang kedua, kalimat aktif, kata kerja perintah untuk
+  langkah praktik. Istilah teknis hanya yang jadi label konsep;
+  penjelasan sesudahnya bahasa sehari-hari.
+- Tidak ada kalimat pembuka basa-basi, tidak ada "di video kali ini
+  kita akan membahas". Kalimat pertama sudah isi.
+- Angka dan jumlah disebut eksplisit di hook dan ditepati persis di
+  badan. Janji tiga hal berarti tepat tiga poin.
+
+## Kaitan dengan visual dan gerak
+
+- Naskah dikunci per kalimat sebelum adegan dirancang; tiap kalimat
+  jadi satu beat dengan satu kata kunci besar (poster-editorial-kinetik).
+- Label konsep poin adalah beat diagram: visual menunjukkan larangan
+  dan perintahnya, bukan sekadar menghias istilahnya.
+- Beat diam ditaruh pada kalimat simpulan atau kata kunci terpenting,
+  sejalan hukum jeda VO universal: jeda sesudah hook, antar poin, dan
+  sebelum simpulan dirancang di naskah, bukan ditambal di render.
+- Kata yang diucapkan dan kata yang tampil sama. Poster tidak
+  menampilkan kalimat yang tidak ada di narasi, narasi tidak menyebut
+  hal yang tidak ditunjukkan.
+
+## Larangan
+
+- Dua topik dalam satu video, poin tanpa larangan konkret, perintah
+  tanpa manfaat yang dirasakan.
+- Hook yang menjanjikan jumlah lalu badan tidak menepatinya.
+- Simpulan mengulang daftar poin; simpulan harus menggeser cara
+  penonton menilai, bukan merangkum isi.
+- Menyalin kalimat narasi video referensi. Polanya yang dipakai,
+  kalimatnya ditulis untuk topik dan kanal kita sendiri.
+
+## Pemeriksaan sebelum VO (masuk preflight naskah)
+
+- Hook termasuk satu dari dua bentuk di atas dan selesai di bawah
+  sepuluh detik.
+- Jumlah poin sama dengan janji hook; tiap poin punya label, larangan,
+  perintah, dan rasa.
+- Tiap kalimat 8–16 kata, kata kunci di akhir kalimat, satu beat
+  per kalimat.
+- Simpulan berbentuk bukan-X-tapi-Y, CTA satu dan berupa janji seri.
+- Total kata sesuai target durasi pada tempo ±2 kata per detik,
+  sudah termasuk tambahan jeda VO universal.
