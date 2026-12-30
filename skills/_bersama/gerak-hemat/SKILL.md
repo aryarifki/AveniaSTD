@@ -63,6 +63,40 @@ Adryan 30 Desember 2026: RAEA berjalan sendiri dulu.
 - Diam visual sejalan dengan hukum jeda VO universal AveniaSTD: jeda
   suara dan jeda gerak dirancang bersama, bukan saling menimpa.
 
+## Isi poin dari video referensi
+
+Narasi video pertama adalah daftar tips agar motion graphic tidak kaku,
+dan tiap poinnya adalah satu prinsip di atas. Urutan dan isi poinnya:
+
+1. **Easing**: jangan biarkan objek bergerak dengan kecepatan yang
+   sama. Atur percepatan dan perlambatannya supaya gerak terasa lebih
+   smooth.
+2. **Stagger**: jangan munculkan semua elemen secara bersamaan.
+   Berikan sedikit jeda antar elemen supaya animasi terasa lebih
+   dinamis.
+3. **Anticipation**: sebelum objek bergerak ke arah tujuan, berikan
+   sedikit gerakan awal ke arah sebaliknya.
+
+Penutup video pertama: teknik sederhana ini membuat animasi terasa
+lebih hidup; motion graphic yang bagus bukan soal banyaknya efek,
+tetapi seberapa natural mengatur setiap gerakannya.
+
+Narasi video kedua adalah tesis pendampingnya, bukan daftar poin:
+
+- Editan terlihat mahal bukan karena banyaknya efek, tetapi karena
+  editor tahu kapan membuat sesuatu bergerak dan kapan membiarkannya
+  diam.
+- Visual sederhana dengan komposisi tepat bisa lebih menarik daripada
+  puluhan animasi berlebihan.
+- Editing bukan soal banyaknya efek, tetapi seberapa kuat pesan yang
+  disampaikan.
+
+Daftar ini adalah contoh isi yang membayar janji hook-nya, sekaligus
+kurikulum gerak baku gaya ini: easing, stagger, anticipation, lalu
+diam. Video panduan kita boleh memakai kurikulum yang sama untuk
+topik gerak, dan pola poinnya, label, larangan, perintah, rasa,
+dipakai untuk topik lain.
+
 ## Aturan turunan
 
 - Satu gerak utama per beat. Elemen lain diam atau bergerak sangat

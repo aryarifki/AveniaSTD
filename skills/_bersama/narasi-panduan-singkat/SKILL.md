@@ -57,6 +57,22 @@ menjawab janji itu. Tidak ada poin yang melenceng dari janji hook.
   satu pasangan janji dan pembayaran. Baca hook dan tiap poin, tiap
   poin harus terdengar sebagai jawaban, bukan topik baru.
 
+Contoh pemetaan janji ke isi dari video referensi pertama:
+
+- Janji hook: rahasia membuat animasi motion graphic tidak kaku.
+- Masalah: motion graphic penonton masih kaku dan kurang natural.
+- Janji jumlah: tiga hal.
+- Poin 1 Easing, jangan biarkan objek bergerak dengan kecepatan yang
+  sama, atur percepatan dan perlambatannya agar lebih smooth.
+- Poin 2 Stagger, jangan munculkan semua elemen secara bersamaan,
+  berikan sedikit jeda agar animasi lebih dinamis.
+- Poin 3 Anticipation, sebelum objek bergerak ke arah tujuan,
+  berikan gerakan awal ke arah sebaliknya.
+- Jembatan: teknik sederhana ini membuat animasi terasa lebih hidup.
+- Simpulan: bukan soal banyaknya efek, tetapi seberapa natural
+  mengatur setiap gerakannya.
+- CTA: ikuti akun untuk insight dan tips berikutnya.
+
 ## Badan: poin bernomor jangan–lakukan–rasakan
 
 Untuk video panduan berpoin, tiap poin tiga langkah tetap:
