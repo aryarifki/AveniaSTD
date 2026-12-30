@@ -1,11 +1,11 @@
-    # Format 3 — Suararumput Bergoyang
-    slug: format3
-    name: "Format 3 — Suararumput Bergoyang"
-    vo_model: gemini-3.8-flash-lite-tts
-    vo_voice: Sulafat
-    intro: "tidak tercatat; PERLU VERIFIKASI"
-    watermark: "PERLU VERIFIKASI"
-    render: InstaBox utama, VM cadangan, engine raea terpin
-    gaya: orang pertama, roasting frontal bertegangan bingkai besar di awal
+# Format 3 — Suararumput Bergoyang
+slug: format3
+name: "Format 3 — Suararumput Bergoyang"
+vo_model: gemini-3.8-flash-lite-tts
+vo_voice: Sulafat
+intro: "tidak tercatat; PERLU VERIFIKASI"
+watermark: "PERLU VERIFIKASI"
+render: InstaBox utama, VM cadangan, engine raea terpin
+gaya: orang pertama, roasting frontal bertegangan bingkai besar di awal
 aturan: serang logika bukan orang; kloning suara dilarang; boneka panel berhenti khusus Format 3
 vo: Sulafat sekali take, vonis VO dulu baru render

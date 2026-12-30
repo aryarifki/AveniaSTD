@@ -1,12 +1,12 @@
-    # jaritangan.studio
-    slug: jaritangan
-    name: "jaritangan.studio"
-    vo_model: gemini-3.8-flash-lite-tts
-    vo_voice: Orus
-    intro: "tidak"
-    watermark: "ya"
-    render: InstaBox utama, VM cadangan, engine raea terpin
-    kanal: psikologi uang
+# jaritangan.studio
+slug: jaritangan
+name: "jaritangan.studio"
+vo_model: gemini-3.8-flash-lite-tts
+vo_voice: Orus
+intro: "tidak"
+watermark: "ya"
+render: InstaBox utama, VM cadangan, engine raea terpin
+kanal: psikologi uang
 logo: sidik jari
 format: [format1-maskot, format2-kinetik, format4-infografis]
 aturan_format: sebelum produksi tanya format dan rekomendasikan satu, keputusan Adryan

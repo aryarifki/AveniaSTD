@@ -1,10 +1,10 @@
-    # Mesin Bantu
-    slug: mesin-bantu
-    name: "Mesin Bantu"
-    vo_model: gemini-3.8-flash-lite-tts
-    vo_voice: Achird
-    intro: "ya, 8 detik mulai episode kedua"
-    watermark: "ya"
-    render: InstaBox utama, VM cadangan, engine raea terpin
-    niche: Android+AI, tolak menyempit
+# Mesin Bantu
+slug: mesin-bantu
+name: "Mesin Bantu"
+vo_model: gemini-3.8-flash-lite-tts
+vo_voice: Achird
+intro: "ya, 8 detik mulai episode kedua"
+watermark: "ya"
+render: InstaBox utama, VM cadangan, engine raea terpin
+niche: Android+AI, tolak menyempit
 suara_catatan: Achird tercatat ep3

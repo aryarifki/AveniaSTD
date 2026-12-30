@@ -1,11 +1,11 @@
-    # Berkas Warga
-    slug: berkas-warga
-    name: "Berkas Warga"
-    vo_model: gemini-3.8-flash-lite-tts
-    vo_voice: Kore
-    intro: "ya, 8 detik mulai episode kedua"
-    watermark: "ya"
-    render: InstaBox utama, VM cadangan, engine raea terpin
-    niche: masalah dan alur hukum penyelidikan sampai keputusan hakim, bukan berkas/dokumen
+# Berkas Warga
+slug: berkas-warga
+name: "Berkas Warga"
+vo_model: gemini-3.8-flash-lite-tts
+vo_voice: Kore
+intro: "ya, 8 detik mulai episode kedua"
+watermark: "ya"
+render: InstaBox utama, VM cadangan, engine raea terpin
+niche: masalah dan alur hukum penyelidikan sampai keputusan hakim, bukan berkas/dokumen
 suara_terkunci: Kore sejak ep03
 fokus: ya, bersama Meja Pikiran
