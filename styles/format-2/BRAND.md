@@ -58,10 +58,11 @@ HUD tetap, `parallax = 0.0`:
 
 - **Barcode atas**: `x = 460..620` (`cx 0.50`, `w 0.15`), `y = 64..104`,
   `opacity 0.85`.
-- **Label tepi kiri**: `x = 58`, `y = 1160`, `rotate(-90deg)`,
-  kategori/kanal, `18–22px`, `letter-spacing 6px`, `opacity 0.7`.
-- **Label tepi kanan**: `x = 1022`, `y = 760`, `rotate(90deg)`,
-  identitas gaya/seri, `18–22px`, `letter-spacing 6px`, `opacity 0.7`.
+- **Label kanal di bawah barcode**: `JARITANGAN STUDIO`, horizontal,
+  rata tengah (`cx 0.50`), `y = 112..136` tepat di bawah barcode,
+  `18–22px`, `letter-spacing 6px`, `opacity 0.7`.
+- **Label tepi vertikal dihapus**: `PSIKOLOGI UANG` dan label tepi kanan
+  lama tidak dipakai lagi; teks kategori kanal hilang dari frame.
 - **Orbital Bezier hairline arcs**: 1–2 garis, `stroke rgba(20,20,20,0.12)`,
   `strokeWidth 2px`, tanpa isi, lapisan latar `parallax 0.35`.
 
@@ -74,9 +75,10 @@ cincin iris `stroke 6..12`, bola penanda `r 38..65`, geometri aksen).
 - **4 zona** (`composition_zone`): `A_teks_atas`, `B_teks_bawah`,
   `C_teks_tengah`, `D_split_diagonal`; tidak boleh sama 2 beat
   berurutan.
-- **5 transisi** (`transition_out.type`, `5–12 frame`, tanpa
+- **7 transisi** (`transition_out.type`, `5–12 frame`, tanpa
   crossfade): `zoom_portal` (10–12f), `split_curtain` (7–10f),
-  `ring_iris` (5–8f), `slash_wipe` (6–8f), `contrast_cut` (8f);
+  `ring_iris` (5–8f), `slash_wipe` (6–8f), `contrast_cut` (8f),
+  `flash_blur` (6–8f), `spill_wipe` (8–12f);
   tidak > 2 kali berturut-turut.
 - **5 aksen kata kunci** (`keyword_accent`): `orange_text`,
   `caret_wipe`, `selection_box`, `tilted_pill`, `strikethrough_slash`;
@@ -137,7 +139,7 @@ level format.
 3. Tetap masuk akal tanpa menyebut nama format? Tidak → skill per
    format. Ya → skill bersama.
 
-Contoh dari format ini: barcode, `#ff5a00`, 5 transisi, 5 aksen, 4
+Contoh dari format ini: barcode, `#ff5a00`, 7 transisi, 5 aksen, 4
 zona → per format (skill ini). Angka frame gerak, rig kamera,
 alignment VO, kontrak SFX → bersama. Gaya baru lahir lewat pilot dan
 vonis mata Adryan.

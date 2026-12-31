@@ -20,7 +20,7 @@ Agar kamera terasa mengalir dan berdimensi (bukan sekadar zoom gambar datar), pi
 | **1. `bg_far`** | latar jauh: garis/grid/pola latar | Format 2: orbital arcs + grid blueprint · Format 4: gradient dongker + grid 90px + glow | `0.35x` | `0.40x` |
 | **2. `anchor_mid`** | jangkar komposisi (`anchor_element`) | Format 2: lingkaran oranye · Format 4: kartu `#12233F` · Format 1: tanah/latar navy | `0.75x` | `0.80x` |
 | **3. `subject_fg`** | Subjek ilustrasi/foto, diagram, dan teks beat | semua gaya | `1.00x` | `1.00x` |
-| **4. `hud_fixed`** | HUD tetap yang tidak ikut kamera | Format 2: barcode + label tepi · Format 4: label sumber · gaya lain: sesuai skill gaya | `0.00x` (diam) | `0.00x` (diam) |
+| **4. `hud_fixed`** | HUD tetap yang tidak ikut kamera | Format 2: barcode + label kanal di bawah barcode · Format 4: label sumber · gaya lain: sesuai skill gaya | `0.00x` (diam) | `0.00x` (diam) |
 
 *Rumus di RAEA*: Untuk lapisan dengan faktor `k`, transformasinya adalah:
 `translate3d(${camX * k}px, ${camY * k}px, 0) scale(${1 + (camScale - 1) * k})` dengan `transformOrigin: "540px 960px"` (atau titik fokus beat).

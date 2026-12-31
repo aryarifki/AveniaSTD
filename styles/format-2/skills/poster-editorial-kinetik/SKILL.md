@@ -1,6 +1,6 @@
 ---
 name: poster-editorial-kinetik
-description: Skill gaya Format 2 poster-kinetik (jaritangan). Sistem visual dan koreografi poster editorial vertikal 1080x1920 30fps untuk RAEA murni, kanvas putih tulang, jangkar lingkaran oranye, tipografi Anton/Playfair/Plus Jakarta Sans, 4 zona tata letak, 5 transisi mekanis, 5 aksen kata kunci. Cakupan satu gaya: Format 2 saja.
+description: Skill gaya Format 2 poster-kinetik (jaritangan). Sistem visual dan koreografi poster editorial vertikal 1080x1920 30fps untuk RAEA murni, kanvas putih tulang, jangkar lingkaran oranye, tipografi Anton/Playfair/Plus Jakarta Sans, 4 zona tata letak, 7 transisi mekanis, 5 aksen kata kunci. Cakupan satu gaya: Format 2 saja.
 ---
 # Poster Editorial Kinetik
 
@@ -32,10 +32,9 @@ Sistem desain dan koreografi gerak untuk video vertikal `1080x1920` @ `30fps` di
 Motif berikut dirender di **lapisan HUD teratas (`parallax = 0.0`)** agar menjadi bingkai poster editorial yang stabil saat kanvas di dalamnya bergerak:
 
 1. **Barcode atas**: di tengah atas, `x = 460..620` (`cx = 0.50`, `w = 0.15`), `y = 64..104`, `opacity: 0.85`.
-2. **Label tepi vertikal**:
-   - Kiri (`x = 58`, `y = 1160`, `rotate(-90deg)`): kategori/kanal (`PSIKOLOGI UANG`), `18–22px`, `letter-spacing: 6px`, `opacity: 0.7`.
-   - Kanan (`x = 1022`, `y = 760`, `rotate(90deg)`): identitas gaya/seri (`JARITANGAN STUDIO`), `18–22px`, `letter-spacing: 6px`, `opacity: 0.7`.
-3. **Orbital Bezier Hairline Arcs (Lapisan Latar `parallax = 0.35`)**:
+2. **Label kanal di bawah barcode**: `JARITANGAN STUDIO`, horizontal, rata tengah (`cx = 0.50`), `y = 112..136` (tepat di bawah barcode), `18–22px`, `letter-spacing: 6px`, `opacity: 0.7`. Satu-satunya teks identitas kanal di HUD.
+3. **Label tepi vertikal dihapus**: label tepi kiri (`PSIKOLOGI UANG`) dan label tepi kanan lama (`JARITANGAN STUDIO`) tidak dipakai lagi; teks nama kanal pindah ke bawah barcode, teks kategori kanal dihilangkan dari frame.
+4. **Orbital Bezier Hairline Arcs (Lapisan Latar `parallax = 0.35`)**:
    - 1–2 garis lengkung tipis (`stroke: rgba(20,20,20,0.12)`, `strokeWidth: 2px`, tanpa isi) menyapu diagonal/orbital melintasi kanvas di belakang subjek.
    - Berfungsi mengikat ruang negatif dan menjadi penunjuk arah gerak mata.
 
@@ -84,7 +83,7 @@ Kelimanya dipakai bergantian; aksen yang sama tidak dipakai lebih dari 2 beat be
 
 ## 6. Katalog 5 Transisi Elemen-ke-Elemen (5–12 Frame, Tanpa Crossfade)
 
-**DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 5 transisi mekanis cepat (`5–12 frame` = `0.17–0.40 detik`). Nilai sah `transition_out.type` di scene spec gaya ini:
+**DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 7 transisi mekanis cepat (`5–12 frame` = `0.17–0.40 detik`). Nilai sah `transition_out.type` di scene spec gaya ini:
 
 | Nama Transisi (nilai `transition_out.type`) | Durasi | Mekanik Eksekusi di RAEA | Kapan Dipakai |
 | :--- | :--- | :--- | :--- |
@@ -93,6 +92,8 @@ Kelimanya dipakai bergantian; aksen yang sama tidak dipakai lebih dari 2 beat be
 | **3. `ring_iris` (Expanding Ring Iris)** | `5–8 frame` | Cincin oranye (`border: 10px solid #ff5a00`) membesar dari `r=120px` ke `r=1400px` (`easeOutCubic`) sementara subjek baru `scale(0.65 -> 1.0)` di pusat cincin. | Transisi antar metafora subjek atau antar angka |
 | **4. `slash_wipe` (Slash / Parallel Line Wipe)** | `6–8 frame` | 1 batang oranye diagonal (`-32deg`, tebal `28px`) ATAU 2 garis horizontal oranye paralel menyapu menembus frame (`0 -> 100%` lebar kanvas) sambil memotong lapisan beat lama. | Transisi cepat antar langkah/poin berurutan |
 | **5. `contrast_cut` (Full-Bleed Contrast Cut + Blueprint Out)** | `8 frame` | Potongan tegas ke 1 beat latar gelap (`#141414`) dengan foto/siluet grayscale + push-in lambat; lalu wipe putih ke grid blueprint tipis (`90px x 90px`, `rgba(20,20,20,0.10)`) untuk CTA. | Puncak emosi sebelum kesimpulan & CTA |
+| **6. `flash_blur` (White Flash + Zoom Blur)** | `6–8 frame` | Layar memutih `opacity 0 -> 1 -> 0` (`easeOutCubic`) sambil beat lama zoom `1.0 -> 1.35` ber-motion blur; beat baru muncul dari `scale 0.9 -> 1.0` saat putih meredup. | Potong bab / pergantian topik keras |
+| **7. `spill_wipe` (Color Spill from Bottom)** | `8–12 frame` | Bidang warna aksen (pakai `#ff5a00`, satu-satunya aksen beat) naik dari tepi bawah dengan tepi bergelombang (`clip-path` gelombang), menutup beat lama lalu menyusut ke atas membuka beat baru. | Pergantian bab terang ↔ gelap / klimaks angka |
 
 Transisi yang sama tidak dipakai lebih dari 2 kali berturut-turut. Transisi `contrast_cut` adalah satu-satunya beat kontras penuh gaya ini (maksimal 1 per video) dan menutup ke penutup blueprint.
 
@@ -107,7 +108,7 @@ Transisi dan penempatan gaya ini bukan potong-tempel, tapi morph. Aturan mengika
 - **Lingkaran oranye bertransformasi fungsi antar beat**: jangkar latar, bola kecil penunjuk, diagram lingkaran/pie, cincin, pegas/jejak gerak, sorotan. Ia benang merah yang berubah peran, bukan dekorasi yang hanya bergeser.
 - **Teks dinamis per kata**: frasa pengantar dan kata kunci berpindah posisi, ukuran, dan arah masuk antar beat mengikuti ucapan dan ruang negatif; font display/aksen/badan dipakai bergantian peran.
 - **Garis lengkung penghubung tipis** menghubungkan subjek, lingkaran, dan kata kunci, digambar mengikuti gerak beat.
-- **Barcode dan label vertikal tetap** sebagai penanda seri; penutup blueprint. Tanpa caption karaoke.
+- **Barcode dan label kanal di bawah barcode tetap** sebagai penanda seri; penutup blueprint. Tanpa caption karaoke.
 
 ---
 
@@ -118,14 +119,14 @@ Transisi dan penempatan gaya ini bukan potong-tempel, tapi morph. Aturan mengika
 - **TIDAK ADA** font sistem default (`Arial`, `Georgia`); wajib `Anton`, `Playfair Display`, `Plus Jakarta Sans`.
 - **TIDAK ADA** caption karaoke bakar, label internal (`b1`, `segmen`), atau lebih dari 1 elemen oranye dominan per beat.
 - **TIDAK ADA** penyalinan aset, teks, atau brand video referensi.
-- **TIDAK ADA** pemakaian HUD barcode, palet putih tulang, atau 5 transisi di atas pada gaya lain; itu milik Format 2.
+- **TIDAK ADA** pemakaian HUD barcode, palet putih tulang, atau 7 transisi di atas pada gaya lain; itu milik Format 2.
 
 ---
 
 ## 9. Pemeriksaan Preflight Gaya Ini
 
 - `composition_zone` bergantian dari 4 nilai; tidak ada 2 beat berurutan sama.
-- `transition_out.type` dari 5 nilai di atas; tidak > 2 kali berturut-turut; `duration_frames` `5–12`.
+- `transition_out.type` dari 7 nilai di atas; tidak > 2 kali berturut-turut; `duration_frames` `5–12`.
 - `keyword_accent` dari 5 nilai di atas; tidak > 2 kali berturut-turut.
 - `anchor_element.wujud = "lingkaran"`, tepat 1 elemen oranye dominan per beat.
 - Teks di dalam `x = 86..994`, `y = 260..1536`; ruang negatif `>= 45%`; ruang sekitar teks `>= 80px`.

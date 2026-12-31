@@ -53,6 +53,7 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angk
 ---
 
 ## 3. Relasi Suara, Beat VO, dan Pengarahan
+- **Potong antar-bab menempel beat audio**: pergantian bab/segmen menempel onset audio (hit musik atau kata pertama), bukan potong di tengah jeda; elemen pembawa (angka/objek) menyeberang di jendela transisi.
 
 - **Jangkar VO**: Suara Orus (`gemini-3.8-flash-tts`), `130–133 wpm`, jeda antar kalimat `0,90–0,93 detik`, **beat mengikuti alignment kata sebenarnya** (toleransi kata kunci `<= 3 frame`), **tanpa caption karaoke bakar**.
 - **Jeda VO = Jendela Transisi**: Manfaatkan jeda antar kalimat (`0,90–0,93s` = `27–28 frame`) untuk menyelesaikan hold akhir kalimat lama + mengeksekusi transisi cepat `6–10 frame` ke beat baru, sehingga beat baru sudah siap di layar saat kata pertama kalimat berikutnya terucap.
@@ -60,7 +61,21 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angk
 
 ---
 
-## 4. Larangan Mutlak
+## 4. Penghitung Angka (Count-Up)
+Angka yang berubah nilainya di layar tidak boleh muncul jadi (cut) kecuali angka itu memang nilai akhir diam.
+- **Durasi**: `8–14 frame` (`0.27–0.47s`), `easeOutCubic`, berhenti tepat di nilai final.
+- **Nilai antar-frame** dihitung dari nilai awal → final di brief, tidak boleh mengarang nilai antara di luar rentang itu.
+- **Berhenti tegas**: nilai final ditahan `>= 45 frame`; tidak ada angka yang berubah lagi sesudah berhenti.
+- **Larangan**: angka berubah tanpa perubahan data di brief; angka berputar/denyut terus-menerus setelah final; count-up untuk angka yang tidak punya nilai awal di naskah.
+
+## 5. Efek Gerak Ringan (Blur, Glow, Grain, Shadow)
+Efek visual hanya boleh menempel pada jendela gerak, bukan dekorasi tetap.
+- **Motion blur**: hanya selama transisi `5–12 frame` (skala/geser cepat); nol di masa diam.
+- **Glow / kilat terang**: hanya di titik potong bab atau kata kunci, maksimal `8–10 frame`; tidak berdenyut loop.
+- **Grain dan bayangan lembut**: amplitudo tetap, tidak berubah antar frame; bayangan mengikuti elemen, bukan animasi sendiri.
+- **Larangan**: blur di elemen yang sudah menetap; glow berdenyut terus-menerus; efek per frame yang membuat frame tenang tidak tenang.
+
+## 6. Larangan Mutlak
 
 - **DILARANG** memakai `beatOp` crossfade lambat (`0.3–0.6s`) di tempat yang sama antar-beat.
 - **DILARANG** animasi melayang/berdenyut terus-menerus (*idle bobbing/pulsing*) pada elemen yang sudah menetap.

@@ -18,7 +18,7 @@
 
 - Putih tulang, hitam, satu oranye jenuh. Satu lingkaran oranye jangkar
   berpindah antar segmen lewat arcs dengan anticipation menyusut sebelum
-  pindah. Barcode kecil, label vertikal, penutup blueprint.
+  pindah. Barcode kecil, label kanal di bawah barcode, penutup blueprint.
 - Hook rahasia + janji jumlah dibayar poin bernomor, kata kunci besar per
   segmen (BOCOR, PERTAMA, RUPIAH, 10 MENIT, SADARNYA), simpulan
   bukan-X-tapi-Y.
@@ -138,8 +138,8 @@ Koreografi yang mengikat gaya ini:
   Jakarta Sans), tetap lega satu kata kunci dominan per beat.
 - Garis lengkung penghubung tipis menghubungkan subjek, lingkaran,
   dan kata kunci, digambar mengikuti gerak beat.
-- Barcode dan label vertikal tetap sebagai penanda seri; penutup
-  blueprint. Tanpa caption karaoke.
+- Barcode dan label kanal di bawah barcode tetap sebagai penanda seri;
+  penutup blueprint. Tanpa caption karaoke.
 
 ## Gerakan kamera mengalir (teguran Adryan 31 Des 2026)
 
@@ -152,3 +152,22 @@ gerakan per beat dicatat di storyboard/scene. Urutan master
 "Gaji Naik, Gaya Ikut Naik": dolly-in, truck-kanan, tilt-naik,
 pan-kiri, dolly-out, orbit-2d, truck-kiri, dolly-in, pan-kanan,
 tilt-turun, orbit-2d, dolly-in, dolly-out.
+
+## Perkaya Format 2 dari bedah @kokoh_cheng (31 Des 2026)
+Referensi `kokoh_cheng` (720x1280, 30fps, 89,8s, 2694 frame) dibedah
+dengan `bedah-video-referensi`. Diambil sistemnya, bukan isi, teks,
+logo, atau paletnya; palet tetap Format 2 (`#f7f3ea`, `#141414`,
+`#ff5a00`). Yang masuk:
+- **Label kanal pindah**: `JARITANGAN STUDIO` horizontal tepat di bawah
+  barcode (`cx 0.50`, `y = 112..136`); label tepi vertikal kiri/kanan
+  dihapus, `PSIKOLOGI UANG` tidak lagi tampil di frame.
+- **2 transisi baru** (total 7): `flash_blur` (6–8f, kilat terang +
+  zoom blur) dan `spill_wipe` (8–12f, bidang oranye naik dari bawah
+  bertepi gelombang). Keduanya memakai `#ff5a00` dan dihitung satu
+  aksen oranye beat itu.
+- **Penghitung angka dan efek gerak ringan** masuk ke skill bersama
+  `gerak-hemat` (seksi 4–5): count-up 8–14 frame berhenti di nilai
+  final, blur hanya di jendela transisi, glow hanya di titik potong.
+- **Potong antar-bab menempel beat audio** masuk `gerak-hemat` seksi 3.
+Yang sengaja tidak diambil: palet `#f2f2f2/#09060a/#c60d2a`, grid 60px,
+watermark lingkaran, HUD bab `XX / 05` dan arc progres, logo kanan atas.
