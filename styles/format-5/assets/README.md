@@ -6,4 +6,4 @@ kode (`styles/format-5/skills/dunia-3d-realistis/SKILL.md`).
 
 Yang boleh masuk sini hanya aset berlisensi tercatat per berkas
 (path, source, license) di manifest episode dan di registri folder
-ini. Aset dari kanal referensi `byyuhwa` tidak boleh disalin.
+ini. Aset dari video referensi `byyuhwa` tidak boleh disalin.

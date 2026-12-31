@@ -1,13 +1,12 @@
 # Skills Format 5
 
-Satu skill gaya: `dunia-3d-realistis/SKILL.md`. Cakupannya satu
-gaya, Format 5 saja — sembilan teknik membangun dunia 3D, urutan
-membangun dari bentuk abu-abu ke hasil akhir, urutan alat, biaya
-terukur dan batasnya, gerbang kualitas per teknik.
+Satu skill: `dunia-3d-realistis/SKILL.md` — cara membangun video
+dunia 3D realistis di RAEA murni: sembilan teknik (procedural
+geometry, shadow mapping, procedural texture, normal mapping,
+weathering, instancing, atmospheric fog, color grading, planar
+reflection), urutan membangun dari bentuk abu-abu ke hasil akhir,
+terjemahan GLSL→TSL, biaya yang terukur dan batasnya, gerbang
+bukti per teknik.
 
-Status: **kandidat**. Skill ini mengikat setelah pilot lulus vonis
-mata Adryan.
-
-Skill lintas format tetap di `skills/_bersama/`; teknik yang nanti
-terbukti dipakai lebih dari satu format boleh naik ke sana sebagai
-aturan mekanis, tetapi rupa khas gaya ini tinggal di sini.
+Bentuk penyampaian (narasi, HUD, tata letak, palet, CTA) tidak
+termasuk cakupan skill ini.
