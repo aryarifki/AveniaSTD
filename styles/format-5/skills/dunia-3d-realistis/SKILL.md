@@ -27,16 +27,14 @@ referensi, jadi tidak ada terjemahan shader. HyperFrames hanya alat
 bantu: HTML + `<canvas>`, disapu per frame lewat event `hf-seek`,
 ditangkap headless Chrome, dijahit ffmpeg.
 
-Render **di kontainer `deb-arya` memakai GPU Zygone (VirGL)**.
-Chromium mewarisi:
+Render **di InstaBox**, bukan di kontainer `deb-arya`. Mesin
+`muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten `/data`,
+auto-suspend 30 menit, maksimal jalan 120 menit. Render panjang
+dipecah per chunk. Akses InstaBox dipasang dari sisi GRIM; tidak ada
+helper, kunci, atau kredensial InstaBox di kontainer.
 
-```bash
-export GALLIUM_DRIVER=virpipe
-export VTEST_SOCKET_NAME=/run/zygone/virgl
-```
-
-Tanpa soket itu render jatuh ke SwiftShader (software) dan tetap
-jalan, hanya lambat.
+Tanpa GPU, Chromium memakai SwiftShader (software): 5,7 dtk/frame di
+`1080x1920`.
 
 ## Doktrin
 
@@ -312,7 +310,9 @@ dulu, bukan teknik lain — di referensi pun disebut bonus.
 
 Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
 SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
-`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000:
+`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. InstaBox
+`muse-vm` 4 vCPU juga tanpa GPU; angka ini berlaku untuk render di
+InstaBox sampai diukur ulang di sana:
 
 | Ukuran | Hasil |
 |---|---|
@@ -320,10 +320,6 @@ SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
 | **Per frame** | **5,7 dtk** (`confirmed`) |
 | 360 frame (pilot 12 dtk) | **≈ 34 menit**, ekstrapolasi linear, **belum diuji penuh** |
 | Chromium | `--enable-unsafe-swiftshader` wajib, kalau tidak WebGL ditolak |
-
-Dengan GPU Zygone (VirGL) waktu itu **harus turun**, tetapi angka
-barunya `UNVERIFIED` — belum terukur di sesi ini karena
-`/run/zygone` belum ada. Ukur ulang sebelum render panjang.
 
 Biaya bangun sekali-mount (Node 24, aarch64, terukur): 8.000 genteng
 0,2 ms; 50.000 matriks 30,6 ms; noise 512x512 80,4 ms; voronoi

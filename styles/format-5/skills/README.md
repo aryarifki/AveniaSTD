@@ -9,9 +9,10 @@ abu-abu ke hasil akhir, bukti per teknik, batasnya, dan biaya
 terukur.
 
 Mesin: **HyperFrames**, bukan RAEA (RAEA tanpa build Linux ARM64;
-kontainer `deb-arya` aarch64). Render di kontainer memakai GPU Zygone
-(VirGL), env `GALLIUM_DRIVER=virpipe` dan
-`VTEST_SOCKET_NAME=/run/zygone/virgl`.
+kontainer `deb-arya` aarch64). Render dijalankan di **InstaBox**
+mesin `muse-vm` (4 vCPU, 8 GiB, 20 GiB `/data` persisten,
+auto-suspend 30 menit, maks jalan 120 menit), bukan di kontainer;
+render panjang dipecah per chunk.
 
 Bentuk penyampaian (narasi, HUD, tata letak, palet, CTA) tidak
 termasuk cakupan skill ini.

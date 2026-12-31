@@ -21,7 +21,7 @@ fi
 "$HOME/.local/bin/raea" --help >/dev/null && echo "raea jalan (terpin $RAEA_VERSION)"
 
 # --- Catatan riwayat VM (bukan aturan render aktif; aturan render
-# HyperFrames ada di docs/ATURAN-TERKUNCI.md: GPU Zygone VirGL) ---
+# HyperFrames ada di docs/ATURAN-TERKUNCI.md: render utama InstaBox) ---
 # 1. Sandbox Bubblewrap: probe bawaan lulus tetapi mount --proc /proc
 #    ditolak kontainer VM, raea check/render mati. Perbaikan lokal minimal
 #    pada uji 30 Des: probe di ~/.raea/share/raea/sdk/wall.ts diubah ikut

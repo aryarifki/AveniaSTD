@@ -24,11 +24,13 @@ dibuktikan pilot bila menyangkut gaya.
   tidak bisa sebelum pilot, dibuktikan dengan uji. Satu format satu
   mesin; tidak mencampur dua mesin dalam satu episode tanpa
   keputusan Adryan. Mesin format-3 mengikuti gayanya nanti.
-  **Render HyperFrames di kontainer `deb-arya` memakai GPU Zygone
-  (VirGL)**: Chromium mewarisi `GALLIUM_DRIVER=virpipe` dan
-  `VTEST_SOCKET_NAME=/run/zygone/virgl`. Tanpa soket itu render
-  jatuh ke SwiftShader (software). RAEA tetap jalan di mesinnya
-  sendiri (`tools/setup-raea.sh`).
+  **Render HyperFrames dijalankan di InstaBox, bukan di kontainer.**
+  Mesin `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten
+  `/data`, auto-suspend 30 menit, maksimal jalan 120 menit. Render
+  panjang dipecah per chunk supaya tidak menabrak batas 120 menit.
+  Akses InstaBox dipasang dari sisi GRIM; **tidak ada helper, kunci,
+  atau kredensial InstaBox di kontainer**. RAEA tetap jalan di
+  mesinnya sendiri (`tools/setup-raea.sh`).
 - **Lisensi aset tercatat** per berkas di manifest sebelum aset
   dipakai, termasuk font, gambar, musik, dan SFX.
 - **Gerbang Adryan**: vonis mata dan telinga Adryan untuk rasa dan

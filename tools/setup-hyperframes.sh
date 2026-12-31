@@ -3,15 +3,16 @@
 # Mesin kedua (keputusan Adryan 31 Des 2026): khusus format yang tidak
 # bisa dikerjakan RAEA, contohnya dunia 3D realistis Format 5.
 # Syarat: Node 22.19+, ffmpeg, chromium (headless Chrome menangkap
-# frame; SwiftShader cukup bila VirGL tidak ada).
+# frame).
 # Lisensi Apache 2.0, tanpa biaya render.
 #
-# Render dijalankan DI KONTAINER deb-arya memakai GPU Zygone (VirGL).
-# Chromium harus mewarisi dua env ini:
-#   GALLIUM_DRIVER=virpipe
-#   VTEST_SOCKET_NAME=/run/zygone/virgl
-# Kalau soket tidak ada, render jatuh ke SwiftShader dan tetap jalan,
-# hanya lambat. Render panjang dipecah per chunk (maks 120 menit/run).
+# Render HyperFrames dijalankan di InstaBox (muse-vm: 4 vCPU, 8 GiB,
+# 20 GiB /data, auto-suspend 30 menit, maks jalan 120 menit), BUKAN
+# di kontainer deb-arya. Akses InstaBox dipasang dari sisi GRIM; tidak
+# ada helper atau kunci InstaBox di kontainer ini.
+# Render panjang dipecah per chunk (maks 120 menit/run). Tanpa GPU
+# Chromium memakai SwiftShader: 5,7 dtk/frame di 1080x1920 (360 frame
+# ≈ 34 menit, belum teruji penuh).
 set -euo pipefail
 HYPERFRAMES_VERSION="0.10.84"
 
@@ -30,14 +31,9 @@ echo "node $(node -v) ok"
 ffmpeg -version | head -1
 chromium --version 2>/dev/null || chromium-browser --version 2>/dev/null || google-chrome --version
 
-# GPU Zygone: wariskan ke Chromium, lalu cek apakah soketnya hidup.
-export GALLIUM_DRIVER="${GALLIUM_DRIVER:-virpipe}"
-export VTEST_SOCKET_NAME="${VTEST_SOCKET_NAME:-/run/zygone/virgl}"
-if [ -S "$VTEST_SOCKET_NAME" ]; then
-  echo "GPU Zygone (VirGL) siap: $VTEST_SOCKET_NAME"
-else
-  echo "PERINGATAN: $VTEST_SOCKET_NAME tidak ada; render pakai SwiftShader (software, ~5,7 dtk/frame di 1080x1920)"
-fi
+# Render di InstaBox (muse-vm), bukan di kontainer ini. Tidak ada GPU
+# di jalur kontainer; SwiftShader ~5,7 dtk/frame di 1080x1920.
+echo "render di InstaBox (muse-vm), bukan di kontainer ini"
 
 npx --yes "hyperframes@${HYPERFRAMES_VERSION}" --version
 echo "hyperframes ${HYPERFRAMES_VERSION} siap"

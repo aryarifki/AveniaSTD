@@ -25,16 +25,16 @@ video referensi — jadi tidak ada terjemahan shader. HyperFrames hanya
 alat bantu: HTML + `<canvas>`, disapu per frame lewat event
 `hf-seek`, ditangkap headless Chrome, lalu dijahit ffmpeg.
 
-**Render di kontainer `deb-arya` memakai GPU Zygone (VirGL)**, bukan
-mesin lain. Chromium mewarisi dua env ini:
+**Render dijalankan di InstaBox**, bukan di kontainer `deb-arya`.
+Mesin `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten `/data`,
+auto-suspend 30 menit, maksimal jalan 120 menit. Render panjang
+dipecah per chunk supaya tidak menabrak batas 120 menit. Akses
+InstaBox dipasang dari sisi GRIM; tidak ada helper, kunci, atau
+kredensial InstaBox di kontainer ini.
 
-```bash
-export GALLIUM_DRIVER=virpipe
-export VTEST_SOCKET_NAME=/run/zygone/virgl
-```
-
-Kalau soket itu tidak ada, render jatuh ke SwiftShader (software) dan
-tetap jalan, hanya lambat.
+Tanpa GPU, Chromium di InstaBox memakai SwiftShader (software):
+5,7 dtk/frame di `1080x1920`, 360 frame ≈ 34 menit (belum teruji
+penuh).
 
 ## Metode: satu dunia, dibangun bertahap
 
@@ -288,7 +288,9 @@ bagian dari delapan.
 
 Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
 SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
-`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000:
+`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. InstaBox
+`muse-vm` 4 vCPU juga tanpa GPU; angka ini berlaku untuk render di
+InstaBox sampai diukur ulang di sana:
 
 | Ukuran | Hasil |
 |---|---|
@@ -296,11 +298,6 @@ SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
 | **Per frame** | **5,7 dtk** (`confirmed`) |
 | 360 frame (pilot 12 dtk) | **≈ 34 menit**, ekstrapolasi linear, **belum diuji penuh** |
 | Chromium | `--enable-unsafe-swiftshader` wajib, kalau tidak WebGL ditolak |
-
-Dengan GPU Zygone (VirGL) waktu itu **harus turun**, tetapi angka
-barunya `UNVERIFIED` — belum terukur di sesi ini karena
-`/run/zygone` belum ada. Ukur ulang sebelum menjadwalkan render
-panjang.
 
 Biaya bangun sekali-mount (Node 24, aarch64, terukur):
 
@@ -360,5 +357,6 @@ Satu objek kecil di lereng, satu kamera, satu cahaya. Empat fase:
 | b4 | 270–360 | atmospheric fog → color grading → planar reflection |
 
 Belum dirender: menunggu jadwal dari Adryan. Perkiraan waktu render
-≈ 34 menit di SwiftShader (belum teruji penuh); dengan Zygone harus
-lebih cepat dan belum terukur.
+di InstaBox ≈ 34 menit untuk 360 frame di SwiftShader (ekstrapolasi
+dari 5,7 dtk/frame, belum teruji penuh). Satu chunk 12 dtk masih di
+bawah batas 120 menit; render panjang dipecah per chunk.
