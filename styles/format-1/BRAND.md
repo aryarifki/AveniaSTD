@@ -75,7 +75,7 @@ sini — kalau butuh terkunci, putuskan di README gaya lalu salin.
 - Palet putih tulang + satu oranye jenuh `#ff5a00` milik Format 2.
 - Dongker gradient `#0D2142→#06101F`, grid 90px, kartu `#12233F`,
   glow biru milik Format 4.
-- Tema gelap berkartu `#0d0d10/#222227/#de785d` kandidat Format 5.
+- Dunia 3D realistis `#121418` + lime `#c6f367` kandidat Format 5.
 - Maskot atau aset kanal lama dilarang; karakter wajib baru dari
   primitif RAEA.
 - Label internal, nomor segmen, nama prinsip, istilah produksi dilarang

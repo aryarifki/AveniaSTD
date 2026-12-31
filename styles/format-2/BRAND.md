@@ -108,7 +108,7 @@ cincin iris `stroke 6..12`, bola penanda `r 38..65`, geometri aksen).
 - Karakter koin/syal teal/latar navy Format 1 dilarang masuk poster.
 - Dongker gradient, grid 90px, glow biru, kartu `#12233F` Format 4
   dilarang; Format 2 tidak memakai tema gelap data-science.
-- Tema gelap berkartu `#0d0d10/#222227/#de785d` kandidat Format 5
+- Dunia 3D realistis `#121418` + lime `#c6f367` kandidat Format 5
   dilarang ditempel ke sini.
 - Lebih dari satu aksen oranye dominan per segmen; foto stok atau aset
   gaya kanal lain; label beat/segmen/nomor internal di teks layar;

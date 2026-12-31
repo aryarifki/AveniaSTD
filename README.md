@@ -14,7 +14,7 @@ AveniaSTD/
 │   ├── format-2/        # poster-kinetik (jaritangan)
 │   ├── format-3/        # kanal @suararumput.bergoyang, gaya belum dipilih
 │   ├── format-4/        # infografis-data (jaritangan)
-│   ├── format-5/        # kandidat tema gelap berkartu, belum ada pilot
+│   ├── format-5/        # kandidat dunia-3d-realistis, belum ada pilot
 │   └── format-N/        # README.md, BRAND.md, skills/, artifacts/,
 │                        # assets/, kit/, tools/
 ├── config/              # konfigurasi kanal + akun (bukan gaya)
@@ -47,8 +47,9 @@ Tiga gaya pilot tahap 1 tanpa VO lulus vonis mata Adryan 30 Desember
 `infografis-data`. Tiap gaya punya `README.md`, `BRAND.md`, dan skill
 gayanya sendiri.
 
-Format 3 belum punya gaya resmi; Format 5 kandidat dari bedah
-`@aksara.motion`, lahir lewat pilot dan vonis mata Adryan. Antrean
+Format 3 belum punya gaya resmi; Format 5 kandidat dunia 3D
+realistis dari bedah video referensi `byyuhwa`, lahir lewat pilot
+dan vonis mata Adryan. Antrean
 perkaya ketiga gaya resmi: custom font berlisensi tercatat dan animasi
 transisi antar beat.
 

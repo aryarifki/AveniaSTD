@@ -180,7 +180,7 @@ folder per format bernomor. Jalur di catatan lama adalah riwayat;
 jalur aktif sekarang `styles/format-1` (karakter), `styles/format-2`
 (poster-kinetik), `styles/format-3` (kanal @suararumput.bergoyang,
 gaya belum dipilih), `styles/format-4` (infografis-data),
-`styles/format-5` (kandidat tema gelap berkartu). Konfigurasi kanal
+`styles/format-5` (kandidat dunia-3d-realistis). Konfigurasi kanal
 dan akun pindah ke `config/<kanal>/`. Artifact, aset, kit, tools, dan
 skill per format tinggal di folder formatnya; yang lintas format tetap
 di `skills/_bersama/`, `tools/`, `assets/`. `scenes/` dan `kit/` akar

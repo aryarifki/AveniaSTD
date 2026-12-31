@@ -22,7 +22,7 @@ styles/format-N/
 | `format-2` | jaritangan | poster-kinetik (putih tulang, satu oranye, lingkaran jangkar) | LULUS 30 Des 2026, ada `BRAND.md` |
 | `format-3` | format3 (@suararumput.bergoyang) | belum dipilih | kanal ada, gaya belum |
 | `format-4` | jaritangan | infografis-data (dongker gradient, grid 90px, kartu `#12233F`) | LULUS 30 Des 2026, ada `BRAND.md` |
-| `format-5` | belum ditentukan | kandidat tema gelap berkartu (bedah `@aksara.motion`) | kandidat, belum ada pilot |
+| `format-5` | belum ditentukan | dunia-3d-realistis (dunia 3D dibangun per teknik, bedah `byyuhwa`) | kandidat, ada `BRAND.md` + skill gaya, belum ada pilot |
 
 Format 6 dan seterusnya dibuat dengan cara yang sama: satu folder
 bernomor, satu gaya, satu `BRAND.md` sesudah pilot lulus vonis mata

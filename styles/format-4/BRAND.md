@@ -102,7 +102,7 @@ gaya; yang mengikat adalah aturan koreksi.
 - Palet putih tulang, satu oranye `#ff5a00`, lingkaran oranye jangkar,
   barcode, 7 transisi Format 2 dilarang di sini.
 - Karakter koin/syal teal/latar navy Format 1 dilarang masuk kartu data.
-- Tema gelap berkartu `#0d0d10/#222227/#de785d` kandidat Format 5
+- Dunia 3D realistis `#121418` + lime `#c6f367` kandidat Format 5
   dilarang ditempel ke sini.
 - Data contoh dilarang diklaim sebagai data survei atau fakta lapangan;
   label sumber wajib.
