@@ -7,7 +7,7 @@ mesin sebelum render (preflight) dan sesudah render (gerbang angka QC),
 supaya "30 detik" berarti tepat 900 frame dan 1.440.000 sampel audio,
 bukan kira-kira.
 
-Dua berkas per episode di `artifacts/<kanal>/<ep>/00_plan/`:
+Dua berkas per episode di `styles/format-N/artifacts/<ep>/00_plan/`:
 
 - `BRIEF.md` — brief manusiawi mengikuti templat di bawah.
 - `brief.json` — pendamping mesinnya, skema sama dengan contoh di
@@ -23,8 +23,9 @@ sesudah render. Lihat `docs/PREFLIGHT.md`.
 ```markdown
 # Brief — <judul episode>
 
-- Kanal: <kanal> · Akun: <akun tujuan terbit> · Gaya: <gaya di styles/>
-- Profil narasi: <profil_narasi kanal di channels/<kanal>/channel.yaml;
+- Format: <styles/format-N> · Kanal: <kanal> · Akun: <akun tujuan terbit> ·
+  Gaya: <nama gaya format itu>
+- Profil narasi: <profil_narasi kanal di config/<kanal>/channel.yaml;
   gaya narasi tiap kanal berbeda, skill perancang-vo-narasi>
 - Janji hook: <satu kalimat janji yang dibayar seluruh isi>
 - Perubahan penonton: <satu kalimat, penonton berubah dari apa jadi apa>
@@ -47,7 +48,7 @@ Segmen berurutan tanpa celah dan tanpa tumpang tindih, menutup durasi
 penuh dari 0 sampai durasi target. Satu segmen satu kalimat narasi,
 kata kunci di akhir kalimat, prinsip gerak disebut namanya bersama
 geraknya (skill gerak-hemat; prinsip karakter di
-`channels/jaritangan/styles/karakter/skills/animasi-karakter-bergerak`
+`styles/format-1/skills/animasi-karakter-bergerak`
 bila episode memakai karakter).
 
 ## Larangan eksplisit
@@ -70,8 +71,9 @@ bila episode memakai karakter).
 
 ## Contoh terisi singkat (vertikal 30 detik)
 
-- Kanal: jaritangan · Akun: instagram-jaritangan.studio ·
-  Gaya: poster-kinetik (nama gaya di `channels/<kanal>/styles/`, bukan
+- Format: `styles/format-2` (poster-kinetik) ·
+  Kanal: jaritangan · Akun: instagram-jaritangan.studio ·
+  Gaya: poster-kinetik (nama gaya = folder `styles/format-N/`, bukan
   nama skill; skill gayanya `poster-editorial-kinetik`)
 - Janji hook: rahasia membuat uang tidak bocor di akhir bulan.
 - Spesifikasi: 1080x1920, 30fps, 30 detik = tepat 900 frame;

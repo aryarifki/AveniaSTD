@@ -173,3 +173,15 @@ beat kontras, koreografi morph) pindah dari `storyboard-adegan` ke
 skill gaya Format 2; `storyboard-adegan` tinggal kontrak kolom dan
 rujukan cakupan. Nama skill tidak lagi dipakai sebagai nama gaya;
 contoh brief memakai nama gaya `poster-kinetik`.
+
+## Catatan struktur folder (31 Des 2026)
+Keputusan Adryan 31 Des 2026: `channels/` diganti `styles/`, satu
+folder per format bernomor. Jalur di catatan lama adalah riwayat;
+jalur aktif sekarang `styles/format-1` (karakter), `styles/format-2`
+(poster-kinetik), `styles/format-3` (kanal @suararumput.bergoyang,
+gaya belum dipilih), `styles/format-4` (infografis-data),
+`styles/format-5` (kandidat tema gelap berkartu). Konfigurasi kanal
+dan akun pindah ke `config/<kanal>/`. Artifact, aset, kit, tools, dan
+skill per format tinggal di folder formatnya; yang lintas format tetap
+di `skills/_bersama/`, `tools/`, `assets/`. `scenes/` dan `kit/` akar
+dihapus.

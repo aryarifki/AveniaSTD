@@ -11,7 +11,7 @@ kanal dan tanpa aturan produksi lama. Yang dipertahankan dari sistem
 sebelumnya hanya kontrak artifact dan QC preflight.
 
 Keluaran tahap ini: kartu ide dan brief terukur di
-`artifacts/<kanal>/<ep-id>_<slug>/00_plan/`, tercatat di
+`styles/format-N/artifacts/<ep-id>_<slug>/00_plan/`, tercatat di
 `manifest.json`, siap dinilai Adryan lalu diteruskan ke
 perancang-vo-narasi dan storyboard-adegan. Workflow 01, artifact
 `00_plan` sampai `05_publish` sesuai docs/ARTIFACT.md.
@@ -81,9 +81,10 @@ Kartu disimpan `00_plan/kartu-ide.json` plus ringkasan terbaca
 }
 ```
 
-`style` hanya gaya resmi kanal itu di `channels/<kanal>/styles/`
-atau `pilot-baru` bila episode ini pilot gaya; gaya baru tidak
-dianggap resmi sebelum pilotnya lulus vonis mata Adryan.
+`format` wajib menyebut nomor format (`styles/format-N/`); `style`
+hanya gaya resmi format itu di `styles/format-N/README.md` atau
+`pilot-baru` bila episode ini pilot gaya. Gaya baru tidak dianggap
+resmi sebelum pilotnya lulus vonis mata Adryan.
 
 ## Brief terukur dan manifest
 

@@ -7,7 +7,7 @@ description: Skema scene-spec.json dan kontrak storyboard adegan RAEA (1080x1920
 
 Storyboard di AveniaSTD adalah **`00_plan/scene-spec.json`** yang menjadi sumber kebenaran langsung bagi kode adegan RAEA (`adegan.tsx`). Setiap parameter visual, gerak, transisi, dan kamera wajib tertulis sebagai angka/nama teknik yang bisa dieksekusi tanpa menebak.
 
-Skill ini hanya mengatur **kontrak dan kolom lintas format**. Aturan koreografi khas gaya (wujud jangkar, daftar zona, daftar transisi, daftar aksen kata kunci, HUD) hidup di skill gaya masing-masing di `channels/<kanal>/styles/<gaya>/skills/`. Daftar gaya resmi per kanal: `channels/<kanal>/styles/README.md`.
+Skill ini hanya mengatur **kontrak dan kolom lintas format**. Aturan koreografi khas gaya (wujud jangkar, daftar zona, daftar transisi, daftar aksen kata kunci, HUD) hidup di skill gaya masing-masing di `styles/format-N/skills/`. Daftar gaya resmi per format: `styles/README.md`.
 
 ---
 
@@ -74,7 +74,7 @@ Setiap beat wajib mengisi seluruh field berikut. Nilai yang contohnya bergantung
 - **Alignment Kata Sebenarnya**: `keyword_time_s` berasal dari timestamp kata sebenarnya (toleransi `<= 3 frame` = `0.10s`). Tanpa caption karaoke bakar.
 - **Backsound & SFX**: `audio_cue` dirancang sejak menyusun teks narasi dan menempel pada peristiwa gerak (`transition_out` dan onset `keyword`).
 - **Isyarat audio per beat**: Wajib terisi dari rancangan narasi skill `perancang-vo-narasi`: mood dan dinamika backsound bab itu, titik SFX pada kata/ilustrasi beat itu, dan level relatif terhadap VO. Beat tanpa isyarat audio dinyatakan hening yang dirancang.
-- **Gaya resmi kanal**: Mengikuti `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis mata Adryan dinyatakan pilot.
+- **Gaya resmi format**: Mengikuti `styles/format-N/`; gaya yang belum lulus pilot bervonis mata Adryan dinyatakan pilot.
 
 ---
 
@@ -131,8 +131,8 @@ Aturan koreografi khas gaya (wujud `anchor_element`, daftar `composition_zone`, 
 
 | Gaya | Skill gaya |
 |---|---|
-| Format 1 `karakter` | `channels/jaritangan/styles/karakter/skills/animasi-karakter-bergerak/SKILL.md` |
-| Format 2 `poster-kinetik` | `channels/jaritangan/styles/poster-kinetik/skills/poster-editorial-kinetik/SKILL.md` |
-| Format 4 `infografis-data` | `channels/jaritangan/styles/infografis-data/skills/infografis-data-kinetik/SKILL.md` |
+| Format 1 `karakter` | `styles/format-1/skills/animasi-karakter-bergerak/SKILL.md` |
+| Format 2 `poster-kinetik` | `styles/format-2/skills/poster-editorial-kinetik/SKILL.md` |
+| Format 4 `infografis-data` | `styles/format-4/skills/infografis-data-kinetik/SKILL.md` |
 
 Gaya yang belum punya skill gaya belum boleh dirender penuh; bikin skill gayanya dulu dari README gaya, atau tanya Adryan.

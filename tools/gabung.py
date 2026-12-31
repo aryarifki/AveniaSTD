@@ -6,7 +6,7 @@ output_sha256 diverifikasi; satu saja tidak cocok, gabung berhenti.
 Stream-copy ffmpeg concat; codec/width/height/fps antar-chunk wajib sama
 (diperiksa ffprobe bila ada). timescale bukan gerbang.
 
-Pakai: gabung.py --manifest artifacts/<kanal>/<ep>/manifest.json --out master.mp4
+Pakai: gabung.py --manifest styles/format-N/artifacts/<ep>/manifest.json --out master.mp4
 """
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
 from pathlib import Path

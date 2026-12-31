@@ -9,7 +9,7 @@ dibuktikan pilot bila menyangkut gaya.
 
 ## Yang berlaku
 
-- **Artifact**: `artifacts/<kanal>/<ep-id>_<slug>/`, tahap
+- **Artifact**: `styles/format-N/artifacts/<ep-id>_<slug>/`, tahap
   `00_plan` sampai `05_publish`, satu `manifest.json` pusat
   kebenaran, `05_publish` immutable. Detail docs/ARTIFACT.md.
 - **QC preflight**: tidak ada render penuh sebelum preflight lulus;
@@ -22,8 +22,9 @@ dibuktikan pilot bila menyangkut gaya.
 - **Gerbang Adryan**: vonis mata dan telinga Adryan untuk rasa dan
   gaya; persetujuan Adryan sebelum generate berbayar dan sebelum
   posting.
-- **Gaya baru lewat pilot**: gaya masuk `channels/<kanal>/styles/`
-  hanya sesudah pilotnya lulus vonis mata Adryan.
+- **Gaya baru lewat pilot**: gaya masuk `styles/format-N/`
+  (satu folder per format, README + BRAND + skills) hanya sesudah
+  pilotnya lulus vonis mata Adryan.
 - **Klaim berjangkar**: fakta dan angka di konten punya sumber
   tercatat; yang belum terverifikasi ditandai PERLU VERIFIKASI dan
   tidak naik naskah. Data contoh ilustrasi dilabeli sebagai contoh.

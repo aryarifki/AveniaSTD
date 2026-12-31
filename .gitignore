@@ -1,9 +1,14 @@
+# artifact per format
+styles/format-*/artifacts/*
+!styles/format-*/artifacts/README.md
+artifacts/_shared/
 artifacts/*
 !artifacts/README.md
-artifacts/_shared/
+# media
 *.mp4
 *.wav
 *.mp3
+# lain
 __pycache__/
 .DS_Store
 .env

@@ -42,11 +42,11 @@ def teks_layar(spec):
 def periksa_brief(brief):
     """Brief terukur (workflow/01-riset-naskah/BRIEF-TERUKUR.md):
     angka persis yang bisa diaudit mesin sebelum render."""
-    for kunci in ("channel", "account", "style", "hook_promise"):
+    for kunci in ("format", "channel", "account", "style", "hook_promise"):
         if not str(brief.get(kunci, "")).strip():
             gagal("BRIEF-IDENTITAS", f"{kunci} kosong")
     if not any(k == "BRIEF-IDENTITAS" for _, k, _ in hasil):
-        lulus("BRIEF-IDENTITAS", "kanal/akun/gaya/janji hook terisi")
+        lulus("BRIEF-IDENTITAS", "format/kanal/akun/gaya/janji hook terisi")
 
     spec = brief.get("spec") or {}
     durasi, fps = spec.get("duration_s"), spec.get("fps")

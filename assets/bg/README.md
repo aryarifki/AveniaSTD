@@ -2,7 +2,7 @@
 
 ## Format 4 `infografis-data` (berlaku, koreksi 31 Des 2026)
 
-Background Format 4 **satu dongker gradient tetap sepanjang video**, bukan pustaka latar yang berganti per beat. Aturan lengkap: `channels/jaritangan/styles/infografis-data/README.md` (seksi "Koreksi background") dan `channels/jaritangan/styles/infografis-data/skills/infografis-data-kinetik/SKILL.md`.
+Background Format 4 **satu dongker gradient tetap sepanjang video**, bukan pustaka latar yang berganti per beat. Aturan lengkap: `styles/format-4/README.md` (seksi "Koreksi background") dan `styles/format-4/skills/infografis-data-kinetik/SKILL.md`.
 
 - Isi: `linear-gradient(160deg,#0D2142,#0A1834 / #0A1628,#06101F)`, grid data halus `90px` `rgba(56,189,248,0.10)` bergeser pelan, glow radial biru bernapas, titik data paralaks, scrim dan vignette.
 - Variasi antar beat datang dari infografis hidupnya, bukan pergantian background.

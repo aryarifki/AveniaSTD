@@ -5,19 +5,17 @@ Kontrak artifact AveniaSTD, engine `raea`.
 ## Struktur
 
 ```
-artifacts/
+styles/format-N/artifacts/
 ├── _shared/                  # cache lintas-episode, TIDAK di-commit
-└── <kanal>/
-    └── <ep-id>_<slug>/
-        ├── manifest.json     # pusat kebenaran episode
-        ├── 00_plan/          # RESEARCH.md, SCRIPT.md, TIMELINE.json, scene-spec.json
-        ├── 01_audio/         # takes/, VO.wav, WORDS.tsv, mix.wav
-        ├── 02_assets/        # gambar/video, STYLE_LOCK
-        ├── 03_chunks/        # chunk render raea + json per chunk
-        ├── 04_qc/            # contact sheet, QC_REPORT.md, hasil preflight
-        └── 05_publish/       # master final, thumbnail, metadata, signoff.json
+└── <ep-id>_<slug>/
+    ├── manifest.json         # pusat kebenaran episode
+    ├── 00_plan/              # RESEARCH.md, SCRIPT.md, TIMELINE.json, scene-spec.json
+    ├── 01_audio/             # takes/, VO.wav, WORDS.tsv, mix.wav
+    ├── 02_assets/            # gambar/video, STYLE_LOCK
+    ├── 03_chunks/            # chunk render raea + json per chunk
+    ├── 04_qc/                # contact sheet, QC_REPORT.md, hasil preflight
+    └── 05_publish/           # master final, thumbnail, metadata, signoff.json
 ```
-
 ## Aturan
 
 - Tahap N hanya membaca tahap < N dan menulis ke foldernya sendiri.
@@ -30,7 +28,8 @@ artifacts/
 
 ## Kontrak manifest.json
 
-- `channel`, `episode`, `slug`, `title`.
+- `format` (nomor format, mis. `format-2`), `channel`, `episode`,
+  `slug`, `title`. Jalur artifact ikut format, bukan ikut kanal.
 - `master_spec`: width/height/fps/codec/profile/audio_sr. `timescale`
   hanya catatan profil (`timescale_note`), bukan gerbang gabung.
 - `timeline`: `{path, sha256}` menunjuk `00_plan/TIMELINE.json`;

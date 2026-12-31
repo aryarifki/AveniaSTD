@@ -39,7 +39,7 @@ Prinsip diadaptasi dari format brief terukur code2video-nano
 `BRIEF.md` (templat `workflow/01-riset-naskah/BRIEF-TERUKUR.md`),
 diaudit alat yang sama:
 
-`python3 tools/preflight.py artifacts/<kanal>/<ep>/00_plan/brief.json`
+`python3 tools/preflight.py styles/format-N/artifacts/<ep>/00_plan/brief.json`
 
 - BRIEF-IDENTITAS: kanal, akun, gaya, janji hook terisi.
 - BRIEF-FRAME: frames tepat durasi x fps. BRIEF-SAMPEL: audio_samples
