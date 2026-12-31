@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # Setup HyperFrames terpin untuk AveniaSTD. Versi: 0.10.84.
-# Mesin kedua (keputusan Adryan 31 Des 2026): khusus format yang tidak
-# bisa dikerjakan RAEA, contohnya dunia 3D realistis Format 5.
+# Mesin kedua (keputusan Adryan 31 Des 2026): panduan pilihan untuk
+# format yang tidak bisa dikerjakan RAEA, contohnya dunia 3D
+# realistis Format 5. Pengguna bebas memilih mesin dan mengkustomisasi.
 # Syarat: Node 22.19+, ffmpeg, chromium (headless Chrome menangkap
 # frame).
 # Lisensi Apache 2.0, tanpa biaya render.
 #
-# Render HyperFrames dijalankan di InstaBox (muse-vm: 4 vCPU, 8 GiB,
-# 20 GiB /data, auto-suspend 30 menit, maks jalan 120 menit), BUKAN
-# di kontainer deb-arya. Akses InstaBox dipasang dari sisi GRIM; tidak
-# ada helper atau kunci InstaBox di kontainer ini.
-# Render panjang dipecah per chunk (maks 120 menit/run). Tanpa GPU
-# Chromium memakai SwiftShader: 5,7 dtk/frame di 1080x1920 (360 frame
-# ≈ 34 menit, belum teruji penuh).
+# Mesin render dipilih per produksi, tidak ada mesin wajib. Contoh
+# teruji: InstaBox muse-vm (4 vCPU, 8 GiB, 20 GiB /data persisten) dan
+# VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB). Keduanya CPU
+# SwiftShader tanpa GPU. Catat mesin, renderer, dan biaya per frame di
+# brief (00_plan/brief.json) dan manifest episode.
+# Render panjang dipecah per chunk. Tanpa GPU Chromium memakai
+# SwiftShader: 5,7 dtk/frame di 1080x1920 (360 frame ≈ 34 menit,
+# belum teruji penuh).
 set -euo pipefail
 HYPERFRAMES_VERSION="0.10.84"
 
@@ -31,9 +33,9 @@ echo "node $(node -v) ok"
 ffmpeg -version | head -1
 chromium --version 2>/dev/null || chromium-browser --version 2>/dev/null || google-chrome --version
 
-# Render di InstaBox (muse-vm), bukan di kontainer ini. Tidak ada GPU
-# di jalur kontainer; SwiftShader ~5,7 dtk/frame di 1080x1920.
-echo "render di InstaBox (muse-vm), bukan di kontainer ini"
+# Mesin render dipilih per produksi (InstaBox / VM Antigravity /
+# lainnya). Tanpa GPU SwiftShader ~5,7 dtk/frame di 1080x1920.
+echo "mesin render dipilih per produksi; catat mesin, renderer, biaya per frame di brief dan manifest"
 
 npx --yes "hyperframes@${HYPERFRAMES_VERSION}" --version
 echo "hyperframes ${HYPERFRAMES_VERSION} siap"

@@ -67,8 +67,8 @@ def validate(path):
         for k in ["id", "engine", "start", "end", "expected_frames", "path",
                   "input_hash", "output_sha256", "status"]:
             if k not in c: masalah.append(f"chunks[{i}] kunci hilang: {k}")
-        if c.get("engine") != "raea":
-            masalah.append(f"chunks[{i}] engine={c.get('engine')!r}, wajib raea")
+        if c.get("engine") not in ("raea", "hyperframes"):
+            masalah.append(f"chunks[{i}] engine={c.get('engine')!r}, wajib raea|hyperframes")
         if c.get("output_sha256") and not SHA_RE.match(str(c["output_sha256"])):
             masalah.append(f"chunks[{i}].output_sha256 bukan sha256")
     for i, a in enumerate(m.get("assets") or []):

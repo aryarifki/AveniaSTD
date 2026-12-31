@@ -1,8 +1,10 @@
 # AveniaSTD
 
-Workflow produksi video vertikal dua kanal di **dua kompor**: RAEA
-mesin utama, HyperFrames mesin untuk format yang tidak bisa dikerjakan
-RAEA (keputusan Adryan 31 Des 2026, lihat `docs/ATURAN-TERKUNCI.md`).
+Workflow produksi video vertikal dua kanal. Dua kompor sebagai
+panduan pilihan: RAEA pas untuk format yang bisa dikerjakannya,
+HyperFrames pas untuk yang tidak bisa (keputusan Adryan 31 Des 2026,
+lihat `docs/ATURAN-TERKUNCI.md`). Pengguna bebas memilih mesin render
+dan mengkustomisasi; mesin dipilih per produksi.
 Gaya tidak diikat ke kanal: satu kanal bisa
 memakai beberapa format, satu format bisa lahir tanpa kanal.
 

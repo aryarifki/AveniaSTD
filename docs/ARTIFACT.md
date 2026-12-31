@@ -1,7 +1,8 @@
 # Kontrak Artifact
 
-Kontrak artifact AveniaSTD, dua mesin: `raea` dan `hyperframes`
-(lihat `docs/ATURAN-TERKUNCI.md`, aturan dua kompor).
+Kontrak artifact AveniaSTD, dua mesin sebagai panduan: `raea` dan
+`hyperframes` (lihat `docs/ATURAN-TERKUNCI.md`). Mesin render dipilih
+per produksi; pengguna bebas memakai dan mengkustomisasi.
 
 ## Struktur
 
@@ -48,6 +49,10 @@ styles/format-N/artifacts/
 - `assets[]`: registri lisensi per berkas: path, source, license.
 - `beban_biaya`: waktu mulai-selesai per tahap dicatat saat tahap
   berjalan, biaya per video (kredit, jumlah generate, lisensi aset).
+  Wajib juga: `mesin` (mis. `instabox-muse-vm` / `vm-antigravity`),
+  `renderer` (mis. `swiftshader`), dan `biaya_per_frame` detik per
+  frame; belum diukur ditulis `UNVERIFIED`. Mesin dipilih per
+  produksi, tidak ada mesin wajib.
 - `publish`: URL per permukaan (IG, FB, YouTube, TikTok) sesudah terbit.
 
 Buat dan validasi dengan `tools/manifest.py`.

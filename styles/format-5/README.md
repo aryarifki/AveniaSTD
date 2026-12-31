@@ -11,30 +11,34 @@ Sumber teknik: bedah video referensi 720x1280, 30 fps, 3092 frame,
 103,07 dtk. Yang dipakai dari referensi hanya **daftar dan urutan
 teknik**; sisanya bukti bahwa urutan itu bekerja.
 
-## Mesin: HyperFrames (kompor kedua)
+## Mesin: HyperFrames (panduan pilihan, bukan ikatan)
 
-Format 5 **tidak dikerjakan RAEA**. Alasan terukur: RAEA hanya punya
-build Linux `x86_64` (`tools/setup-raea.sh`, syarat glibc >= 2.39 +
-CPU AVX, tanpa build ARM64), sedangkan kontainer `deb-arya` aarch64.
-Keputusan Adryan 31 Des 2026: dua kompor, dan format yang tidak bisa
-dikerjakan RAEA memakai **HyperFrames** (`tools/setup-hyperframes.sh`,
-terpin `0.10.84`).
+Format 5 **cocok memakai HyperFrames**, bukan RAEA. Alasan terukur:
+RAEA hanya punya build Linux `x86_64` (`tools/setup-raea.sh`, syarat
+glibc >= 2.39 + CPU AVX, tanpa build ARM64), sedangkan kontainer
+`deb-arya` aarch64. Keputusan Adryan 31 Des 2026: dua kompor sebagai
+panduan — format yang bisa dikerjakan RAEA pakai RAEA, yang tidak
+bisa memakai **HyperFrames** (`tools/setup-hyperframes.sh`, terpin
+`0.10.84`). Panduan, bukan kewajiban: pengguna bebas memilih mesin
+dan mengkustomisasi.
 
 Tekniknya ditulis sebagai **Three.js WebGL 2 + GLSL** — sama seperti
 video referensi — jadi tidak ada terjemahan shader. HyperFrames hanya
 alat bantu: HTML + `<canvas>`, disapu per frame lewat event
 `hf-seek`, ditangkap headless Chrome, lalu dijahit ffmpeg.
 
-**Render dijalankan di InstaBox**, bukan di kontainer `deb-arya`.
-Mesin `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten `/data`,
-auto-suspend 30 menit, maksimal jalan 120 menit. Render panjang
-dipecah per chunk supaya tidak menabrak batas 120 menit. Akses
-InstaBox dipasang dari sisi GRIM; tidak ada helper, kunci, atau
-kredensial InstaBox di kontainer ini.
+**Mesin render dipilih per produksi.** Contoh teruji: InstaBox
+`muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data` persisten) dan VM
+Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM). Keduanya jalur CPU
+**SwiftShader** tanpa GPU. Mesin lain boleh; tidak ada mesin wajib.
+Render panjang dipecah per chunk.
 
-Tanpa GPU, Chromium di InstaBox memakai SwiftShader (software):
-5,7 dtk/frame di `1080x1920`, 360 frame ≈ 34 menit (belum teruji
-penuh).
+Catat di brief (`00_plan/brief.json`) dan manifest episode: mesin
+terpilih, renderer, dan angka biaya per frame. Belum diukur =
+`UNVERIFIED`.
+
+Tanpa GPU, Chromium memakai SwiftShader (software): 5,7 dtk/frame di
+`1080x1920`, 360 frame ≈ 34 menit (belum teruji penuh).
 
 ## Metode: satu dunia, dibangun bertahap
 
@@ -288,9 +292,9 @@ bagian dari delapan.
 
 Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
 SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
-`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. InstaBox
-`muse-vm` 4 vCPU juga tanpa GPU; angka ini berlaku untuk render di
-InstaBox sampai diukur ulang di sana:
+`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. Mesin tanpa
+GPU (SwiftShader) 4 vCPU; angka ini berlaku sampai diukur ulang di
+mesin terpilih:
 
 | Ukuran | Hasil |
 |---|---|
@@ -339,8 +343,7 @@ tiap chunk dicatat di `manifest.json` dengan `engine: "hyperframes"`.
    sebelum/sesudahnya; teknik tanpa bukti = gagal.
 4. Tidak ada fotoreal palsu: bagian yang masih primitif disebut
    primitif, bukan "realistis".
-5. Satu mesin untuk episode ini: HyperFrames. Tidak dicampur RAEA
-   tanpa keputusan Adryan.
+5. Satu mesin render per episode, dicatat di brief dan manifest.
 6. Biaya yang belum terukur ditulis `UNVERIFIED`, tidak diganti
    kira-kira.
 
@@ -357,6 +360,6 @@ Satu objek kecil di lereng, satu kamera, satu cahaya. Empat fase:
 | b4 | 270–360 | atmospheric fog → color grading → planar reflection |
 
 Belum dirender: menunggu jadwal dari Adryan. Perkiraan waktu render
-di InstaBox ≈ 34 menit untuk 360 frame di SwiftShader (ekstrapolasi
-dari 5,7 dtk/frame, belum teruji penuh). Satu chunk 12 dtk masih di
-bawah batas 120 menit; render panjang dipecah per chunk.
+di mesin tanpa GPU ≈ 34 menit untuk 360 frame di SwiftShader
+(ekstrapolasi dari 5,7 dtk/frame, belum teruji penuh). Render
+panjang dipecah per chunk.

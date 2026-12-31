@@ -15,22 +15,28 @@ dibuktikan pilot bila menyangkut gaya.
 - **QC preflight**: tidak ada render penuh sebelum preflight lulus;
   brief terukur diaudit mesin; QC angka sesudah render. Detail
   docs/PREFLIGHT.md.
-- **Dua kompor (keputusan Adryan 31 Des 2026)**: repository punya
-  dua mesin render terpin. **RAEA** mesin utama untuk format yang
-  bisa dikerjakannya (Format 1, 2, 4 tetap RAEA). **HyperFrames**
-  mesin untuk format yang tidak bisa dikerjakan RAEA, contohnya
-  dunia 3D realistis Format 5; berlaku juga Format 6, 7, dan
-  seterusnya. Format baru wajib menyatakan mesinnya dan alasan RAEA
-  tidak bisa sebelum pilot, dibuktikan dengan uji. Satu format satu
-  mesin; tidak mencampur dua mesin dalam satu episode tanpa
-  keputusan Adryan. Mesin format-3 mengikuti gayanya nanti.
-  **Render HyperFrames dijalankan di InstaBox, bukan di kontainer.**
-  Mesin `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten
-  `/data`, auto-suspend 30 menit, maksimal jalan 120 menit. Render
-  panjang dipecah per chunk supaya tidak menabrak batas 120 menit.
-  Akses InstaBox dipasang dari sisi GRIM; **tidak ada helper, kunci,
-  atau kredensial InstaBox di kontainer**. RAEA tetap jalan di
-  mesinnya sendiri (`tools/setup-raea.sh`).
+- **Dua kompor (keputusan Adryan 31 Des 2026), panduan pilihan
+  bukan ikatan**: **RAEA** pas untuk format yang bisa dikerjakannya
+  (Format 1, 2, 4). **HyperFrames** pas untuk format yang tidak bisa
+  dikerjakan RAEA, contohnya dunia 3D realistis Format 5. Keduanya
+  contoh, bukan kewajiban: pengguna bebas memilih mesin render dan
+  mengkustomisasinya. Format baru menyatakan mesin pilihannya dan
+  alasannya sebelum pilot, sebagai catatan bukan syarat izin.
+- **Mesin render dipilih per produksi (keputusan Adryan 31 Des
+  2026), tidak ada mesin wajib**: render HyperFrames boleh di
+  InstaBox (contoh teruji `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB
+  `/data` persisten) atau di VM Antigravity (Ubuntu 24.04, 4 vCPU,
+  15 GiB RAM, contoh). Keduanya jalur CPU **SwiftShader** tanpa GPU.
+  Pilihan mesin mengikuti produksi, bukan aturan. **Wajib dicatat**
+  di brief (`00_plan/brief.json`) dan di manifest episode: mesin
+  terpilih, renderer, dan angka biaya per frame. Angka yang belum
+  diukur ditulis `UNVERIFIED`. Mesin bebas dipilih; pengguna
+  mengatur mesinnya sendiri.
+  RAEA tetap jalan di mesinnya sendiri (`tools/setup-raea.sh`).
+- **Aturan terikat hanya isi skill**: teknik, angka gerak, gerbang
+  kualitas, dan metode bedah di dalam `SKILL.md`. Dokumen di luar
+  skill (README workflow, README format, dokumen aturan) bersifat
+  panduan pilihan yang boleh dikustomisasi.
 - **Lisensi aset tercatat** per berkas di manifest sebelum aset
   dipakai, termasuk font, gambar, musik, dan SFX.
 - **Gerbang Adryan**: vonis mata dan telinga Adryan untuk rasa dan

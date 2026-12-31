@@ -14,24 +14,29 @@ Sumber: bedah video referensi 720x1280, 30 fps, 3092 frame,
 103,07 dtk. Yang diambil dari referensi hanya daftar dan urutan
 teknik; teks, aset, dan bentuk penyampaiannya tidak.
 
-## Mesin: HyperFrames, bukan RAEA
+## Mesin: HyperFrames (panduan pilihan)
 
-Format 5 **tidak bisa dikerjakan RAEA**: RAEA hanya punya build Linux
+Format 5 **cocok memakai HyperFrames**: RAEA hanya punya build Linux
 `x86_64` (syarat glibc >= 2.39 + CPU AVX, tanpa build ARM64;
 `tools/setup-raea.sh`), kontainer `deb-arya` aarch64. Keputusan Adryan
-31 Des 2026: dua kompor — RAEA mesin utama, **HyperFrames** mesin
-format yang tidak bisa dikerjakan RAEA (Format 5, 6, 7, dst.).
+31 Des 2026: dua kompor sebagai panduan — RAEA untuk format yang bisa
+dikerjakannya, **HyperFrames** untuk yang tidak (Format 5, 6, 7,
+dst.). Pengguna bebas memilih mesin dan mengkustomisasi; yang terikat
+di berkas ini hanya isi skill (teknik, angka gerak, gerbang kualitas,
+metode bedah).
 
 Teknik ditulis sebagai **Three.js WebGL 2 + GLSL**, sama seperti
 referensi, jadi tidak ada terjemahan shader. HyperFrames hanya alat
 bantu: HTML + `<canvas>`, disapu per frame lewat event `hf-seek`,
 ditangkap headless Chrome, dijahit ffmpeg.
 
-Render **di InstaBox**, bukan di kontainer `deb-arya`. Mesin
-`muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB disk persisten `/data`,
-auto-suspend 30 menit, maksimal jalan 120 menit. Render panjang
-dipecah per chunk. Akses InstaBox dipasang dari sisi GRIM; tidak ada
-helper, kunci, atau kredensial InstaBox di kontainer.
+**Mesin render dipilih per produksi**, tidak ada mesin wajib. Contoh
+teruji: InstaBox `muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data`
+persisten) dan VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM),
+keduanya jalur CPU SwiftShader tanpa GPU. Render panjang dipecah per
+chunk. Mesin terpilih, renderer, dan angka biaya per frame dicatat di
+brief (`00_plan/brief.json`) dan manifest episode; belum diukur =
+`UNVERIFIED`.
 
 Tanpa GPU, Chromium memakai SwiftShader (software): 5,7 dtk/frame di
 `1080x1920`.
@@ -310,9 +315,9 @@ dulu, bukan teknik lain — di referensi pun disebut bonus.
 
 Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
 SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
-`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. InstaBox
-`muse-vm` 4 vCPU juga tanpa GPU; angka ini berlaku untuk render di
-InstaBox sampai diukur ulang di sana:
+`shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. Mesin tanpa
+GPU (SwiftShader) 4 vCPU; angka ini berlaku sampai diukur ulang di
+mesin terpilih:
 
 | Ukuran | Hasil |
 |---|---|
@@ -354,6 +359,6 @@ menit per run), tiap chunk dicatat di `manifest.json` dengan
    teknik tanpa bukti = gagal.
 4. Tidak ada fotoreal palsu: bagian yang masih primitif disebut
    primitif.
-5. Satu mesin untuk episode ini: HyperFrames. Tidak dicampur RAEA
-   tanpa keputusan Adryan.
+5. Satu mesin render per episode, dicatat di brief dan manifest;
+   tidak dicampur dua mesin tanpa keputusan produksi.
 6. Biaya yang belum terukur ditulis `UNVERIFIED`.

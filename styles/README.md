@@ -37,14 +37,14 @@ Adryan.
 - **Alat bersama** (preflight, manifest, gabung, QC angka, setup RAEA,
   setup HyperFrames, VO) tetap di `tools/` akar. Alat yang menyebut
   palet/HUD/angka khas satu format tinggal di `styles/format-N/tools/`.
-- **Keputusan mesin** (keputusan Adryan 31 Des 2026, dua kompor):
-  format baru dinilai dulu bisa RAEA atau tidak, dibuktikan dengan uji,
-  baru pilih kompor. Bisa dikerjakan RAEA → RAEA. Tidak bisa (contoh:
-  dunia 3D realistis Format 5) → HyperFrames. Format baru wajib
-  menuliskan mesin dan alasan RAEA tidak bisa sebelum pilot. Satu
-  format satu mesin; tidak mencampur dua mesin dalam satu episode
-  tanpa keputusan Adryan. Format 1, 2, 4 tetap RAEA; Format 3
-  mengikuti gayanya nanti.
+- **Panduan mesin** (keputusan Adryan 31 Des 2026, dua kompor):
+  RAEA pas untuk format yang bisa dikerjakannya (contoh Format 1, 2,
+  4), HyperFrames pas untuk yang tidak bisa (contoh dunia 3D
+  realistis Format 5). Panduan pilihan, bukan ikatan: pengguna bebas
+  memilih mesin render dan mengkustomisasi. Mesin dipilih per
+  produksi dan dicatat di brief serta manifest episode. Aturan
+  terikat hanya isi skill (teknik, angka gerak, gerbang kualitas,
+  metode bedah); dokumen di luar skill bersifat panduan.
 - **Aset bersama** (font, SFX, bg) tetap di `assets/` akar dengan
   alasan tertulis; aset yang hanya dipakai satu format disalin ke
   `styles/format-N/assets/`.
