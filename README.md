@@ -1,9 +1,11 @@
 # AveniaSTD
 
 Workflow produksi video vertikal dua kanal. Dua kompor sebagai
-panduan pilihan: RAEA pas untuk format yang bisa dikerjakannya,
-HyperFrames pas untuk yang tidak bisa (keputusan Adryan 31 Des 2026,
-lihat `docs/ATURAN-TERKUNCI.md`). Pengguna bebas memilih mesin render
+panduan pilihan teknik per format: RAEA untuk yang tekniknya ditulis
+langsung, HyperFrames untuk yang ditulis WebGL 2 + GLSL apa adanya;
+RAEA jalan di semua mesin kita yang `x86_64`, yang tidak didukung
+hanya ARM64 (keputusan Adryan 31 Des 2026, lihat
+`docs/ATURAN-TERKUNCI.md`). Pengguna bebas memilih mesin render
 dan mengkustomisasi; mesin dipilih per produksi.
 Gaya tidak diikat ke kanal: satu kanal bisa
 memakai beberapa format, satu format bisa lahir tanpa kanal.
@@ -63,7 +65,9 @@ transisi antar beat.
    (docs/ARTIFACT.md); brief terukur di `00_plan/`.
 2. Workflow 01-07 berjalan berurutan, manifest diperbarui tiap tahap.
 3. Tidak ada render penuh sebelum `tools/preflight.py` lulus
-   (docs/PREFLIGHT.md).
+   (docs/PREFLIGHT.md) dan `tools/cek-versi.py` dijalankan; hasil cek
+   versi dicatat di brief dan manifest. Alat cek versi hanya melapor,
+   pin versi dihormati, update keputusan pengguna.
 4. Render RAEA di mesin yang terbukti menjalankan build-nya; chunk dan
    hash tercatat di manifest.
 5. QC angka dan QC pasca-render terukur, lalu paket terbit sesudah

@@ -32,6 +32,7 @@ def create(a):
         "audio": {"vo": None, "mix": None},
         "chunks": [], "qc_gates": {}, "assets": [],
         "beban_biaya": {}, "publish": {},
+        "cek_versi": {"waktu": None, "tabel": [], "catatan": "jalankan tools/cek-versi.py sebelum render penuh"},
     }
     out = Path(a.out)
     tmp = out.with_suffix(".tmp.json")

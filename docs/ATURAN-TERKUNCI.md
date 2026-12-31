@@ -15,13 +15,18 @@ dibuktikan pilot bila menyangkut gaya.
 - **QC preflight**: tidak ada render penuh sebelum preflight lulus;
   brief terukur diaudit mesin; QC angka sesudah render. Detail
   docs/PREFLIGHT.md.
-- **Dua kompor (keputusan Adryan 31 Des 2026), panduan pilihan
-  bukan ikatan**: **RAEA** pas untuk format yang bisa dikerjakannya
-  (Format 1, 2, 4). **HyperFrames** pas untuk format yang tidak bisa
-  dikerjakan RAEA, contohnya dunia 3D realistis Format 5. Keduanya
-  contoh, bukan kewajiban: pengguna bebas memilih mesin render dan
-  mengkustomisasinya. Format baru menyatakan mesin pilihannya dan
-  alasannya sebelum pilot, sebagai catatan bukan syarat izin.
+- **Dua kompor (keputusan Adryan 31 Des 2026), pilihan teknik per
+  format, panduan bukan ikatan**: **RAEA** untuk format yang
+  tekniknya bisa ditulis langsung (contoh Format 1, 2, 4).
+  **HyperFrames** untuk format yang tekniknya ditulis WebGL 2 + GLSL
+  apa adanya (contoh dunia 3D realistis Format 5; RAEA harus
+  menerjemahkannya ke TSL). Semua mesin render kita `x86_64` (VM
+  GRIM, InstaBox, VM Antigravity Ubuntu 24.04 4 vCPU/15 GiB) dan RAEA
+  jalan di ketiganya; yang tidak didukung RAEA hanya ARM64
+  (`tools/setup-raea.sh`). Keduanya contoh, bukan kewajiban: pengguna
+  bebas memilih mesin render dan mengkustomisasinya. Format baru
+  menyatakan mesin pilihannya dan alasannya sebelum pilot, sebagai
+  catatan bukan syarat izin.
 - **Mesin render dipilih per produksi (keputusan Adryan 31 Des
   2026), tidak ada mesin wajib**: render HyperFrames boleh di
   InstaBox (contoh teruji `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB
@@ -33,6 +38,15 @@ dibuktikan pilot bila menyangkut gaya.
   diukur ditulis `UNVERIFIED`. Mesin bebas dipilih; pengguna
   mengatur mesinnya sendiri.
   RAEA tetap jalan di mesinnya sendiri (`tools/setup-raea.sh`).
+- **Gerbang cek versi sebelum render (keputusan Adryan 31 Des 2026)**:
+  `python3 tools/cek-versi.py` wajib dijalankan sebelum render penuh;
+  hasilnya dicatat di brief (`00_plan/brief.json`) dan manifest
+  episode. Yang diperiksa: versi terpasang lawan terbaru untuk mesin
+  render episode itu (RAEA atau HyperFrames), skill yang dipakai
+  episode itu lawan commit terbaru repo, Node, ffmpeg, Chromium.
+  Alat hanya melapor: versi tertinggal dilaporkan, keputusan update
+  milik pengguna, tidak ada update diam-diam di tengah produksi, pin
+  versi (`tools/setup-*.sh`) tetap dihormati.
 - **Aturan terikat hanya isi skill**: teknik, angka gerak, gerbang
   kualitas, dan metode bedah di dalam `SKILL.md`. Dokumen di luar
   skill (README workflow, README format, dokumen aturan) bersifat
@@ -44,9 +58,9 @@ dibuktikan pilot bila menyangkut gaya.
   posting.
 - **Gaya baru lewat pilot**: gaya masuk `styles/format-N/`
   (satu folder per format, README + BRAND + skills) hanya sesudah
-  pilotnya lulus vonis mata Adryan. Sebelum pilot, format baru wajib
-  menyatakan mesinnya (RAEA atau HyperFrames) beserta alasan RAEA
-  tidak bisa, dibuktikan dengan uji.
+  pilotnya lulus vonis mata Adryan. Sebelum pilot, format baru
+  menyatakan mesinnya (RAEA atau HyperFrames) beserta alasan pilihan
+  tekniknya, sebagai catatan bukan syarat izin.
 - **Klaim berjangkar**: fakta dan angka di konten punya sumber
   tercatat; yang belum terverifikasi ditandai PERLU VERIFIKASI dan
   tidak naik naskah. Data contoh ilustrasi dilabeli sebagai contoh.

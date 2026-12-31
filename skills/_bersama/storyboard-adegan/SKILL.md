@@ -114,6 +114,7 @@ SFX mekanis, jadi angkanya berlaku di semua gaya. Berkasse lisensi tercatat per 
 
 - **Sampel Wajib**: Periksa beat hook (`b1`), transisi pertama (`b1 -> b2`), 1 beat diagram/stagger terpadat, dan penutup (`last-1 -> last`).
 - **Status terpisah**: Status mesin `tools/preflight.py` (`LULUS`/`GAGAL`/`TIDAK BISA DIPERIKSA`) terpisah dari vonis mata Adryan (`PENDING`/`APPROVED`/`REJECTED`). Render penuh menunggu preflight lulus dan sampel `APPROVED`.
+- **Gerbang cek versi (wajib)**: Sebelum render penuh jalankan `python3 tools/cek-versi.py --format format-N --engine <raea|hyperframes> --brief 00_plan/brief.json`. Tabel terpasang/terbaru/status (mesin render episode itu, skill episode itu lawan commit terbaru repo, Node, ffmpeg, Chromium) dicatat di brief dan manifest. Alat hanya melapor: versi tertinggal dilaporkan, keputusan update milik pengguna, tidak ada update diam-diam di tengah produksi, pin versi dihormati.
 - **Teks Layar Bersih**: Hanya teks penonton (`intro`, `keyword`, `sub`, label ilustrasi bila ada angka contoh). Dilarang menampilkan ID beat, nama teknik, atau klaim `PERLU VERIFIKASI`.
 
 ---

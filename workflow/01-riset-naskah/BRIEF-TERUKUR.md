@@ -18,6 +18,11 @@ Pemeriksaan: `python3 tools/preflight.py 00_plan/brief.json` sebelum
 render, `python3 tools/qc-angka.py <master> 00_plan/brief.json`
 sesudah render. Lihat `docs/PREFLIGHT.md`.
 
+Sebelum render penuh: `python3 tools/cek-versi.py --format format-N
+--engine <raea|hyperframes> --brief 00_plan/brief.json`, hasilnya
+masuk `brief.json` pada kunci `cek_versi` dan di manifest. Alat hanya
+melapor; versi tertinggal diputuskan pengguna, pin versi dihormati.
+
 ## Templat
 
 ```markdown

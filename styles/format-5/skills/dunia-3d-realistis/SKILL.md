@@ -16,14 +16,17 @@ teknik; teks, aset, dan bentuk penyampaiannya tidak.
 
 ## Mesin: HyperFrames (panduan pilihan)
 
-Format 5 **cocok memakai HyperFrames**: RAEA hanya punya build Linux
-`x86_64` (syarat glibc >= 2.39 + CPU AVX, tanpa build ARM64;
-`tools/setup-raea.sh`), kontainer `deb-arya` aarch64. Keputusan Adryan
-31 Des 2026: dua kompor sebagai panduan — RAEA untuk format yang bisa
-dikerjakannya, **HyperFrames** untuk yang tidak (Format 5, 6, 7,
-dst.). Pengguna bebas memilih mesin dan mengkustomisasi; yang terikat
-di berkas ini hanya isi skill (teknik, angka gerak, gerbang kualitas,
-metode bedah).
+Format 5 **cocok memakai HyperFrames**: teknik dunia 3D realistis
+ditulis WebGL 2 + GLSL apa adanya, RAEA harus menerjemahkannya ke
+TSL. Semua mesin render kita `x86_64` (VM GRIM, InstaBox, VM
+Antigravity Ubuntu 24.04 4 vCPU/15 GiB) dan RAEA jalan di ketiganya;
+yang tidak didukung RAEA hanya ARM64 (`tools/setup-raea.sh`).
+Keputusan Adryan 31 Des 2026: dua kompor sebagai panduan — pilihan
+teknik per format: RAEA untuk yang tekniknya ditulis langsung,
+**HyperFrames** untuk yang ditulis WebGL 2 + GLSL apa adanya (Format
+5, 6, 7, dst.). Pengguna bebas memilih mesin dan mengkustomisasi;
+yang terikat di berkas ini hanya isi skill (teknik, angka gerak,
+gerbang kualitas, metode bedah).
 
 Teknik ditulis sebagai **Three.js WebGL 2 + GLSL**, sama seperti
 referensi, jadi tidak ada terjemahan shader. HyperFrames hanya alat
@@ -32,11 +35,19 @@ ditangkap headless Chrome, dijahit ffmpeg.
 
 **Mesin render dipilih per produksi**, tidak ada mesin wajib. Contoh
 teruji: InstaBox `muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data`
-persisten) dan VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM),
-keduanya jalur CPU SwiftShader tanpa GPU. Render panjang dipecah per
-chunk. Mesin terpilih, renderer, dan angka biaya per frame dicatat di
-brief (`00_plan/brief.json`) dan manifest episode; belum diukur =
-`UNVERIFIED`.
+persisten), VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM), atau
+mesin pengguna sendiri; jalur CPU SwiftShader tanpa GPU. Render
+panjang dipecah per chunk. Mesin terpilih, renderer, dan angka biaya
+per frame dicatat di brief (`00_plan/brief.json`) dan manifest
+episode; belum diukur = `UNVERIFIED`.
+
+**Gerbang cek versi (wajib sebelum render penuh)**: jalankan
+`python3 tools/cek-versi.py --format format-5 --engine hyperframes
+--brief 00_plan/brief.json`. Tabel terpasang/terbaru/status (mesin
+render episode itu, skill episode itu lawan commit terbaru repo, Node,
+ffmpeg, Chromium) dicatat di brief dan manifest. Alat hanya melapor:
+versi tertinggal dilaporkan, keputusan update milik pengguna, tidak
+ada update diam-diam di tengah produksi, pin versi dihormati.
 
 Tanpa GPU, Chromium memakai SwiftShader (software): 5,7 dtk/frame di
 `1080x1920`.
@@ -313,8 +324,8 @@ dulu, bukan teknik lain — di referensi pun disebut bonus.
 
 ## Biaya: apa yang terukur dan apa yang tidak
 
-Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
-SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
+Diukur di mesin uji kontainer `deb-arya` (aarch64, tanpa GPU,
+Chromium SwiftShader; mesin uji, bukan mesin render terpilih), kanvas `1080x1920`, 30 fps, adegan uji berisi
 `shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. Mesin tanpa
 GPU (SwiftShader) 4 vCPU; angka ini berlaku sampai diukur ulang di
 mesin terpilih:
@@ -339,6 +350,7 @@ kalau dihitung per frame di CPU.
 | Tahap | Alat | Keluaran |
 |---|---|---|
 | Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.84 siap |
+| Cek versi | `python3 tools/cek-versi.py --format format-5 --engine hyperframes --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
 | Bangun | `npx hyperframes@0.10.84 preview` | pratinjau browser |
 | Audit | `npx hyperframes@0.10.84 check` | lolos/gagal + laporan |
 | Render | `npx hyperframes@0.10.84 render -o master.mp4` | klip |

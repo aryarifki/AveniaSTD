@@ -53,6 +53,12 @@ styles/format-N/artifacts/
   `renderer` (mis. `swiftshader`), dan `biaya_per_frame` detik per
   frame; belum diukur ditulis `UNVERIFIED`. Mesin dipilih per
   produksi, tidak ada mesin wajib.
+- `cek_versi`: hasil `tools/cek-versi.py` sebelum render penuh:
+  `{waktu, tabel: [{alat, terpasang, terbaru, status}], status, catatan}`.
+  Status `SAMA` / `TERTINGGAL` / `TIDAK DIKETAHUI` / `DI BAWAH
+  MINIMUM`. Versi tertinggal hanya dilaporkan; update keputusan
+  pengguna, pin versi dihormati. Nilai sama juga dicatat di
+  `00_plan/brief.json`.
 - `publish`: URL per permukaan (IG, FB, YouTube, TikTok) sesudah terbit.
 
 Buat dan validasi dengan `tools/manifest.py`.

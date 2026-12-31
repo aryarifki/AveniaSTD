@@ -37,11 +37,16 @@ Adryan.
 - **Alat bersama** (preflight, manifest, gabung, QC angka, setup RAEA,
   setup HyperFrames, VO) tetap di `tools/` akar. Alat yang menyebut
   palet/HUD/angka khas satu format tinggal di `styles/format-N/tools/`.
-- **Panduan mesin** (keputusan Adryan 31 Des 2026, dua kompor):
-  RAEA pas untuk format yang bisa dikerjakannya (contoh Format 1, 2,
-  4), HyperFrames pas untuk yang tidak bisa (contoh dunia 3D
-  realistis Format 5). Panduan pilihan, bukan ikatan: pengguna bebas
-  memilih mesin render dan mengkustomisasi. Mesin dipilih per
+- **Panduan mesin** (keputusan Adryan 31 Des 2026, dua kompor,
+  pilihan teknik per format): RAEA untuk format yang tekniknya
+  ditulis langsung (contoh Format 1, 2, 4), HyperFrames untuk yang
+  tekniknya ditulis WebGL 2 + GLSL apa adanya (contoh dunia 3D
+  realistis Format 5; RAEA harus menerjemahkannya ke TSL). RAEA
+  jalan di semua mesin kita yang `x86_64`; yang tidak didukung hanya
+  ARM64. Panduan pilihan, bukan ikatan: pengguna bebas memilih mesin
+  render dan mengkustomisasi. Gerbang cek versi sebelum render
+  penuh (`tools/cek-versi.py`) ada di skill storyboard-adegan dan
+  skill gaya. Mesin dipilih per
   produksi dan dicatat di brief serta manifest episode. Aturan
   terikat hanya isi skill (teknik, angka gerak, gerbang kualitas,
   metode bedah); dokumen di luar skill bersifat panduan.

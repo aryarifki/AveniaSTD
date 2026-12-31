@@ -14,13 +14,16 @@ teknik**; sisanya bukti bahwa urutan itu bekerja.
 ## Mesin: HyperFrames (panduan pilihan, bukan ikatan)
 
 Format 5 **cocok memakai HyperFrames**, bukan RAEA. Alasan terukur:
-RAEA hanya punya build Linux `x86_64` (`tools/setup-raea.sh`, syarat
-glibc >= 2.39 + CPU AVX, tanpa build ARM64), sedangkan kontainer
-`deb-arya` aarch64. Keputusan Adryan 31 Des 2026: dua kompor sebagai
-panduan — format yang bisa dikerjakan RAEA pakai RAEA, yang tidak
-bisa memakai **HyperFrames** (`tools/setup-hyperframes.sh`, terpin
-`0.10.84`). Panduan, bukan kewajiban: pengguna bebas memilih mesin
-dan mengkustomisasi.
+teknik dunia 3D realistis ditulis WebGL 2 + GLSL apa adanya; RAEA
+harus menerjemahkannya ke TSL. Semua mesin render kita `x86_64`
+(VM GRIM, InstaBox, VM Antigravity Ubuntu 24.04 4 vCPU/15 GiB) dan
+RAEA jalan di ketiganya; yang tidak didukung RAEA hanya ARM64
+(`tools/setup-raea.sh`). Keputusan Adryan 31 Des 2026: dua kompor
+sebagai panduan — pilihan teknik per format, RAEA untuk yang
+tekniknya ditulis langsung, **HyperFrames**
+(`tools/setup-hyperframes.sh`, terpin `0.10.84`) untuk yang ditulis
+WebGL 2 + GLSL apa adanya. Panduan, bukan kewajiban: pengguna bebas
+memilih mesin dan mengkustomisasi.
 
 Tekniknya ditulis sebagai **Three.js WebGL 2 + GLSL** — sama seperti
 video referensi — jadi tidak ada terjemahan shader. HyperFrames hanya
@@ -28,10 +31,15 @@ alat bantu: HTML + `<canvas>`, disapu per frame lewat event
 `hf-seek`, ditangkap headless Chrome, lalu dijahit ffmpeg.
 
 **Mesin render dipilih per produksi.** Contoh teruji: InstaBox
-`muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data` persisten) dan VM
-Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM). Keduanya jalur CPU
-**SwiftShader** tanpa GPU. Mesin lain boleh; tidak ada mesin wajib.
-Render panjang dipecah per chunk.
+`muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data` persisten), VM
+Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM), atau mesin pengguna
+sendiri. Jalur CPU **SwiftShader** tanpa GPU. Mesin lain boleh;
+tidak ada mesin wajib. Render panjang dipecah per chunk.
+
+Sebelum render penuh jalankan gerbang cek versi
+(`python3 tools/cek-versi.py --format format-5 --engine hyperframes
+--brief 00_plan/brief.json`); hasilnya dicatat di brief dan manifest.
+Alat hanya melapor, pin versi dihormati, update keputusan pengguna.
 
 Catat di brief (`00_plan/brief.json`) dan manifest episode: mesin
 terpilih, renderer, dan angka biaya per frame. Belum diukur =
@@ -290,8 +298,8 @@ bagian dari delapan.
 
 ## Biaya: apa yang terukur
 
-Diukur di kontainer `deb-arya` (aarch64, tanpa GPU, Chromium
-SwiftShader), kanvas `1080x1920`, 30 fps, adegan uji berisi
+Diukur di mesin uji kontainer `deb-arya` (aarch64, tanpa GPU,
+Chromium SwiftShader; mesin uji, bukan mesin render terpilih), kanvas `1080x1920`, 30 fps, adegan uji berisi
 `shadowMap 2048` + `FogExp2` + `InstancedMesh` 50.000. Mesin tanpa
 GPU (SwiftShader) 4 vCPU; angka ini berlaku sampai diukur ulang di
 mesin terpilih:
@@ -324,6 +332,7 @@ matriks sekali, lalu hanya `uniform` yang berubah per frame.
 | Tahap | Alat | Keluaran |
 |---|---|---|
 | Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.84 siap |
+| Cek versi | `python3 tools/cek-versi.py --format format-5 --engine hyperframes --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
 | Bangun | `npx hyperframes@0.10.84 preview` | pratinjau di browser |
 | Audit | `npx hyperframes@0.10.84 check` | lolos/gagal + laporan |
 | Render | `npx hyperframes@0.10.84 render -o master.mp4` | klip |
