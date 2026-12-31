@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Setup RAEA terpin untuk AveniaSTD. Versi: 0.3.1 (update 31 Des 2026, uji contoh 90 frame 12,7 dtk lawan 16,0 dtk di 0.3.0; tambalan probe Bubblewrap --proc dipasang ulang sesudah update).
-# Installer resmi https://raea.io/install, sha256 terverifikasi di VM+InstaBox:
+# Installer resmi https://raea.io/install, sha256 terverifikasi di VM (catatan riwayat):
 #   ce189ff5f926cb37ad1d06d96188d23e32f014eba7ec0414ec7a029ae163b27b
 # Syarat Linux: x86_64, glibc >= 2.39, CPU ber-AVX. Tidak ada build Linux
 # ARM64 (Pixel 6/deb-arya tertutup; issue shinyobjectz/raea#1002).
@@ -20,7 +20,8 @@ else
 fi
 "$HOME/.local/bin/raea" --help >/dev/null && echo "raea jalan (terpin $RAEA_VERSION)"
 
-# --- Catatan VM (bukan InstaBox; InstaBox jalan apa adanya) ---
+# --- Catatan riwayat VM (bukan aturan render aktif; aturan render
+# HyperFrames ada di docs/ATURAN-TERKUNCI.md: GPU Zygone VirGL) ---
 # 1. Sandbox Bubblewrap: probe bawaan lulus tetapi mount --proc /proc
 #    ditolak kontainer VM, raea check/render mati. Perbaikan lokal minimal
 #    pada uji 30 Des: probe di ~/.raea/share/raea/sdk/wall.ts diubah ikut

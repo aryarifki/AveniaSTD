@@ -15,8 +15,20 @@ dibuktikan pilot bila menyangkut gaya.
 - **QC preflight**: tidak ada render penuh sebelum preflight lulus;
   brief terukur diaudit mesin; QC angka sesudah render. Detail
   docs/PREFLIGHT.md.
-- **RAEA murni**: mesin render tunggal terpin, gerak bawaan RAEA,
-  tanpa mesin atau pustaka gerak kedua.
+- **Dua kompor (keputusan Adryan 31 Des 2026)**: repository punya
+  dua mesin render terpin. **RAEA** mesin utama untuk format yang
+  bisa dikerjakannya (Format 1, 2, 4 tetap RAEA). **HyperFrames**
+  mesin untuk format yang tidak bisa dikerjakan RAEA, contohnya
+  dunia 3D realistis Format 5; berlaku juga Format 6, 7, dan
+  seterusnya. Format baru wajib menyatakan mesinnya dan alasan RAEA
+  tidak bisa sebelum pilot, dibuktikan dengan uji. Satu format satu
+  mesin; tidak mencampur dua mesin dalam satu episode tanpa
+  keputusan Adryan. Mesin format-3 mengikuti gayanya nanti.
+  **Render HyperFrames di kontainer `deb-arya` memakai GPU Zygone
+  (VirGL)**: Chromium mewarisi `GALLIUM_DRIVER=virpipe` dan
+  `VTEST_SOCKET_NAME=/run/zygone/virgl`. Tanpa soket itu render
+  jatuh ke SwiftShader (software). RAEA tetap jalan di mesinnya
+  sendiri (`tools/setup-raea.sh`).
 - **Lisensi aset tercatat** per berkas di manifest sebelum aset
   dipakai, termasuk font, gambar, musik, dan SFX.
 - **Gerbang Adryan**: vonis mata dan telinga Adryan untuk rasa dan
@@ -24,7 +36,9 @@ dibuktikan pilot bila menyangkut gaya.
   posting.
 - **Gaya baru lewat pilot**: gaya masuk `styles/format-N/`
   (satu folder per format, README + BRAND + skills) hanya sesudah
-  pilotnya lulus vonis mata Adryan.
+  pilotnya lulus vonis mata Adryan. Sebelum pilot, format baru wajib
+  menyatakan mesinnya (RAEA atau HyperFrames) beserta alasan RAEA
+  tidak bisa, dibuktikan dengan uji.
 - **Klaim berjangkar**: fakta dan angka di konten punya sumber
   tercatat; yang belum terverifikasi ditandai PERLU VERIFIKASI dan
   tidak naik naskah. Data contoh ilustrasi dilabeli sebagai contoh.

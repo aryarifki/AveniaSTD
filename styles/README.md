@@ -35,8 +35,16 @@ Adryan.
   seksi "Pohon keputusan penempatan skill").
 - **Skill per format** tinggal di `styles/format-N/skills/`.
 - **Alat bersama** (preflight, manifest, gabung, QC angka, setup RAEA,
-  VO) tetap di `tools/` akar. Alat yang menyebut palet/HUD/angka khas
-  satu format tinggal di `styles/format-N/tools/`.
+  setup HyperFrames, VO) tetap di `tools/` akar. Alat yang menyebut
+  palet/HUD/angka khas satu format tinggal di `styles/format-N/tools/`.
+- **Keputusan mesin** (keputusan Adryan 31 Des 2026, dua kompor):
+  format baru dinilai dulu bisa RAEA atau tidak, dibuktikan dengan uji,
+  baru pilih kompor. Bisa dikerjakan RAEA → RAEA. Tidak bisa (contoh:
+  dunia 3D realistis Format 5) → HyperFrames. Format baru wajib
+  menuliskan mesin dan alasan RAEA tidak bisa sebelum pilot. Satu
+  format satu mesin; tidak mencampur dua mesin dalam satu episode
+  tanpa keputusan Adryan. Format 1, 2, 4 tetap RAEA; Format 3
+  mengikuti gayanya nanti.
 - **Aset bersama** (font, SFX, bg) tetap di `assets/` akar dengan
   alasan tertulis; aset yang hanya dipakai satu format disalin ke
   `styles/format-N/assets/`.

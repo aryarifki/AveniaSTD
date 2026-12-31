@@ -1,7 +1,9 @@
 # AveniaSTD
 
-Workflow produksi video vertikal dua kanal di **RAEA murni**, satu
-mesin render, banyak gaya. Gaya tidak diikat ke kanal: satu kanal bisa
+Workflow produksi video vertikal dua kanal di **dua kompor**: RAEA
+mesin utama, HyperFrames mesin untuk format yang tidak bisa dikerjakan
+RAEA (keputusan Adryan 31 Des 2026, lihat `docs/ATURAN-TERKUNCI.md`).
+Gaya tidak diikat ke kanal: satu kanal bisa
 memakai beberapa format, satu format bisa lahir tanpa kanal.
 
 ## Peta repo
