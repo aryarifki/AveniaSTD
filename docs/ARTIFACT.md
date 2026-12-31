@@ -53,8 +53,12 @@ Buat dan validasi dengan `tools/manifest.py`.
 
 ## Penyimpanan aset dan master (keputusan Adryan 31 Des 2026)
 
-Semua aset biner dan master disimpan ke Google Drive folder
-`AveniaSTD`, bukan ke repo GitHub. Repo hanya teks/kode/dokumen dan
+Semua aset biner dan master disimpan ke Google Drive folder BARU
+bernama `AveniaSTD` (dibuat bila belum ada), bukan ke repo GitHub.
+Folder Vexy dan Wealthnest yang sudah ada tidak disentuh, tidak
+ditimpa, dan tidak digabung untuk unggahan AveniaSTD; berkas
+AveniaSTD tidak pernah ditaruh di dalam folder Vexy atau Wealthnest.
+Repo hanya teks/kode/dokumen dan
 registri teks aset berisi nama, lisensi, sha256, dan lokasi Drive.
 Aset bersama (font, background, SFX) dan master siap unggah
 diarsipkan ke Drive; artifact lokal tetap gitignore. Berkas biner

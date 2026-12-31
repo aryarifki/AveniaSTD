@@ -1,6 +1,6 @@
 # Registri aset dan master untuk Drive
 
-Keputusan Adryan 31 Des 2026: aset biner dan master di Google Drive folder `AveniaSTD`, repo hanya registri teks ini. Unggahan naik pada jadwal sinkron artefak Drive ±23.30 WIB yang sudah ada, bukan di luar jadwal. Status antre berarti belum terunggah; jadwal malam memperbarui status sesudah verifikasi.
+Keputusan Adryan 31 Des 2026: aset biner dan master di Google Drive folder BARU bernama `AveniaSTD` (dibuat bila belum ada); folder Vexy dan Wealthnest yang sudah ada tidak disentuh, tidak ditimpa, dan tidak digabung. Repo hanya registri teks ini. Unggahan naik pada jadwal sinkron artefak Drive ±23.30 WIB yang sudah ada, bukan di luar jadwal. Status antre berarti belum terunggah; jadwal malam memperbarui status sesudah verifikasi.
 
 | Berkas | Jenis | Lisensi | Ukuran | sha256 | Lokasi Drive | Status |
 |---|---|---|---:|---|---|---|
