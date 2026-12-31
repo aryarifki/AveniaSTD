@@ -1,103 +1,97 @@
 ---
 name: poster-editorial-kinetik
-description: Sistem visual poster editorial vertikal hasil bedah dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Kanvas putih, satu lingkaran oranye sebagai jangkar, kolase foto hitam-putih, tipografi kinetik satu kata kunci besar per beat. Dipakai saat merancang adegan RAEA vertikal bergaya poster; geraknya diatur skill gerak-hemat.
+description: Sistem visual dan koreografi poster editorial vertikal (1080x1920, 30fps) untuk RAEA murni. Mengatur kanvas putih tulang, jangkar lingkaran oranye, orbital arcs, tata letak dinamis antar-beat, tipografi Anton/Playfair/Plus Jakarta Sans, 5 transisi elemen-ke-elemen (5-12 frame), dan aksen kata kunci terukur.
 ---
 
 # Poster Editorial Kinetik
 
-Hasil analisis dua video referensi @saungmedia yang diberikan Adryan
-30 Desember 2026: video 46 detik "rahasia motion graphics" dan video
-27 detik "editan yang kelihatan mahal". Keduanya satu sistem visual yang
-sama; skill ini menangkap sistemnya, bukan menyalin aset atau teksnya.
-Implementasi mesin: RAEA murni (Solid, gerak bawaan `ramp`/`spring`/`mix`),
-tanpa GSAP atau pustaka gerak luar, atas keputusan Adryan.
+Sistem desain dan koreografi gerak untuk video vertikal `1080x1920` @ `30fps` di **RAEA murni** (`film`, `mix`, `useFrame`), tanpa GSAP/Remotion/HyperFrames. Mengambil mekanika visual & ritme koreografi dari video referensi `@saungmedia_` (46,37s, 1391 frame @ 30fps) tanpa menyalin aset, teks, atau brand referensi.
 
-## Kanvas dan palet
+---
 
-- Vertikal 9:16. Latar poster putih tulang, hampir kosong. Ruang negatif
-  adalah bahan utama, bukan sisa.
-- Tiga warna saja: putih tulang, hitam, satu oranye jenuh sebagai aksen.
-  Tidak ada warna keempat; foto dan ilustrasi selalu hitam-putih atau
-  grayscale supaya oranye tetap satu-satunya warna yang berteriak.
-- Oranye dipakai hemat: satu elemen oranye dominan per beat. Kalau semua
-  oranye, tidak ada yang penting.
+## 1. Kanvas, Palet, dan Font Terkunci
 
-## Jangkar visual: lingkaran oranye
+- **Kanvas**: `1080x1920`, `30fps`. Latar utama putih tulang `#f7f3ea`, ruang negatif dominan (`>= 45%` luas kanvas kosong).
+- **Palet 3 warna**:
+  - Latar: `#f7f3ea` (kecuali **maksimal 1 beat kontras penuh** menjelang penutup: latar `#111111`–`#1a1a1a` dengan foto/ilustrasi grayscale atmosferik).
+  - Tinta: `#141414`.
+  - Aksen: `#ff5a00` (tepat 1 elemen oranye dominan per beat).
+- **Font (wajib dimuat via `@fontsource` / file `.woff2` lokal di `fonts: [...]` RAEA, dilarang fallback Arial/Georgia)**:
+  - **Kata kunci utama**: `Anton` (tebal, uppercase/tegas, `letter-spacing: -1px..0px`, `line-height: 0.96..1.02`).
+  - **Aksen kontras**: `Playfair Display` italic (hanya untuk 1 kata penekanan emosional/kontras, maksimal 2–3 beat per video).
+  - **Frasa pengantar & sub-teks**: `Plus Jakarta Sans` (`fontWeight: 500..700`, lega, `letter-spacing: -0.3px..0px`).
+- **Zona Aman Vertikal (`1080x1920`)**:
+  - Horizontal: `x = 86..994` (margin kiri-kanan `8%` = `86px`).
+  - Vertikal konten: `y = 260..1536` (atas bebas HUD/TikTok `>= 260px`, bawah bebas caption `<= 1536px`).
 
-- Satu lingkaran oranye besar adalah jangkar komposisi dan benang merah
-  antar-beat: ia jadi latar subjek, menyusut jadi titik, membesar jadi
-  panggung kata kunci, berubah jadi ikon (pause, gelembung pesan).
-- Lingkaran tidak hilang di transisi; ia berubah ukuran dan peran.
-  Penonton mengikuti satu benda yang sama sepanjang video.
-- Varian jangkar: deretan lingkaran garis (jejak gerak), grid sepertiga
-  dengan titik oranye di titik potong, bola oranye kecil sebagai penanda
-  posisi pada kurva.
+---
 
-## Tipografi kinetik
+## 2. Motif Tetap (Fixed HUD — Tidak Ikut Kamera)
 
-- Satu beat = satu kalimat pendek. Kalimat dipecah: frasa pengantar kecil
-  di atas, lalu SATU kata kunci besar tebal yang jadi bintang beat itu
-  (contoh pola: "bukan karena / banyaknya / efek", "kapan harus membuat
-  sesuatu / bergerak", "dan kapan harus membiarkannya / diam.").
-- Kata kunci boleh diwarnai oranye atau diberi blok highlight oranye
-  dengan teks putih. Hanya satu kata per beat yang diperlakukan begitu.
-- Kata muncul mengikuti ucapan VO, bukan sekaligus: pengantar dulu,
-  kata kunci menyusul tepat saat diucapkan, sering dengan zoom atau
-  geser masuk. Teks yang belum diucapkan belum tampil.
-- Sans tebal untuk kata kunci, sans reguler kecil untuk pengantar.
-  Sesekali satu kata aksen miring serif untuk kontras, sangat hemat.
-- Teks rata kiri atau tengah mengikuti komposisi beat, tidak pernah
-  memenuhi layar. Maksimal tiga baris teks per beat.
+Motif berikut dirender di **lapisan HUD teratas (`parallax = 0.0`)** agar menjadi bingkai poster editorial yang stabil saat kanvas di dalamnya bergerak:
+1. **Barcode atas**: di tengah atas, `x = 460..620` (`cx = 0.50`, `w = 0.15`), `y = 64..104`, `opacity: 0.85`.
+2. **Label tepi vertikal**:
+   - Kiri (`x = 58`, `y = 1160`, `rotate(-90deg)`): kategori/kanal (`PSIKOLOGI UANG`), `18–22px`, `letter-spacing: 6px`, `opacity: 0.7`.
+   - Kanan (`x = 1022`, `y = 760`, `rotate(90deg)`): identitas gaya/seri (`JARITANGAN STUDIO`), `18–22px`, `letter-spacing: 6px`, `opacity: 0.7`.
+3. **Orbital Bezier Hairline Arcs (Lapisan Latar `parallax = 0.35`)**:
+   - 1–2 garis lengkung tipis (`stroke: rgba(20,20,20,0.12)`, `strokeWidth: 2px`, tanpa isi) menyapu diagonal/orbital melintasi kanvas di belakang subjek.
+   - Berfungsi mengikat ruang negatif dan menjadi penunjuk arah gerak mata.
 
-## Kolase dan subjek
+---
 
-- Satu subjek per beat: potongan foto/ilustrasi hitam-putih (orang
-  berkepala kamera, otak, jam pasir, tangan-tangan terangkat, clapper,
-  folder berkas) di atas atau di depan lingkaran oranye.
-- Subjek adalah metafora harfiah kata kuncinya: otak untuk "editornya
-  tahu", pause untuk "diam", tangan untuk "pesan". Bukan dekorasi.
-- Subjek masuk dengan gerak sederhana (naik, membesar, berputar sedikit)
-  lalu diam. Tidak ada subjek yang terus bergerak tanpa alasan.
-- Aset subjek wajib berlisensi tercatat per berkas di manifest, sesuai
-  kontrak artifact AveniaSTD. Jangan memakai aset dari video referensi.
+## 3. Tata Letak Dinamis Antar-Beat (Anti-Monoton)
 
-## Motif tetap
+**LARANGAN KERAS**: Menaruh frasa pengantar dan kata kunci di koordinat `y` yang sama pada 2 beat berturut-turut. Setiap beat wajib memilih salah satu dari **4 pola zona** dan berganti pola antar-beat:
 
-- Barcode kecil di tengah atas poster, label vertikal kecil di tepi kiri
-  dan kanan (nama kanal / kategori). Kecil, diam, tidak pernah berebut
-  perhatian; fungsinya identitas, bukan informasi.
-- Beat penutup: latar berubah tekstur blueprint/grid pudar, teks CTA
-  pendek rata kiri, satu kata aksen oranye miring. Tanpa logo besar.
+| Pola Zona | Posisi Teks (`y_norm`) | Posisi Subjek & Jangkar (`y_norm`) | Kapan Dipakai |
+| :--- | :--- | :--- | :--- |
+| **A — Teks Atas, Subjek Bawah** | `y = 0.16..0.30` (`310..575px`), rata kiri/tengah | `y = 0.44..0.72` (`845..1380px`) | Beat penjelasan konsep, perbandingan, atau daftar poin |
+| **B — Subjek Atas, Teks Bawah** | `y = 0.56..0.74` (`1075..1420px`), rata kiri/tengah | `y = 0.24..0.52` (`460..1000px`) | Hook, metafora benda besar, atau konklusi angka |
+| **C — Teks Tengah sebagai Panggung** | `y = 0.34..0.52` (`650..1000px`), rata tengah, angka/kata raksasa (`180–260px`) | Melingkari/menyatu dengan teks (`r = 0.12..0.28`) | Beat angka tunggal, punchline 1 kata, atau *beat diam* |
+| **D — Split Kiri-Kanan / Diagonal** | Teks di `x = 0.10..0.48`, subjek di `x = 0.50..0.88` (atau jalur diagonal `0.25 -> 0.78`) | Jalur diagonal / horizontal penuh `y = 0.42..0.60` | Beat proses bertahap, kurva, atau aliran uang |
 
-## Struktur beat
+- **Tampilan teks lega**: Maksimal **1 kata kunci besar** per beat, maksimal **3 baris** total (pengantar + kata kunci + sub), ruang negatif di sekitar teks minimal `80px`.
 
-1. Hook: subjek paling aneh + lingkaran oranye + frasa pembuka, kata
-   kunci besar menyusul. Tiga detik pertama sudah menunjukkan sistemnya.
-2. Isi: satu gagasan per beat, beat berganti mengikuti kalimat VO.
-   Beat diagram (kurva, deretan bentuk, grid) diselingi beat subjek
-   kolase supaya ritme visual tidak monoton.
-3. Beat diam: minimal satu beat yang sengaja hampir kosong, satu ikon
-   dan kata kunci, ditahan lebih lama. Keheningan visual adalah bagian
-   dari gaya, bukan kekosongan yang gagal diisi.
-4. Penutup: simpulan satu kalimat dengan subjek terkuat, lalu CTA
-   blueprint.
+---
 
-## Larangan
+## 4. Jangkar Visual: Lingkaran Oranye & Transformasinya
 
-- Lebih dari satu elemen oranye dominan, lebih dari satu kata kunci
-  besar, atau lebih dari satu subjek dalam satu beat.
-- Foto berwarna, latar gelap penuh, gradien ramai, bayangan berlapis.
-- Teks paragraf, daftar poin sebagai panggung, caption kata-per-kata
-  yang meniru subtitle di atas poster (teks poster ADALAH caption-nya).
-- Efek transisi yang tidak membawa elemen lama ke beat baru.
-- Menyalin aset, teks, atau komposisi persis video referensi; yang
-  diambil sistemnya, isinya milik kanal kita.
+Lingkaran oranye (`#ff5a00`) bukan sekadar hiasan statis di belakang objek; ia bertransformasi di depan mata penonton:
+1. **Latar Subjek (`r = 220..300px`)**: Berada di belakang potongan subjek B&W/monokrom (`z-index` di bawah subjek, sedikit off-center `±30..60px`).
+2. **Cincin Iris / Transisi (`stroke: 6..12px`, tanpa isi)**: Lingkaran terisi menyusut/mengosong jadi cincin garis yang membesar keluar layar (`scale 1.0 -> 3.8` dalam `6–8 frame`) untuk membuka beat baru.
+3. **Bola Penanda / Kurva (`r = 38..65px`)**: Menyusut jadi bola oranye yang bergerak di sepanjang lintasan kurva/garis, meninggalkan jejak lingkaran garis (*ghost trail*).
+4. **Geometri Aksen (`diamond` / `bar` / `pill`)**: Berubah bentuk menjadi kotak miring (`45deg`), batang pemisah, atau pil highlight di bawah kata kunci.
 
-## Pemeriksaan sebelum render (masuk preflight)
+---
 
-- Tiap beat: tepat satu kata kunci besar, maksimal satu aksen oranye
-  dominan, maksimal tiga baris teks, satu subjek atau satu diagram.
-- Semua aset subjek grayscale dan berlisensi tercatat.
-- Kata kunci beat muncul pada onset kata VO yang sebenarnya.
-- Ada minimal satu beat diam yang ditahan.
-- Motif barcode dan label tepi hadir, kecil, tidak menutupi teks.
+## 5. Lima Teknik Aksen Kata Kunci (Pilih Variasi, Jangan Monoton)
+
+1. **Teks Oranye Kontras**: Kata kunci diwarnai `#ff5a00` dengan `scale 0.86 -> 1.0` (`easeOutBack`, `8–10 frame`).
+2. **Caret Typewriter Reveal**: Garis vertikal oranye (`width: 5px`, tinggi = tinggi baris) menyapu dari kiri ke kanan membuka teks secara horizontal (`clip-path: inset(0 X% 0 0)`), durasi `6–10 frame`. Dipakai untuk kata kunci teknis/langkah.
+3. **Selection-Box Highlight**: Kotak garis putus-putus (`2px dashed #141414`) dengan 4 titik sudut kotak oranye (`10x10px` `#ff5a00`) muncul mengelilingi kata kunci tepat pada onset kata VO.
+4. **Tilted Orange Pill**: Blok `#ff5a00` miring `-3deg..-5deg` dengan teks putih `#f7f3ea` di dalamnya.
+5. **Diagonal Strikethrough Slash**: Garis oranye miring `-8deg`, tebal `8–10px`, menyapu dari kiri ke kanan mencoret kata kunci yang disangkal (`width: 0% -> 105%` dalam `6 frame`).
+
+---
+
+## 6. Katalog 5 Transisi Elemen-ke-Elemen (5–12 Frame, Tanpa Crossfade)
+
+**DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 5 transisi mekanis cepat (`5–12 frame` = `0.17–0.40 detik`):
+
+| Nama Transisi | Durasi | Mekanik Eksekusi di RAEA | Kapan Dipakai |
+| :--- | :--- | :--- | :--- |
+| **1. Zoom-Through-Portal** | `10–12 frame` | Kamera/wrapper beat lama zoom ekstrem (`scale 1.0 -> 6.5`, `easeInCubic`) ke titik fokus rongga huruf (`o`/`0`) atau tengah objek; beat baru sudah berada di dalam portal pada `scale 0.25 -> 1.0` (`easeOutCubic`). | Hook -> Beat 2, atau masuk ke detail contoh |
+| **2. Center-Split Curtain** | `7–10 frame` | Beat lama dirender dalam 2 belahan (`clip-path: inset(0 50% 0 0)` dan `inset(0 0 0 50%)`) yang bergeser berlawanan arah (`translateX(0 -> -560px)` dan `0 -> +560px`, `easeInOutCubic`), menyingkap beat baru di belakangnya. | Pergantian topik utama / kontras antar poin |
+| **3. Expanding Ring Iris** | `5–8 frame` | Cincin oranye (`border: 10px solid #ff5a00`) membesar dari `r=120px` ke `r=1400px` (`easeOutCubic`) sementara subjek baru `scale(0.65 -> 1.0)` di pusat cincin. | Transisi antar metafora subjek atau antar angka |
+| **4. Slash / Parallel Line Wipe** | `6–8 frame` | 1 batang oranye diagonal (`-32deg`, tebal `28px`) ATAU 2 garis horizontal oranye paralel menyapu menembus frame (`0 -> 100%` lebar kanvas) sambil memotong lapisan beat lama. | Transisi cepat antar langkah/poin berurutan |
+| **5. Full-Bleed Contrast Cut + Blueprint Out** | `8 frame` | Potongan tegas ke 1 beat latar gelap (`#141414`) dengan foto/siluet grayscale + push-in lambat; lalu wipe putih ke grid blueprint tipis (`90px x 90px`, `rgba(20,20,20,0.10)`) untuk CTA. | Puncak emosi sebelum kesimpulan & CTA |
+
+---
+
+## 7. Larangan Mutlak
+
+- **TIDAK ADA** crossfade `beatOp` lambat di tempat yang sama.
+- **TIDAK ADA** posisi `keyword` dan `intro` yang identik di 2 beat berturut-turut.
+- **TIDAK ADA** font sistem default (`Arial`, `Georgia`); wajib `Anton`, `Playfair Display`, `Plus Jakarta Sans`.
+- **TIDAK ADA** caption karaoke bakar, label internal (`b1`, `segmen`), atau lebih dari 1 elemen oranye dominan per beat.
+- **TIDAK ADA** penyalinan aset, teks, atau brand video referensi.

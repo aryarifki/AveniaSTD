@@ -1,167 +1,66 @@
 ---
 name: prinsip-gerakan-kamera
-description: Dua belas gerakan kamera hasil bedah video TikTok @digify.product (30 Des 2026) untuk AveniaSTD. Pan, tilt, dolly in/out, truck, pedestal, crane, orbit, whip pan, rack focus, dolly zoom, drone reveal, masing-masing dengan arti, rasa, pemakaian per beat, dan implementasi RAEA (2D dan 3D). Dipakai saat merancang kamera adegan; pasangan gerak-hemat dan animasi-karakter-bergerak.
+description: Sistem rig kamera 2D & 3D terukur di RAEA murni (1080x1920, 30fps) dengan 3 lapisan parallax (bg 0.35x, anchor 0.75x, subject 1.0x, HUD 0.0x), parameter zoom/pan/drift per beat, dan larangan kamera statis.
 ---
 
-# Prinsip Gerakan Kamera
+# Prinsip Gerakan Kamera (Rig Terukur RAEA)
 
-Hasil bedah video TikTok @digify.product yang diberikan Adryan
-30 Desember 2026: 41 detik, satu karakter 3D di satu lanskap,
-dua belas gerakan kamera ditunjukkan berurutan dengan daftar
-bernomor di layar yang terisi satu per satu. Kalimat kuncinya:
-angle itu posisi kamera, yang membuat video terasa hidup adalah
-gerakannya. Yang diambil daftar gerakannya dan cara menunjukkannya,
-bukan karakter, aset, atau teks kreatornya.
+Setiap adegan poster kinetik dan naratif di AveniaSTD **wajib memiliki Rig Kamera aktif** yang membungkus panggung adegan. Kamera tidak boleh mati (statis `x=0, y=0, scale=1` sepanjang video).
 
-Kamera terdaftar di scene spec dan brief terukur per beat, nama
-gerakannya disebut bersama tujuannya, sama seperti prinsip karakter
-di skill animasi-karakter-bergerak. Preflight memeriksa kamera
-terdaftar; gerak kamera tanpa nama tidak bisa diaudit.
+Implementasi: **RAEA murni** (`mix`, `useFrame`, CSS `transform: translate(Xpx, Ypx) scale(...) rotate(...)` — gunakan `translate` 2D, jangan `translate3d`, karena renderer Takumi RAEA mengabaikan `translate3d`).
 
-## Dua belas gerakan
+---
 
-### 1. Pan, kamera menoleh ke samping
+## 1. Arsitektur 4 Lapisan Parallax (Wajib di Scene 2D)
 
-Kamera diam di tempat, arah pandang berputar horizontal mengikuti
-subjek atau menyapu pemandangan. Rasa: mengikuti, membuka ruang.
-RAEA 3D: titik pandang `lookAt` bergerak horizontal, posisi kamera
-tetap. RAEA 2D: seluruh lapisan latar bergeser berlawanan arah
-dengan parallax antar lapisan.
+Agar kamera terasa mengalir dan berdimensi (bukan sekadar zoom gambar datar), pisahkan panggung menjadi 4 lapisan dengan faktor pengali kamera berbeda:
 
-### 2. Tilt, mendongak dari bawah ke atas
+| Lapisan | Isi | Faktor Translasi (`camX, camY`) | Faktor Skala (`1 + (camScale - 1) * k`) |
+| :--- | :--- | :--- | :--- |
+| **1. `bg_far`** | Orbital Bezier hairline arcs, grid blueprint tipis | `0.35x` | `0.40x` |
+| **2. `anchor_mid`** | Lingkaran oranye jangkar & jejak garis | `0.75x` | `0.80x` |
+| **3. `subject_fg`** | Subjek ilustrasi/foto, diagram, dan teks beat | `1.00x` | `1.00x` |
+| **4. `hud_fixed`** | Barcode atas, label tepi vertikal kiri/kanan | `0.00x` (diam) | `0.00x` (diam) |
 
-Arah pandang berputar vertikal, biasanya dari kaki ke wajah atau
-dari tanah ke langit. Rasa: mengungkapkan tinggi, kagum, subjek
-terasa besar.
-RAEA 3D: `lookAt` bergerak vertikal. RAEA 2D: lapisan bergeser
-vertikal, subjek masuk frame dari bawah.
+*Rumus di RAEA*: Untuk lapisan dengan faktor `k`, transformasinya adalah:
+`translate3d(${camX * k}px, ${camY * k}px, 0) scale(${1 + (camScale - 1) * k})` dengan `transformOrigin: "540px 960px"` (atau titik fokus beat).
 
-### 3. Dolly in, kamera maju mendekat
+---
 
-Kamera bergerak fisik mendekati subjek, latar ikut membesar dengan
-parallax nyata. Rasa: masuk ke momen, penekanan, ketegangan naik.
-RAEA 3D: posisi kamera bergerak ke subjek sepanjang sumbu pandang.
-RAEA 2D: skala adegan naik dari titik fokus, lapisan depan membesar
-lebih cepat dari lapisan belakang. Beda dari zoom: dolly mengubah
-perspektif, zoom hanya memperbesar gambar.
+## 2. Katalog Gerak Kamera 2D Terukur (Pilih 1 per Beat)
 
-### 4. Dolly out, kamera mundur menjauh
+Setiap beat wajib mendaftarkan salah satu gerak kamera berikut beserta angkanya di `scene-spec.json`:
 
-Kebalikan dolly in: subjek mengecil, konteks terbuka. Rasa:
-melepas, menyadari skala, penutup bab.
-RAEA: sama seperti dolly in, arah berlawanan. Cocok mengakhiri beat
-sebelum transisi atau membuka beat berikutnya.
+| Nama Gerak | Parameter Baku (1080x1920, 30fps) | Durasi / Kurva | Kapan Dipakai |
+| :--- | :--- | :--- | :--- |
+| **1. Micro Dolly In (Push-In)** | `camScale: 1.00 -> 1.04..1.07` | Sepanjang beat (`linear` / `easeOut`) | Beat penuh-gambar, penekanan emosional, atau menjaga napas visual saat hold panjang (`> 2s`) |
+| **2. Micro Dolly Out (Pull-Back)** | `camScale: 1.08 -> 1.00` | `10–15 frame` awal (`easeOutCubic`), lalu `1.00` | Membuka ruang setelah portal zoom atau memperlihatkan keseluruhan diagram |
+| **3. Snap Portal Zoom** | `camScale: 1.00 -> 5.5..7.5` menuju `(fx, fy)` | `10–12 frame` akhir beat (`easeInCubic`) | Transisi *Zoom-Through-Portal* masuk ke rongga huruf/objek beat berikutnya |
+| **4. Parallax Truck / Pan** | `camX: ±50..90px` atau `camY: ±40..70px` | `8–12 frame` (`easeOutQuint`) | Mengikuti arah perpindahan jangkar oranye atau arah masuk subjek dari sisi samping |
+| **5. Impulse Punch-In** | `camScale: 1.00 -> 1.05 -> 1.00` (atau `1.00 -> 1.04`) | `6–8 frame` tepat di onset kata kunci (`easeOutBack`) | Menekankan kata kunci klimaks atau angka kejutan |
+| **6. Hold Kamera (Diam Terancang)** | `camX: 0, camY: 0, camScale: 1.00` | Sepanjang beat | **Hanya** untuk *Beat Diam* kontras (`<= 2` beat per video), bukan karena lupa memasang rig |
 
-### 5. Truck, bergeser menyamping
+---
 
-Kamera bergeser lateral sejajar subjek, arah pandang tetap. Rasa:
-mengiringi perjalanan, dunia lewat di belakang subjek.
-RAEA 3D: posisi kamera bergeser menyamping, `lookAt` mengikuti
-subjek. RAEA 2D: latar bergeser, subjek tetap di tempat, parallax
-lapisan menentukan kedalaman.
+## 3. Dua Belas Gerakan Kamera Baku (Untuk 2D & 3D)
 
-### 6. Pedestal, naik lurus ke atas
+Daftar istilah baku untuk `camera.move` di `brief.json` dan `scene-spec.json` tetap memakai 12 nama resmi:
+`pan`, `tilt`, `dolly_in`, `dolly_out`, `truck`, `pedestal`, `crane`, `orbit`, `whip_pan`, `rack_focus`, `dolly_zoom`, `drone_reveal` (plus `hold` untuk diam terancang).
+- Pada adegan **2D Poster Kinetik**, terjemahkan nama tersebut ke **Rig 4 Lapisan Parallax** di atas (misal: `dolly_in` = `Micro Dolly In` atau `Snap Portal Zoom`; `truck` = `Parallax Truck`; `whip_pan` = geser cepat `4–6 frame` `±400px` dengan blur arah).
 
-Kamera naik vertikal tanpa menoleh, sejajar subjek. Rasa: naik
-kelas, dari detail ke keseluruhan, atau sebaliknya turun ke detail.
-RAEA 3D: posisi kamera naik, `lookAt` tetap pada subjek. RAEA 2D:
-lapisan turun dengan kecepatan berbeda per kedalaman.
+---
 
-### 7. Crane, terangkat tinggi dan melayang
+## 4. Aturan Pakai & Zona Aman
 
-Kamera terangkat jauh ke atas sambil bergerak, seperti derek film.
-Rasa: megah, bebas, akhir yang membuka. Versi besar pedestal.
-RAEA: posisi kamera naik jauh dan menjauh dengan kurva halus,
-`lookAt` mengunci subjek sampai subjek jadi kecil di lanskap.
+1. **Ritme Bergantian**: Jangan pakai gerak kamera yang persis sama di 3 beat berturut-turut. Variasikan arah (`truck` kiri -> `dolly_in` -> `truck` kanan -> `dolly_out`).
+2. **Periksa Zona Aman**: Dengan `camX = ±80px` dan `camScale = 1.07`, pastikan teks di tepi tetap di dalam `x = 86..994` dan `y = 260..1536` pada frame awal, tengah, dan akhir beat.
+3. **HUD Tidak Ikut Kamera**: Barcode dan label tepi (`hud_fixed`) selalu `k = 0.0` agar bingkai poster terasa kokoh.
 
-### 8. Orbit, memutari subjek
+---
 
-Kamera mengelilingi subjek yang diam, subjek tetap di tengah.
-Rasa: memamerkan, memeriksa dari segala sisi, momen penting.
-RAEA 3D: posisi kamera di lingkaran mengelilingi subjek, sudut dari
-`ramp` ber-easing, `lookAt` mengunci subjek. RAEA 2D tidak punya
-orbit sejati; ganti dengan subjek berputar atau latar berputar
-berlawanan, dan akui bedanya di brief.
+## 5. Larangan Mutlak
 
-### 9. Whip pan, menoleh super cepat
-
-Pan sangat cepat sampai gambar blur, dipakai sebagai transisi antar
-adegan atau antar waktu. Rasa: energi, lompatan, komedi.
-RAEA: pan 4–8 frame dengan smear atau blur arah pada puncaknya,
-adegan baru masuk dari arah yang sama. Sepasang dengan smear frame
-animasi-karakter-bergerak. Jangan dipakai dua kali berurutan.
-
-### 10. Rack focus, fokus pindah dari depan ke belakang
-
-Kamera diam, bidang fokus berpindah dari subjek depan ke subjek
-belakang atau sebaliknya. Rasa: perhatian berpindah tanpa kamera
-bergerak, dua hal terhubung dalam satu frame.
-RAEA 3D: jarak fokus berubah halus, depth of field mengaburkan yang
-tidak fokus. RAEA 2D: blur lapisan yang tidak fokus naik sementara
-lapisan fokus menajam, tukar dalam 12–20 frame. Ini staging versi
-kamera: satu fokus jelas, sisanya mengalah.
-
-### 11. Dolly zoom, latar seolah membesar
-
-Kamera dolly menjauh sambil zoom mendekat, atau sebaliknya: subjek
-tetap sama besar, latar membesar atau menyusut aneh. Rasa: kaget,
-dunia berubah, realisasi.
-RAEA 3D: posisi kamera dan FOV bergerak berlawanan terkoordinasi,
-ukuran subjek di frame dijaga tetap. RAEA 2D: skala subjek tetap,
-skala latar berubah. Gerak khusus, satu kali per video maksimal,
-untuk momen realisasi saja.
-
-### 12. Drone reveal, terbang tinggi membuka pemandangan
-
-Kamera naik dan mundur jauh sampai lanskap penuh terbuka, subjek
-jadi titik kecil. Rasa: skala dunia, penutup besar, janji seri.
-RAEA: crane yang diteruskan sampai frame penuh lanskap, subjek
-tetap terbaca sebagai titik fokus. Cocok penutup episode panjang
-dan pembuka yang langsung menunjukkan dunia.
-
-## Aturan memakai
-
-- Satu gerakan kamera per beat. Dua gerakan sekaligus hanya bila
-  memang satu gerakan gabungan bernama, misalnya crane yang
-  diteruskan jadi drone reveal.
-- Gerakan kamera harus bermotif: mengikuti, mengungkapkan,
-  menekankan, atau melepaskan. Kamera bergerak karena bosan adalah
-  kebisingan; kamera diam yang dirancang adalah pilihan, sejalan
-  beat diam gerak-hemat dan moving hold karakter.
-- Semua gerakan ber-easing masuk dan keluar, tidak mulai dan
-  berhenti mendadak, kecuali whip pan yang memang meledak.
-- Kecepatan kamera mengikuti tempo narasi beat itu: beat tenang
-  kamera pelan atau diam, beat tegang kamera mendekat atau
-  memutari. Kamera tidak bergerak melawan kata yang sedang diucap.
-- Subjek utama tidak keluar zona aman selama gerakan; periksa frame
-  awal, tengah, dan akhir gerakan di pratinjau.
-- Di brief, sebut nama gerakan dan tujuannya: "dolly in pelan ke
-  wajah saat kata kunci diucap", bukan "kamera bergerak".
-
-## Pasangan dengan skill lain
-
-- Staging karakter dan rack focus kamera adalah prinsip yang sama
-  di dua lapisan; pakai satu, jangan dua-duanya berebut fokus.
-- Whip pan dan smear frame pasangan transisi cepat.
-- Dolly in adalah exaggeration versi kamera: penekanan yang
-  dilebihkan supaya terbaca.
-- Drone reveal dan crane menutup episode seperti simpulan narasi
-  menutup janji hook: membuka skala sesudah isi dibayar.
-
-## Larangan
-
-- Gerakan kamera tanpa nama dan motif di brief.
-- Orbit dan dolly zoom dipaksakan di adegan 2D tanpa mengakui
-  penggantinya.
-- Kamera bergerak terus-menerus di semua beat sampai tidak ada
-  beat diam; gerak tanpa diam tidak terasa bergerak.
-- Menyalin karakter, lanskap, atau teks video referensi. Daftar
-  gerakannya milik bersama, dunianya milik kanal kita.
-
-## Pemeriksaan sebelum render (masuk preflight)
-
-- Tiap beat menyebut gerakan kamera atau diam yang dirancang.
-- Satu gerakan per beat, whip pan dan dolly zoom maksimal satu
-  kali per video.
-- Frame awal, tengah, akhir tiap gerakan diperiksa zona amannya.
-- Gerakan 3D di adegan 2D punya pengganti yang diakui di brief.
+- **DILARANG** adegan tanpa wrapper rig kamera (semua beat statis `1.0` tanpa `camX/camY/camScale`).
+- **DILARANG** `camScale` atau `camX` memotong teks keluar dari zona aman `86..994` / `260..1536`.
+- **DILARANG** kamera bergetar/goyang acak (*camera shake*) kecuali pada beat benturan eksplisit.
+- **DILARANG** memakai `whip_pan` atau `dolly_zoom` lebih dari 1–2 kali per video.

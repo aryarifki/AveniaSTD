@@ -1,150 +1,93 @@
 ---
 name: storyboard-adegan
-description: Storyboard adegan RAEA dua kanal AveniaSTD yang sama persis dengan yang dirender. Skema beat terstruktur rentang frame setengah terbuka, jangkar kata, teks layar persis, kamera dan prinsip gerak bernama, zona aman berangka, sampel sebelum render penuh, status mesin terpisah dari vonis mata Adryan. Dipakai di workflow 03-05 sesudah brief terukur lulus.
+description: Skema scene-spec.json dan aturan koreografi storyboard adegan RAEA (1080x1920, 30fps). Mewajibkan parameter terukur untuk zona tata letak dinamis, transisi mekanis (5-12 frame), rig kamera parallax, dan alignment kata VO sebenarnya.
 ---
 
 # Storyboard Adegan
 
-Basis rancangan: struktur agent lain yang dibandingkan 30 Desember
-2026, dibersihkan atas keputusan Adryan 31 Desember 2026 menjadi dua
-kanal dan tanpa aturan produksi lama. Storyboard adalah scene spec
-yang dirender, bukan gambar janji yang berbeda dari hasil.
+Storyboard di AveniaSTD adalah **`00_plan/scene-spec.json`** yang menjadi sumber kebenaran langsung bagi kode adegan RAEA (`adegan.tsx`). Setiap parameter visual, gerak, transisi, dan kamera wajib tertulis sebagai angka/nama teknik yang bisa dieksekusi tanpa menebak.
 
-Masukan: brief terukur lulus preflight, naskah beat, alignment kata
-bila ada VO. Keluaran: `00_plan/scene-spec.json` dan adegan RAEA di
-artifact episode, workflow 03-05, kontrak artifact `00_plan` sampai
-`05_publish` sesuai docs/ARTIFACT.md.
+---
 
-## Skema beat terstruktur
+## 1. Skema Beat Terstruktur (`scene-spec.json`)
 
-Tiap beat di scene spec field minimal:
+Setiap beat wajib mengisi seluruh field berikut:
 
 ```json
 {
-  "id": "b1", "in_frame": 0, "out_frame": 150,
-  "in_sample": 0, "out_sample": 240000,
-  "word_anchor": {"first": "", "last": ""},
-  "screen_text": "", "keyword": "",
-  "layout": "", "camera": {"move": "", "purpose": ""},
-  "motion_principles": [""], "transition": "",
-  "safe_zone": {"x_min": 0, "x_max": 0, "y_min": 0, "y_max": 0},
-  "audio_cue": "", "assets": [{"path": "", "source": "", "license": ""}],
-  "fact_refs": [""], "verify": [""]
+  "id": "b1",
+  "in_frame": 0,
+  "out_frame": 122,
+  "in_sample": 0,
+  "out_sample": 195200,
+  "word_anchor": { "first": "gaji", "last": "juga?", "keyword": "HABIS", "keyword_time_s": 2.58 },
+  "screen_text": {
+    "intro": "gaji naik, tapi tetap",
+    "keyword": "HABIS",
+    "sub": "di akhir bulan juga?",
+    "keyword_accent": "tilted_pill"
+  },
+  "composition_zone": "B_subjek_atas_teks_bawah",
+  "anchor_circle": { "cx": 540, "cy": 560, "r": 250, "mode": "solid_behind" },
+  "camera": {
+    "move": "dolly_in",
+    "purpose": "menekankan paradoks hook lalu masuk portal",
+    "scale_from": 1.0,
+    "scale_to": 1.05,
+    "pan_x": 0,
+    "pan_y": 0,
+    "parallax": true
+  },
+  "motion_principles": ["easing_out_back", "stagger_3f", "hold_55pct"],
+  "transition_out": {
+    "type": "zoom_portal",
+    "duration_frames": 10,
+    "anchor_carry": "huruf O / pusat toples",
+    "direction": "in_center"
+  },
+  "safe_zone": { "x_min": 86, "x_max": 994, "y_min": 260, "y_max": 1536 },
+  "audio_cue": "whoosh_masuk + tick_on_keyword",
+  "assets": [],
+  "fact_refs": [],
+  "verify": ["keyword HABIS muncul <= 3f dari t=2.58s", "zona B tidak tabrakan dengan b2"]
 }
 ```
 
-- Rentang frame interval setengah terbuka `[in_frame, out_frame)`:
-  beat berikutnya mulai tepat di `out_frame` beat ini, tanpa celah
-  dan tanpa tumpang tindih. Beat terakhir berakhir tepat di frames
-  brief.
-- Rentang sampel mengikuti brief persis: frames tepat durasi kali
-  fps dan audio_samples tepat durasi kali sample rate. Konversi
-  sampel ke frame dinyatakan, tidak dibulatkan untuk menoleransi
-  audio tidak pas; selisih adalah GAGAL.
-- `word_anchor` mengikat beat ke kata pertama dan terakhir alignment
-  sebenarnya bila ada VO; tanpa VO, jangkar ke segmen brief.
-- `screen_text` persis yang tampil. Label beat, segmen, nomor
-  internal, nama prinsip, dan istilah produksi dilarang tampil.
-- `fact_refs` menunjuk jangkar fakta kartu ide; klaim
-  `PERLU VERIFIKASI` tidak tampil sebagai teks atau angka.
-- `verify` kriteria per beat yang bisa diperiksa pada keyframe dan
-  sampel.
+---
 
-Parameter primitif dan shader hidup di adegan RAEA, bukan disalin
-ke storyboard; storyboard menyebut gerak dan maksudnya, scene spec
-tetap sumber yang dirender.
+## 2. Aturan Kontrak Timing & VO
 
-## Gerak dan kamera bernama
+- **Interval setengah terbuka `[in_frame, out_frame)`**: beat berikutnya mulai tepat di `out_frame` beat ini, tanpa celah dan tanpa tumpang tindih. Beat terakhir berakhir tepat di total `frames` brief.
+- **Durasi menyesuaikan isi**: Tidak ada batas durasi maksimal tetap; jumlah beat mengikuti gagasan naskah.
+- **VO Terkunci**: Suara Orus (`gemini-3.8-flash-tts`), `130–133 wpm`, jeda kalimat `0,90–0,93 detik`.
+- **Alignment Kata Sebenarnya**: `keyword_time_s` berasal dari timestamp kata sebenarnya (toleransi `<= 3 frame` = `0.10s`). Tanpa caption karaoke bakar.
+- **Backsound & SFX**: `audio_cue` dirancang sejak menyusun teks narasi dan menempel pada peristiwa gerak (`transition_out` dan onset `keyword`).
 
-- Gerakan kamera disebut namanya dan motifnya mengikuti skill
-  prinsip-gerakan-kamera: mengikuti, mengungkapkan, menekankan,
-  atau melepaskan. Diam yang dirancang dinyatakan sebagai diam.
-- Prinsip gerak dan karakter disebut namanya mengikuti gerak-hemat
-  dan animasi-karakter-bergerak; maksimal dua prinsip menonjol per
-  beat, satu gerak utama.
-- Transisi antar beat dirancang sebagai perpindahan elemen, bukan
-  potongan tanpa alasan; whip pan dan efek khusus seperlunya,
-  tercatat di beat.
-- Isyarat audio per beat wajib terisi dari rancangan narasi skill
-  perancang-vo-narasi: mood dan dinamika backsound bab itu, titik
-  SFX pada kata/ilustrasi beat itu, level relatif terhadap VO.
-  Beat tanpa isyarat audio dinyatakan hening yang dirancang, bukan
-  kosong karena lupa.
-- Variasi gerak wajib dirancang di storyboard, bukan seragam satu
-  video: mode masuk kata dan elemen dirotasi antar beat, jurus
-  keluar beat dirotasi (susut naik/jatuh/dasar/hilang, geser
-  kiri/kanan) dengan desaturasi dan blur ringan di jeda akhir beat,
-  dua beat berurutan tidak berbagi arah masuk dominan atau jurus
-  keluar yang sama. Penempatan teks dan visual bervariasi antar
-  beat mengikuti ruang negatif, tidak monoton satu titik. Lapisan
-  pendukung keluar sekeluarga arah dengan blok beat-nya, dan elemen
-  lama boleh berlanjut menjadi elemen beat berikutnya supaya
-  transisi cair. Aturan rinci per gaya hidup di
-  `channels/<kanal>/styles/`.
-- Gaya visual mengikuti gaya resmi kanal di
-  `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis
-  mata Adryan dinyatakan pilot, bukan dianggap resmi.
+- **Isyarat audio per beat**: Wajib terisi dari rancangan narasi skill `perancang-vo-narasi`: mood dan dinamika backsound bab itu, titik SFX pada kata/ilustrasi beat itu, dan level relatif terhadap VO. Beat tanpa isyarat audio dinyatakan hening yang dirancang.
+- **Gaya resmi kanal**: Mengikuti `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis mata Adryan dinyatakan pilot.
 
-## Zona aman berangka
+---
 
-Teks dan subjek utama di dalam zona aman platform tujuan, dinyatakan
-berangka di scene spec, bukan perkiraan. Patokan awal vertikal
-1080x1920: margin samping 8% lebar, atas 15% tinggi, bawah 20%
-tinggi, disesuaikan dan dicatat bila platform atau gaya menuntut
-lain. Preflight memeriksa elemen terhadap angka itu.
+## 3. Aturan Anti-Monoton Storyboard (Wajib Lolos Sebelum Coding RAEA)
 
-## Sampel sebelum render penuh
+1. **Variasi `composition_zone`**: Tidak boleh ada 2 beat berurutan yang memakai nilai `composition_zone` yang sama (`A_teks_atas`, `B_teks_bawah`, `C_teks_tengah`, `D_split_diagonal`).
+2. **Variasi `transition_out.type`**: Tidak boleh memakai `crossfade` / pudar di tempat. Wajib memilih dari 5 transisi mekanis (`zoom_portal`, `split_curtain`, `ring_iris`, `slash_wipe`, `contrast_cut`) dengan `duration_frames` antara `5–12 frame`. Tidak boleh memakai transisi yang sama > 2 kali berturut-turut.
+3. **Variasi `keyword_accent`**: Bergantian antara `orange_text`, `caret_wipe`, `selection_box`, `tilted_pill`, dan `strikethrough_slash`.
+4. **Rig Kamera Aktif**: Maksimal 2 beat boleh memakai `camera.move: "hold"`; sisanya wajib memiliki `scale_from/to` atau `pan_x/y` dengan `parallax: true`.
+5. **Minimal 1 Beat Diam + 1 Beat Kontras Penuh**: Tandai minimal 1 beat sebagai *Beat Diam* (`hold >= 45 frame`) dan opsional 1 beat pra-penutup sebagai *Contrast Cut* gelap penuh sebelum penutup blueprint.
 
-Sampel dipilih ditentukan, bukan acak: beat hook, beat terpadat,
-beat penutup, dan klip gerak terkompleks. Sampel diperiksa sebagai
-penonton pada ukuran ponsel: teks terbaca, anatomi dan konsistensi
-karakter, zona aman, transisi. Vonis sampel bukan persetujuan
-cacat di bagian lain.
+---
 
-Dua keluarga status tidak dicampur: status mesin preflight
-`LULUS` / `GAGAL` / `TIDAK BISA DIPERIKSA`, dan vonis mata Adryan
-`PENDING` / `APPROVED` / `REJECTED`. Render penuh menunggu preflight
-lulus dan sampel APPROVED.
+## 4. Sampel & Gerbang Sebelum Render Penuh
 
-## Sampul dan metadata
+- **Sampel Wajib**: Periksa beat hook (`b1`), transisi pertama (`b1 -> b2`), 1 beat diagram/stagger terpadat, dan penutup (`last-1 -> last`).
+- **Status terpisah**: Status mesin `tools/preflight.py` (`LULUS`/`GAGAL`/`TIDAK BISA DIPERIKSA`) terpisah dari vonis mata Adryan (`PENDING`/`APPROVED`/`REJECTED`). Render penuh menunggu preflight lulus dan sampel `APPROVED`.
+- **Teks Layar Bersih**: Hanya teks penonton (`intro`, `keyword`, `sub`, label ilustrasi bila ada angka contoh). Dilarang menampilkan ID beat, nama teknik, atau klaim `PERLU VERIFIKASI`.
 
-Slot sampul dan draf metadata ditentukan sejak storyboard: frame
-atau adegan sampul, judul, dan teks sampul persis, supaya tidak
-dikejar sesudah render. Metadata final dan posting menunggu
-persetujuan Adryan di workflow 07.
+---
 
-## Aset dan larangan
+## 5. Sampul, Metadata, dan Aset
 
-- Setiap aset, termasuk font, lisensinya tercatat per berkas sebelum
-  render; aset berbayar butuh persetujuan Adryan.
-- Dilarang storyboard yang berbeda dari adegan render, beat tanpa
-  rentang frame, teks layar berisi label internal, daftar poin
-  sebagai panggung utama, klaim belum terverifikasi tampil, dan
-  mengubah `05_publish` yang sudah terbit.
-- Pemeriksaan sebelum render: skema beat lengkap, rentang menutup
-  frames brief persis, kamera dan prinsip bernama, zona aman
-  berangka lulus, aset berlisensi, sampel APPROVED.
-
-## Durasi menyesuaikan isi
-
-Keputusan Adryan 31 Desember 2026: durasi tidak ditetapkan angka
-tetap. Jumlah beat storyboard mengikuti isi: satu beat per gagasan
-yang benar-benar ada di naskah, hook, tiap poin dan contohnya,
-simpulan, CTA. Beat tidak ditambah untuk memanjangkan dan tidak
-digabung untuk memendekkan mengejar angka. Rentang frame brief
-diturunkan dari durasi isi itu dan alignment VO final. Storyboard
-konten master siap unggah wajib menunjukkan keutuhan isi pada
-daftar beat-nya sebelum render; daftar beat yang lebih miskin dari
-pilot tanpa alasan isi dinyatakan di storyboard adalah tanda isi
-belum utuh.
-
-## Koreografi morph poster-kinetik
-
-Untuk gaya poster-kinetik, storyboard wajib merancang koreografi
-morph, bukan hanya mode masuk/keluar: subjek visual berbeda dan
-bermakna tiap beat, elemen lama berubah bentuk/posisi/skala menjadi
-elemen baru, lingkaran jangkar bertransformasi fungsi antar beat,
-teks berpindah posisi dan ukuran mengikuti ucapan, garis lengkung
-penghubung antar subjek dan kata kunci. Transisi pudar grup sebagai
-perpindahan utama dilarang untuk gaya ini. Rincian mengikat ada di
-`channels/jaritangan/styles/poster-kinetik/README.md`.
+- **Sampul & metadata**: Slot sampul dan draf metadata (frame sampul, judul, teks sampul persis) ditentukan sejak storyboard; metadata final dan posting menunggu persetujuan Adryan di workflow 07.
+- **Aset berlisensi**: Setiap aset, termasuk font, lisensinya tercatat per berkas sebelum render; aset berbayar butuh persetujuan Adryan. Dilarang mengubah `05_publish` yang sudah terbit.
+- **Koreografi morph poster-kinetik**: Subjek visual berbeda dan bermakna tiap beat, elemen lama bertransformasi ke elemen baru, lingkaran jangkar berubah fungsi antar beat, teks berpindah posisi/skala mengikuti ucapan, dan transisi pudar grup dilarang. Rincian gaya hidup di `channels/jaritangan/styles/poster-kinetik/README.md`.
