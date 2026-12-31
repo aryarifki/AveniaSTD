@@ -11,7 +11,7 @@ Dua berkas per episode di `artifacts/<kanal>/<ep>/00_plan/`:
 
 - `BRIEF.md` — brief manusiawi mengikuti templat di bawah.
 - `brief.json` — pendamping mesinnya, skema sama dengan contoh di
-  `scenes/contoh/brief.json`. Angka di dua berkas harus sama;
+  skema di bawah. Angka di dua berkas harus sama;
   `brief.json` yang diaudit alat.
 
 Pemeriksaan: `python3 tools/preflight.py 00_plan/brief.json` sebelum
@@ -88,6 +88,6 @@ geraknya (skill gerak-hemat dan animasi-karakter-bergerak).
 - Verifikasi: tepat 900 frame, tepat 1.440.000 sampel, peak maks
   -1 dB, RMS antara -40 dan -10 dB, keyframe lima segmen bersih.
 
-Versi mesin contoh ini: `scenes/contoh/brief.json`. Contoh cacatnya
-`scenes/contoh/brief-cacat.json` (frame salah hitung, segmen bolong)
-wajib GAGAL di preflight.
+Versi mesin brief hidup di artifact episode `00_plan/brief.json`;
+contoh brief tidak disimpan di repo (keputusan Adryan 31 Des 2026).
+Brief cacat (frame salah hitung, segmen bolong) wajib GAGAL di preflight.

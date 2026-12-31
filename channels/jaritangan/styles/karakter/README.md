@@ -3,7 +3,7 @@
 **Vonis: LULUS**, Adryan, 30 Desember 2026 23.44 WIB. 
 ## Rujukan pilot
 
-- Scene: `scenes/pilot-tahap1/karakter/` (BRIEF.md, brief.json, adegan.tsx)
+- Scene contoh tidak disimpan di repo (keputusan Adryan 31 Des 2026).
 - Pilot: "Gaji Masuk, Kok Cepat Habis?", 1080x1920, 30fps, 30 detik,
   tepat 900 frame, tanpa VO.
 - Skill dipakai: `animasi-karakter-bergerak`, `prinsip-gerakan-kamera`,

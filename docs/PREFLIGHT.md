@@ -51,8 +51,9 @@ diaudit alat yang sama:
 - BRIEF-LARANGAN: larangan eksplisit tidak kosong.
   BRIEF-ASET: aset berlisensi tercatat.
 
-Contoh: `scenes/contoh/brief.json` (lulus) dan
-`scenes/contoh/brief-cacat.json` (wajib gagal).
+Brief contoh tidak disimpan di repo (keputusan Adryan 31 Des 2026,
+agent tidak terpaku contoh gaya); brief episode hidup di artifact
+`00_plan/brief.json` dan diaudit alat yang sama.
 
 ## Gerbang angka QC (sesudah render)
 
