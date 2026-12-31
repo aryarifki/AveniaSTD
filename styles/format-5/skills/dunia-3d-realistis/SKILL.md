@@ -374,3 +374,12 @@ menit per run), tiap chunk dicatat di `manifest.json` dengan
 5. Satu mesin render per episode, dicatat di brief dan manifest;
    tidak dicampur dua mesin tanpa keputusan produksi.
 6. Biaya yang belum terukur ditulis `UNVERIFIED`.
+## Rujukan API
+Delapan skill Three.js (fundamentals, geometry, lighting, materials,
+textures, shaders, postprocessing, performance) dari
+CloudAI-X/threejs-skills (MIT) ada di `rujukan-threejs/` — lapisan
+ketepatan API di bawah skill ini, bukan pengganti aturan gaya.
+Pin versi: HyperFrames 0.10.84 = three 0.147.0; RAEA 0.3.1 = three
+0.185.0; skill sumber target r188. Beda versi dan aturan pakai:
+`rujukan-threejs/README.md`. Seksi WebGPU/TSL di rujukan = rujukan
+RAEA; jalur HyperFrames = WebGL 2 + GLSL.

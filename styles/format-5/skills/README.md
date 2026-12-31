@@ -20,3 +20,9 @@ penuh; hasilnya dicatat di brief dan manifest.
 
 Bentuk penyampaian (narasi, HUD, tata letak, palet, CTA) tidak
 termasuk cakupan skill ini.
+
+Rujukan API Three.js: `dunia-3d-realistis/rujukan-threejs/` — delapan
+skill CloudAI-X/threejs-skills (MIT), lapisan ketepatan API, bukan
+pengganti aturan gaya. Pin: HyperFrames 0.10.84 = three 0.147.0;
+RAEA 0.3.1 = three 0.185.0; skill sumber r188. Beda versi dan aturan
+pakai di `rujukan-threejs/README.md`.
