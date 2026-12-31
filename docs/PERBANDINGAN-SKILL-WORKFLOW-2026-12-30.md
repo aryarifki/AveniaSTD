@@ -158,3 +158,18 @@ narasi-panduan-singkat, bedah-video-referensi,
 animasi-karakter-bergerak, prinsip-gerakan-kamera) tidak boleh diubah
 sama sekali, di repo maupun salinan global. Rujukan lama di dalamnya,
 bila ada, adalah sisa yang disengaja atas perintah itu.
+
+## Catatan perapihan struktur skill (31 Des 2026)
+Keputusan Adryan 31 Des 2026: skill milik satu gaya pindah ke folder
+gayanya. `poster-editorial-kinetik` ke
+`channels/jaritangan/styles/poster-kinetik/skills/`,
+`animasi-karakter-bergerak` ke
+`channels/jaritangan/styles/karakter/skills/`, skill gaya baru
+`infografis-data-kinetik` di
+`channels/jaritangan/styles/infografis-data/skills/`.
+`skills/_bersama/` tinggal tujuh skill lintas format. Aturan
+koreografi khas Format 2 (4 zona, 5 transisi, 5 aksen kata kunci,
+beat kontras, koreografi morph) pindah dari `storyboard-adegan` ke
+skill gaya Format 2; `storyboard-adegan` tinggal kontrak kolom dan
+rujukan cakupan. Nama skill tidak lagi dipakai sebagai nama gaya;
+contoh brief memakai nama gaya `poster-kinetik`.

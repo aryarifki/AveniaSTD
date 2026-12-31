@@ -46,7 +46,9 @@ sesudah render. Lihat `docs/PREFLIGHT.md`.
 Segmen berurutan tanpa celah dan tanpa tumpang tindih, menutup durasi
 penuh dari 0 sampai durasi target. Satu segmen satu kalimat narasi,
 kata kunci di akhir kalimat, prinsip gerak disebut namanya bersama
-geraknya (skill gerak-hemat dan animasi-karakter-bergerak).
+geraknya (skill gerak-hemat; prinsip karakter di
+`channels/jaritangan/styles/karakter/skills/animasi-karakter-bergerak`
+bila episode memakai karakter).
 
 ## Larangan eksplisit
 
@@ -69,7 +71,8 @@ geraknya (skill gerak-hemat dan animasi-karakter-bergerak).
 ## Contoh terisi singkat (vertikal 30 detik)
 
 - Kanal: jaritangan · Akun: instagram-jaritangan.studio ·
-  Gaya: poster-editorial-kinetik
+  Gaya: poster-kinetik (nama gaya di `channels/<kanal>/styles/`, bukan
+  nama skill; skill gayanya `poster-editorial-kinetik`)
 - Janji hook: rahasia membuat uang tidak bocor di akhir bulan.
 - Spesifikasi: 1080x1920, 30fps, 30 detik = tepat 900 frame;
   audio 48.000 Hz = tepat 1.440.000 sampel per kanal.

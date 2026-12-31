@@ -5,7 +5,7 @@ description: Aturan koreografi gerak terukur (frame, detik, easing, stagger, ant
 
 # Gerak Hemat (Koreografi Terukur RAEA)
 
-Pasangan wajib `poster-editorial-kinetik` dan `prinsip-gerakan-kamera`. Implementasi **RAEA murni** (`ramp`, `spring`, `mix`, `useFrame`), tanpa GSAP atau pustaka luar.
+Pasangan wajib skill gaya episode itu dan `prinsip-gerakan-kamera`. Implementasi **RAEA murni** (`ramp`, `spring`, `mix`, `useFrame`), tanpa GSAP atau pustaka luar.
 
 Prinsip inti dari bedah video referensi (`@saungmedia_`, 30fps): **gerak yang terasa mahal bukan gerak yang lama atau terus-menerus, melainkan gerak masuk yang sangat singkat dan tegas (`5–12 frame`) diikuti masa diam (*hold*) yang panjang dan bersih (`20–80 frame`)**.
 
@@ -13,13 +13,13 @@ Prinsip inti dari bedah video referensi (`@saungmedia_`, 30fps): **gerak yang te
 
 ## 1. Angka Waktu Baku (30 fps)
 
-Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**:
+Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angka di tabel ini mekanis dan lintas gaya; nama/wujud transisi dan jangkar milik skill gaya episode itu:
 
 | Jenis Gerak | Durasi Baku | Easing RAEA | Parameter Terukur |
 | :--- | :--- | :--- | :--- |
-| **Transisi keluar beat lama** | `5–10 frame` (`0.17–0.33s`) | `easeInOutCubic` / `easeInCubic` | Split curtain (`±560px`), zoom portal (`scale 1->6.5`), atau slash wipe. **Dilarang crossfade > 4 frame.** |
+| **Transisi keluar beat lama** | `5–10 frame` (`0.17–0.33s`) | `easeInOutCubic` / `easeInCubic` | Jauh tempuh translasi `±400..560px` atau skala `1 -> 5..7`; nama/wujud transisinya dari daftar skill gaya episode itu. **Dilarang crossfade > 4 frame** (kecuali gaya yang skill-nya mengizinkan crossfade data, mis. Format 4 `crossfade_lembut` `14–21 frame`). |
 | **Subjek utama masuk** | `7–11 frame` (`0.23–0.37s`) | `easeOutQuint` atau `easeOutBack(1.4)` | `translateY: +70px -> 0` atau `scale: 0.72 -> 1.0` (overshoot maks `1.06`). |
-| **Jangkar oranye berubah/pindah** | `6–10 frame` (`0.20–0.33s`) | `easeOutCubic` | Berpindah/berubah ukuran di depan mata; **tidak boleh** memakan waktu `> 12 frame`. |
+| **`anchor_element` berubah/pindah** | `6–10 frame` (`0.20–0.33s`) | `easeOutCubic` | Berpindah/berubah ukuran di depan mata; **tidak boleh** memakan waktu `> 12 frame`. Wujud jangkarnya per gaya. |
 | **Frasa pengantar (per kata)** | `5–7 frame` per kata | `easeOutCubic` | Stagger antar kata **`2–3 frame` (`0.07–0.10s`)**, `translateY: +24px -> 0`, `opacity: 0 -> 1`. |
 | **Kata kunci utama** | `6–9 frame` (`0.20–0.30s`) | `easeOutBack(1.5)` / Caret Wipe | Muncul tepat pada **onset kata VO** (toleransi `<= 3 frame`). |
 | **Stagger kelompok elemen/diagram** | `2–4 frame` (`0.07–0.13s`) antar item | `easeOutBack(1.3)` | Misal 5–9 bilah kipas mekar dalam total `14–18 frame` (`0.47–0.60s`). |
@@ -32,7 +32,7 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**:
 ### A. Easing (Dilarang Linear untuk Elemen Utama)
 - **Masuk / Menetap**: `easeOutQuint(t) = 1 - (1 - t)^5` (cepat di awal, mendarat halus tanpa hentakan) atau `easeOutBack` (`overshoot` ringan `4–6%`).
 - **Keluar / Transisi**: `easeInCubic(t) = t^3` (percepatan menuju titik potong).
-- **Antar-posisi**: `easeInOutCubic` untuk split curtain dan perpindahan jangkar.
+- **Antar-posisi**: `easeInOutCubic` untuk transisi geser/curtain dan perpindahan `anchor_element`.
 - **Pengecualian linear**: Hanya untuk `micro-drift` kamera lambat pada beat penuh-gambar (`scale 1.0 -> 1.06` sepanjang beat) atau perbandingan edukatif yang memang mendemonstrasikan gerak linear.
 
 ### B. Stagger (Gelombang Berurutan, Bukan Serentak)

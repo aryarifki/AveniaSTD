@@ -1,17 +1,19 @@
 ---
 name: storyboard-adegan
-description: Skema scene-spec.json dan aturan koreografi storyboard adegan RAEA (1080x1920, 30fps). Mewajibkan parameter terukur untuk zona tata letak dinamis, transisi mekanis (5-12 frame), rig kamera parallax, dan alignment kata VO sebenarnya.
+description: Skema scene-spec.json dan kontrak storyboard adegan RAEA (1080x1920, 30fps) lintas kanal. Mewajibkan kolom anchor_element, composition_zone, transition_out, camera, dan audio_cue terisi sesuai skill gaya episode itu; aturan koreografi khas gaya tidak tinggal di sini.
 ---
 
 # Storyboard Adegan
 
 Storyboard di AveniaSTD adalah **`00_plan/scene-spec.json`** yang menjadi sumber kebenaran langsung bagi kode adegan RAEA (`adegan.tsx`). Setiap parameter visual, gerak, transisi, dan kamera wajib tertulis sebagai angka/nama teknik yang bisa dieksekusi tanpa menebak.
 
+Skill ini hanya mengatur **kontrak dan kolom lintas format**. Aturan koreografi khas gaya (wujud jangkar, daftar zona, daftar transisi, daftar aksen kata kunci, HUD) hidup di skill gaya masing-masing di `channels/<kanal>/styles/<gaya>/skills/`. Daftar gaya resmi per kanal: `channels/<kanal>/styles/README.md`.
+
 ---
 
 ## 1. Skema Beat Terstruktur (`scene-spec.json`)
 
-Setiap beat wajib mengisi seluruh field berikut:
+Setiap beat wajib mengisi seluruh field berikut. Nilai yang contohnya bergantung gaya bertanda `»`; nilainya diambil dari skill gaya episode itu, bukan ditentukan skill ini.
 
 ```json
 {
@@ -25,13 +27,19 @@ Setiap beat wajib mengisi seluruh field berikut:
     "intro": "gaji naik, tapi tetap",
     "keyword": "HABIS",
     "sub": "di akhir bulan juga?",
-    "keyword_accent": "tilted_pill"
+    "keyword_accent": "» dari skill gaya"
   },
-  "composition_zone": "B_subjek_atas_teks_bawah",
-  "anchor_circle": { "cx": 540, "cy": 560, "r": 250, "mode": "solid_behind" },
+  "composition_zone": "» dari skill gaya",
+  "anchor_element": {
+    "wujud": "» dari skill gaya, mis. lingkaran",
+    "cx": 540,
+    "cy": 560,
+    "r": 250,
+    "mode": "» dari skill gaya, mis. solid_behind"
+  },
   "camera": {
     "move": "dolly_in",
-    "purpose": "menekankan paradoks hook lalu masuk portal",
+    "purpose": "menekankan paradoks hook",
     "scale_from": 1.0,
     "scale_to": 1.05,
     "pan_x": 0,
@@ -40,18 +48,21 @@ Setiap beat wajib mengisi seluruh field berikut:
   },
   "motion_principles": ["easing_out_back", "stagger_3f", "hold_55pct"],
   "transition_out": {
-    "type": "zoom_portal",
+    "type": "» dari skill gaya",
     "duration_frames": 10,
-    "anchor_carry": "huruf O / pusat toples",
+    "anchor_carry": "elemen pembawa antar beat",
     "direction": "in_center"
   },
   "safe_zone": { "x_min": 86, "x_max": 994, "y_min": 260, "y_max": 1536 },
   "audio_cue": "whoosh_masuk + tick_on_keyword",
   "assets": [],
   "fact_refs": [],
-  "verify": ["keyword HABIS muncul <= 3f dari t=2.58s", "zona B tidak tabrakan dengan b2"]
+  "verify": ["keyword HABIS muncul <= 3f dari t=2.58s", "anchor_element tetap di zona aman sepanjang beat"]
 }
 ```
+
+- `anchor_element` adalah nama generik jangkar komposisi. Wujudnya milik gaya: Format 2 jangkarnya lingkaran oranye, gaya lain boleh bukan lingkaran. Field `wujud` wajib menyebut wujud yang dipakai skill gaya.
+- `safe_zone` milik gaya masing-masing; angka di atas contoh Format 2, bukan angka wajib semua gaya.
 
 ---
 
@@ -62,23 +73,44 @@ Setiap beat wajib mengisi seluruh field berikut:
 - **VO Terkunci**: Suara Orus (`gemini-3.8-flash-tts`), `130–133 wpm`, jeda kalimat `0,90–0,93 detik`.
 - **Alignment Kata Sebenarnya**: `keyword_time_s` berasal dari timestamp kata sebenarnya (toleransi `<= 3 frame` = `0.10s`). Tanpa caption karaoke bakar.
 - **Backsound & SFX**: `audio_cue` dirancang sejak menyusun teks narasi dan menempel pada peristiwa gerak (`transition_out` dan onset `keyword`).
-
 - **Isyarat audio per beat**: Wajib terisi dari rancangan narasi skill `perancang-vo-narasi`: mood dan dinamika backsound bab itu, titik SFX pada kata/ilustrasi beat itu, dan level relatif terhadap VO. Beat tanpa isyarat audio dinyatakan hening yang dirancang.
 - **Gaya resmi kanal**: Mengikuti `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis mata Adryan dinyatakan pilot.
 
 ---
 
-## 3. Aturan Anti-Monoton Storyboard (Wajib Lolos Sebelum Coding RAEA)
+## 3. Aturan Anti-Monoton (Wajib Lolos Sebelum Coding RAEA)
 
-1. **Variasi `composition_zone`**: Tidak boleh ada 2 beat berurutan yang memakai nilai `composition_zone` yang sama (`A_teks_atas`, `B_teks_bawah`, `C_teks_tengah`, `D_split_diagonal`).
-2. **Variasi `transition_out.type`**: Tidak boleh memakai `crossfade` / pudar di tempat. Wajib memilih dari 5 transisi mekanis (`zoom_portal`, `split_curtain`, `ring_iris`, `slash_wipe`, `contrast_cut`) dengan `duration_frames` antara `5–12 frame`. Tidak boleh memakai transisi yang sama > 2 kali berturut-turut.
-3. **Variasi `keyword_accent`**: Bergantian antara `orange_text`, `caret_wipe`, `selection_box`, `tilted_pill`, dan `strikethrough_slash`.
-4. **Rig Kamera Aktif**: Maksimal 2 beat boleh memakai `camera.move: "hold"`; sisanya wajib memiliki `scale_from/to` atau `pan_x/y` dengan `parallax: true`.
-5. **Minimal 1 Beat Diam + 1 Beat Kontras Penuh**: Tandai minimal 1 beat sebagai *Beat Diam* (`hold >= 45 frame`) dan opsional 1 beat pra-penutup sebagai *Contrast Cut* gelap penuh sebelum penutup blueprint.
+Aturan ini mewajibkan **kolomnya terisi dan bervariasi**; daftar nilai sah tiap kolom milik skill gaya episode itu. Storyboard tidak menetapkan wujud zona, transisi, atau aksen.
+
+1. **Variasi `composition_zone`**: Tidak boleh ada 2 beat berurutan yang memakai nilai yang sama. Nilai sah diambil dari daftar zona di skill gaya episode itu.
+2. **Variasi `transition_out.type`**: Tidak boleh memakai `crossfade` / pudar di tempat. Wajib memilih nama transisi dari daftar di skill gaya episode itu dengan `duration_frames` antara `5–12 frame` (angka dipegang skill `gerak-hemat`). Transisi yang sama tidak boleh dipakai lebih dari 2 kali berturut-turut.
+3. **Variasi `keyword_accent`**: Nilai bergantian; daftar aksen sah milik skill gaya episode itu, dan aksen yang sama tidak dipakai lebih dari 2 beat berturut-turut.
+4. **Rig Kamera Aktif**: Maksimal 2 beat boleh memakai `camera.move: "hold"`; sisanya wajib memiliki `scale_from/to` atau `pan_x/y` dengan `parallax: true`. Angka rig dipegang skill `prinsip-gerakan-kamera`.
+5. **Beat Diam**: Tandai minimal 1 beat sebagai *Beat Diam* (`hold >= 45 frame`). Penanda beat khusus lain (mis. beat kontras penuh) hanya bila skill gaya episode itu menetapkannya.
 
 ---
 
-## 4. Sampel & Gerbang Sebelum Render Penuh
+## 4. Kontrak SFX Terukur (Lintas Format)
+
+SFX mekanis, jadi angkanya berlaku di semua gaya. Berkasse lisensi tercatat per berkas di manifest sebelum dipakai (registri `assets/sfx/`).
+
+| Jenis | Pemicu | Durasi | Level relatif | Berkas registri |
+|---|---|---|---|---|
+| **tick** | onset kata kunci, toleransi `<= 2 frame` dari `keyword_time_s` | `1–2 frame` (`0,03–0,07 s`) | `-18..-15 dB` di bawah puncak VO | `ding.wav` / `klik.wav` |
+| **whoosh** | awal `transition_out`, tumpang tindih transisi | `5–8 frame` (`0,17–0,27 s`) | `-12..-9 dB` di bawah puncak VO | `whoosh.wav` |
+| **pop** | kemunculan objek baru, elemen masuk utama | `2–4 frame` (`0,07–0,13 s`) | `-15..-12 dB` di bawah puncak VO | `pop.wav` |
+| **naik** | data/angka bergerak naik, penghitung berhenti | mengikuti durasi gerak data | `-14..-11 dB` di bawah puncak VO | `naik.wav` |
+| **koin** | angka uang muncul | `2–4 frame` | `-16..-13 dB` di bawah puncak VO | `koin.wav` |
+| **klik CTA** | satu ajakan penutup | `2–3 frame` | `-15..-12 dB` di bawah puncak VO | `klik.wav` |
+
+- **Aturan level**: puncak semua SFX wajib di bawah puncak VO beat itu; SFX tidak boleh menutupi kata. Angka dB di atas relatif terhadap puncak VO, bukan angka mutlak master.
+- **Aturan tempo**: tick menempel onset kata, bukan awal beat; whoosh menutup transisi, bukan membuka beat; pop dan tick pada beat yang sama dilarang menumpuk.
+- **Jumlah**: maksimal 2 SFX per beat, satu SFX per peristiwa gerak. Beat tanpa SFX dinyatakan hening yang dirancang.
+- **Larangan**: SFX per frame atau berdenyut terus-menerus, SFX tanpa titik tempel tercatat di `audio_cue`, berkas SFX tanpa lisensi tercatat.
+
+---
+
+## 5. Sampel & Gerbang Sebelum Render Penuh
 
 - **Sampel Wajib**: Periksa beat hook (`b1`), transisi pertama (`b1 -> b2`), 1 beat diagram/stagger terpadat, dan penutup (`last-1 -> last`).
 - **Status terpisah**: Status mesin `tools/preflight.py` (`LULUS`/`GAGAL`/`TIDAK BISA DIPERIKSA`) terpisah dari vonis mata Adryan (`PENDING`/`APPROVED`/`REJECTED`). Render penuh menunggu preflight lulus dan sampel `APPROVED`.
@@ -86,8 +118,21 @@ Setiap beat wajib mengisi seluruh field berikut:
 
 ---
 
-## 5. Sampul, Metadata, dan Aset
+## 6. Sampul, Metadata, dan Aset
 
 - **Sampul & metadata**: Slot sampul dan draf metadata (frame sampul, judul, teks sampul persis) ditentukan sejak storyboard; metadata final dan posting menunggu persetujuan Adryan di workflow 07.
 - **Aset berlisensi**: Setiap aset, termasuk font, lisensinya tercatat per berkas sebelum render; aset berbayar butuh persetujuan Adryan. Dilarang mengubah `05_publish` yang sudah terbit.
-- **Koreografi morph poster-kinetik**: Subjek visual berbeda dan bermakna tiap beat, elemen lama bertransformasi ke elemen baru, lingkaran jangkar berubah fungsi antar beat, teks berpindah posisi/skala mengikuti ucapan, dan transisi pudar grup dilarang. Rincian gaya hidup di `channels/jaritangan/styles/poster-kinetik/README.md`.
+
+---
+
+## 7. Rujukan Cakupan Gaya
+
+Aturan koreografi khas gaya (wujud `anchor_element`, daftar `composition_zone`, daftar `transition_out.type`, daftar `keyword_accent`, HUD tetap, palet, tipografi, angka `safe_zone`, penutup) hidup di skill gaya masing-masing:
+
+| Gaya | Skill gaya |
+|---|---|
+| Format 1 `karakter` | `channels/jaritangan/styles/karakter/skills/animasi-karakter-bergerak/SKILL.md` |
+| Format 2 `poster-kinetik` | `channels/jaritangan/styles/poster-kinetik/skills/poster-editorial-kinetik/SKILL.md` |
+| Format 4 `infografis-data` | `channels/jaritangan/styles/infografis-data/skills/infografis-data-kinetik/SKILL.md` |
+
+Gaya yang belum punya skill gaya belum boleh dirender penuh; bikin skill gayanya dulu dari README gaya, atau tanya Adryan.

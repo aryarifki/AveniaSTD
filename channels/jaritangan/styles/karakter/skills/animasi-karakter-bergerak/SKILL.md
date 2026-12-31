@@ -5,6 +5,8 @@ description: Delapan prinsip animasi karakter bergerak hasil bedah video TikTok 
 
 # Animasi Karakter Bergerak
 
+**Cakupan: Format 1 `karakter`, dan karakter/maskot di format lain bila ada.** Skill ini tinggal di folder gaya `karakter` karena mengatur tubuh karakter, pose, dan reaksi — bukan aturan poster atau data. Aturan mekanis lintas format (angka gerak, rig kamera, kontrak storyboard, SFX) tetap di `skills/_bersama/`.
+
 Hasil bedah video TikTok @nard.journal yang diberikan Adryan
 30 Desember 2026: panduan 58 detik, satu maskot yang sama ditunjukkan
 tanpa dan memakai delapan prinsip animasi karakter, narasi per prinsip

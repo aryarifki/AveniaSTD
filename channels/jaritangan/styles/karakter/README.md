@@ -6,7 +6,9 @@
 - Scene contoh tidak disimpan di repo (keputusan Adryan 31 Des 2026).
 - Pilot: "Gaji Masuk, Kok Cepat Habis?", 1080x1920, 30fps, 30 detik,
   tepat 900 frame, tanpa VO.
-- Skill dipakai: `animasi-karakter-bergerak`, `prinsip-gerakan-kamera`,
+- Skill dipakai: `animasi-karakter-bergerak`
+  (`skills/animasi-karakter-bergerak/SKILL.md` di folder gaya ini),
+  `prinsip-gerakan-kamera`,
   `gerak-hemat`, `narasi-panduan-singkat`.
 
 ## Ciri gaya (dari brief pilot)

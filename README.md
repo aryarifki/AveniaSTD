@@ -35,10 +35,15 @@ AveniaSTD/
     └── <kanal>/<ep-id>_<slug>/  manifest.json + 00_plan..05_publish
 ```
 
-Sembilan skill bersama: poster-editorial-kinetik, gerak-hemat,
+Tujuh skill lintas format di `skills/_bersama/`: gerak-hemat,
 narasi-panduan-singkat, bedah-video-referensi,
-animasi-karakter-bergerak, prinsip-gerakan-kamera,
-pencari-perancang-konten, perancang-vo-narasi, storyboard-adegan.
+prinsip-gerakan-kamera, pencari-perancang-konten,
+perancang-vo-narasi, storyboard-adegan.
+Skill milik satu gaya tinggal di folder gayanya:
+`channels/<kanal>/styles/<gaya>/skills/<nama-skill>/SKILL.md`.
+Yang ada sekarang: `poster-kinetik` → `poster-editorial-kinetik`,
+`karakter` → `animasi-karakter-bergerak`,
+`infografis-data` → `infografis-data-kinetik`.
 
 ## Gaya resmi Jaritangan
 

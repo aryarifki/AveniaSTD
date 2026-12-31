@@ -1,6 +1,6 @@
 ---
 name: narasi-panduan-singkat
-description: Pola narasi panduan singkat hasil bedah transkrip dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Hook rahasia atau tesis kontrarian, janji jumlah, poin bernomor jangan-lakukan-rasakan, simpulan bukan-X-tapi-Y, CTA janji seri. Pasangan skill poster-editorial-kinetik dan gerak-hemat; satu kalimat narasi = satu beat visual.
+description: Pola narasi panduan singkat hasil bedah transkrip dua video @saungmedia (30 Des 2026) untuk rombak gaya AveniaSTD. Hook rahasia atau tesis kontrarian, janji jumlah, poin bernomor jangan-lakukan-rasakan, simpulan bukan-X-tapi-Y, CTA janji seri. Lintas format: bentuk narasi saja; wujud visual mengikuti skill gaya episode itu, angka gerak ikut gerak-hemat; satu kalimat narasi = satu beat visual.
 ---
 
 # Narasi Panduan Singkat
@@ -119,7 +119,8 @@ membuat editan terlihat mahal.
 Untuk video panduan berpoin, tiap poin tiga langkah tetap:
 
 1. **Label konsep**: nomor urut + satu istilah, istilah teknis boleh
-   bahasa Inggris dan menjadi kata kunci besar di poster beat itu.
+   bahasa Inggris dan menjadi kata kunci besar di beat itu; wujud
+   kata kunci per skill gaya episode itu.
 2. **Larangan**: satu kalimat "jangan ..." yang menyebut kebiasaan
    salah yang paling umum, konkret dan bisa dibayangkan.
 3. **Perintah + rasa**: satu kalimat perintah sederhana, ditutup
@@ -159,7 +160,8 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
 ## Kaitan dengan visual dan gerak
 
 - Naskah dikunci per kalimat sebelum adegan dirancang; tiap kalimat
-  jadi satu beat dengan satu kata kunci besar (poster-editorial-kinetik).
+  jadi satu beat dengan satu kata kunci besar; wujud kata kunci per
+  skill gaya episode itu.
 - Label konsep poin adalah beat diagram: visual menunjukkan larangan
   dan perintahnya, bukan sekadar menghias istilahnya.
 - Beat diam ditaruh pada kalimat simpulan atau kata kunci terpenting,

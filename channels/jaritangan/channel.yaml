@@ -5,7 +5,7 @@ kanal: psikologi uang
 profil_narasi: "psikologi uang, orang kedua, hangat dan menusuk pelan, contoh dompet sehari-hari"
 vo_voice: "Orus (Gemini TTS), diputuskan Adryan 31 Des 2026 00.18 WIB memakai suara jaritangan sebelumnya"
 gaya: [karakter, poster-kinetik, infografis-data]  # pilot tahap 1 LULUS vonis mata Adryan 30 Des 2026 23.44 WIB
-aturan_gaya: gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan; antrean perkaya custom font berlisensi tercatat dan animasi transisi antar beat
+aturan_gaya: gaya baru masuk hanya sesudah pilot lulus vonis mata Adryan; antrean perkaya custom font berlisensi tercatat dan animasi transisi antar beat; skill milik satu gaya tinggal di channels/jaritangan/styles/<gaya>/skills/, skill lintas format di skills/_bersama/
 vo_jalur: "tools/vo-gemini.py, Gemini TTS REST jalur Jaritangan Studio, WAV 24kHz mono 16-bit, key env GEMINI_API_KEY atau ekstraksi programatis ~/telegram_bot.py, key tidak pernah dicetak"
 vo_model_wajib: "gemini-3.8-flash-tts suara Orus; dilarang diam-diam ganti model fallback karena mengubah karakter, ekspresi, kecepatan; model utama gagal atau membaca teks gaya berarti take GAGAL, laporkan dan minta vonis Adryan; model penghasil VO dicatat di VO-STATUS dan manifest"
 vo_kecepatan_target: "125-140 kata per menit dari durasi total, jeda antar kalimat sekitar 0,85-1,00 detik, hasil audit 31 Des 2026 lawan VO studio Dana Pinjol dan Dividen 130-133 kpm jeda 0,90-0,93 dtk"

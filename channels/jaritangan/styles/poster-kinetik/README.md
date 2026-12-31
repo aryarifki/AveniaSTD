@@ -6,8 +6,9 @@
 - Scene contoh tidak disimpan di repo (keputusan Adryan 31 Des 2026).
 - Pilot: "Rahasia uang tidak bocor", 1080x1920, 30fps, 30 detik,
   tepat 900 frame, tanpa VO.
-- Skill dipakai: `poster-editorial-kinetik`, `gerak-hemat`,
-  `narasi-panduan-singkat`.
+- Skill dipakai: `poster-editorial-kinetik`
+  (`skills/poster-editorial-kinetik/SKILL.md` di folder gaya ini),
+  `gerak-hemat`, `narasi-panduan-singkat`.
 
 ## Ciri gaya (dari brief pilot)
 

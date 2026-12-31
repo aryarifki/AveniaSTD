@@ -6,8 +6,11 @@
 - Scene contoh tidak disimpan di repo (keputusan Adryan 31 Des 2026).
 - Pilot: jajan kecil jadi dana darurat, 1080x1920, 30fps, 30 detik,
   tepat 900 frame, tanpa VO.
-- Skill dipakai: `gerak-hemat`, `narasi-panduan-singkat`,
-  `animasi-karakter-bergerak` (moving hold, anticipation).
+- Skill dipakai: `infografis-data-kinetik`
+  (`skills/infografis-data-kinetik/SKILL.md` di folder gaya ini),
+  `gerak-hemat`, `narasi-panduan-singkat`, dan
+  `channels/jaritangan/styles/karakter/skills/animasi-karakter-bergerak`
+  untuk moving hold/anticipation karakter.
 
 ## Ciri gaya (dari brief pilot)
 
