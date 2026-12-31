@@ -20,7 +20,7 @@ AveniaSTD/
 │   ├── format-2/        # poster-kinetik (jaritangan)
 │   ├── format-3/        # kanal @suararumput.bergoyang, gaya belum dipilih
 │   ├── format-4/        # infografis-data (jaritangan)
-│   ├── format-5/        # kandidat dunia-3d-realistis, belum ada pilot
+│   ├── format-5/        # kandidat dunia-3d-realistis, mesin HyperFrames terkunci, belum ada pilot penuh
 │   └── format-N/        # README.md, BRAND.md, skills/, artifacts/,
 │                        # assets/, kit/, tools/
 ├── config/              # konfigurasi kanal + akun (bukan gaya)
@@ -55,7 +55,9 @@ gayanya sendiri.
 
 Format 3 belum punya gaya resmi; Format 5 kandidat dunia 3D
 realistis dari bedah video referensi `byyuhwa`, lahir lewat pilot
-dan vonis mata Adryan. Antrean
+dan vonis mata Adryan, mesin HyperFrames dikunci 1 Jan 2027 (pilot
+dua mesin: RAEA 36,6 dtk motif bata hilang, HyperFrames 34,8 dtk
+motif bata terlihat). Antrean
 perkaya ketiga gaya resmi: custom font berlisensi tercatat dan animasi
 transisi antar beat.
 

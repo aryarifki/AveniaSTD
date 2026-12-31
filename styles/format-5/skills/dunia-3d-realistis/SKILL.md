@@ -14,32 +14,49 @@ Sumber: bedah video referensi 720x1280, 30 fps, 3092 frame,
 103,07 dtk. Yang diambil dari referensi hanya daftar dan urutan
 teknik; teks, aset, dan bentuk penyampaiannya tidak.
 
-## Mesin: HyperFrames (panduan pilihan)
+## Mesin: HyperFrames (dikunci untuk Format 5)
 
-Format 5 **cocok memakai HyperFrames**: teknik dunia 3D realistis
-ditulis WebGL 2 + GLSL apa adanya, RAEA harus menerjemahkannya ke
-TSL. Semua mesin render kita `x86_64` (VM GRIM, InstaBox, VM
-Antigravity Ubuntu 24.04 4 vCPU/15 GiB) dan RAEA jalan di ketiganya;
-yang tidak didukung RAEA hanya ARM64 (`tools/setup-raea.sh`).
-Keputusan Adryan 31 Des 2026: dua kompor sebagai panduan — pilihan
-teknik per format: RAEA untuk yang tekniknya ditulis langsung,
-**HyperFrames** untuk yang ditulis WebGL 2 + GLSL apa adanya (Format
-5, 6, 7, dst.). Pengguna bebas memilih mesin dan mengkustomisasi;
-yang terikat di berkas ini hanya isi skill (teknik, angka gerak,
-gerbang kualitas, metode bedah).
+**Keputusan Adryan 1 Jan 2027: Format 5 memakai HyperFrames.** Sudah
+diputuskan, bukan panduan pilihan lagi; RAEA tidak dipakai untuk
+Format 5. Format lain tetap bebas: RAEA tetap kompor format lain
+(contoh Format 1, 2, 4), dan dua kompor tetap panduan pilihan untuk
+format berikutnya.
+
+Alasan keputusan — pilot dua mesin, adegan sama:
+
+- RAEA 36,6 dtk, motif bata **hilang**.
+- HyperFrames 34,8 dtk, motif bata **terlihat** (warna lebih pucat).
+
+HyperFrames lebih cepat dan mempertahankan motif. Alasan teknis
+pendukung: teknik dunia 3D realistis ditulis WebGL 2 + GLSL apa
+adanya, sehingga tidak ada terjemahan shader seperti yang dibutuhkan
+RAEA (TSL).
 
 Teknik ditulis sebagai **Three.js WebGL 2 + GLSL**, sama seperti
-referensi, jadi tidak ada terjemahan shader. HyperFrames hanya alat
-bantu: HTML + `<canvas>`, disapu per frame lewat event `hf-seek`,
-ditangkap headless Chrome, dijahit ffmpeg.
+referensi. HyperFrames hanya alat bantu: HTML + `<canvas>`, disapu
+per frame lewat event `hf-seek`, ditangkap headless Chrome, dijahit
+ffmpeg.
+
+**Jalur patuh: WebGL 2 + GLSL.** Pin HyperFrames 0.10.84 =
+three 0.147.0. **API three r188 yang tidak ada di 0.147.0 dilarang
+dipakai.** Daftar dan gantinya di `rujukan-threejs/README.md` (seksi
+"Tidak ada di 0.147.0"): `THREE.Timer` → `Clock`; `BatchedMesh` →
+`InstancedMesh`; `VideoFrameTexture` → `VideoTexture`;
+`NeutralToneMapping`/`AgXToneMapping` → `ACESFilmicToneMapping`;
+`texture.colorSpace`/`renderer.outputColorSpace` →
+`texture.encoding`/`renderer.outputEncoding`;
+`<colorspace_fragment>` → `<encodings_fragment>`;
+`renderer.setEffects()` → `EffectComposer`. Seksi
+`## WebGPU and TSL` di rujukan adalah rujukan RAEA, **bukan** jalur
+HyperFrames — jangan diterjemahkan ke sini.
 
 **Mesin render dipilih per produksi**, tidak ada mesin wajib. Contoh
 teruji: InstaBox `muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data`
-persisten), VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM), atau
-mesin pengguna sendiri; jalur CPU SwiftShader tanpa GPU. Render
-panjang dipecah per chunk. Mesin terpilih, renderer, dan angka biaya
-per frame dicatat di brief (`00_plan/brief.json`) dan manifest
-episode; belum diukur = `UNVERIFIED`.
+persisten) dan VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM);
+jalur CPU SwiftShader tanpa GPU. Render panjang dipecah per chunk.
+Mesin terpilih, renderer, dan angka biaya per frame dicatat di brief
+(`00_plan/brief.json`) dan manifest episode; belum diukur =
+`UNVERIFIED`.
 
 **Gerbang cek versi (wajib sebelum render penuh)**: jalankan
 `python3 tools/cek-versi.py --format format-5 --engine hyperframes
@@ -49,8 +66,11 @@ ffmpeg, Chromium) dicatat di brief dan manifest. Alat hanya melapor:
 versi tertinggal dilaporkan, keputusan update milik pengguna, tidak
 ada update diam-diam di tengah produksi, pin versi dihormati.
 
-Tanpa GPU, Chromium memakai SwiftShader (software): 5,7 dtk/frame di
-`1080x1920`.
+Tanpa GPU, Chromium memakai SwiftShader (software). Angka pilot
+terukur: **180 frame `1080x1920` di HyperFrames InstaBox SwiftShader
+34,8 dtk = 0,19 dtk/frame, berkas 3,2 MB** (`confirmed`). RAEA di VM
+llvmpipe 36,6 dtk, berkas 5,9 MB, motif bata hilang — alasan RAEA
+tidak dipakai Format 5.
 
 ## Doktrin
 
@@ -336,6 +356,17 @@ mesin terpilih:
 | **Per frame** | **5,7 dtk** (`confirmed`) |
 | 360 frame (pilot 12 dtk) | **≈ 34 menit**, ekstrapolasi linear, **belum diuji penuh** |
 | Chromium | `--enable-unsafe-swiftshader` wajib, kalau tidak WebGL ditolak |
+
+**Pilot pemilihan mesin (Adryan 1 Jan 2027, `confirmed`)**: 180 frame,
+`1080x1920`, adegan sama di dua mesin.
+
+| Mesin | Renderer | Waktu | Per frame | Berkas | Motif bata |
+|---|---|---|---|---|---|
+| HyperFrames | InstaBox SwiftShader | 34,8 dtk | 0,19 dtk | 3,2 MB | terlihat (warna lebih pucat) |
+| RAEA | VM llvmpipe | 36,6 dtk | UNVERIFIED | 5,9 MB | hilang |
+
+Hasil: HyperFrames dipilih untuk Format 5. Penyebab motif bata hilang
+di RAEA belum dianalisis (`UNVERIFIED`).
 
 Biaya bangun sekali-mount (Node 24, aarch64, terukur): 8.000 genteng
 0,2 ms; 50.000 matriks 30,6 ms; noise 512x512 80,4 ms; voronoi

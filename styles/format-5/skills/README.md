@@ -8,15 +8,17 @@ color grading, planar reflection), urutan membangun dari bentuk
 abu-abu ke hasil akhir, bukti per teknik, batasnya, dan biaya
 terukur.
 
-Mesin: **HyperFrames** sebagai panduan pilihan (teknik ditulis
-WebGL 2 + GLSL apa adanya; RAEA harus menerjemahkannya ke TSL; RAEA
-jalan di semua mesin kita yang `x86_64`, yang tidak didukung hanya
-ARM64), bukan kewajiban. Contoh teruji: InstaBox `muse-vm` (4 vCPU,
-8 GiB, 20 GiB `/data` persisten), VM Antigravity (Ubuntu 24.04,
-4 vCPU, 15 GiB), atau mesin pengguna sendiri; jalur CPU SwiftShader
-tanpa GPU. Mesin terpilih, renderer, dan biaya per frame dicatat di
-brief dan manifest episode. Gerbang cek versi wajib sebelum render
-penuh; hasilnya dicatat di brief dan manifest.
+Mesin: **HyperFrames — dikunci untuk Format 5** (keputusan Adryan
+1 Jan 2027). Alasan pilot: HyperFrames 34,8 dtk, motif bata terlihat;
+RAEA 36,6 dtk, motif bata hilang. Format lain tetap panduan dua
+kompor, RAEA tetap kompor format lain, dan dua kompor tetap panduan
+pilihan untuk format berikutnya. Jalur patuh WebGL 2 + GLSL; API
+three r188 yang tidak ada di 0.147.0 dilarang dipakai.
+Contoh mesin teruji: InstaBox `muse-vm` (4 vCPU, 8 GiB, 20 GiB
+`/data` persisten), VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB);
+jalur CPU SwiftShader tanpa GPU. Mesin terpilih, renderer, dan biaya
+per frame dicatat di brief dan manifest episode. Gerbang cek versi
+wajib sebelum render penuh; hasilnya dicatat di brief dan manifest.
 
 Bentuk penyampaian (narasi, HUD, tata letak, palet, CTA) tidak
 termasuk cakupan skill ini.

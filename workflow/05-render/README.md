@@ -3,8 +3,8 @@
 Mesin render **dipilih per produksi**, bukan diwajibkan
 (docs/ATURAN-TERKUNCI.md). Pilihan teknik per format: RAEA untuk
 format yang tekniknya ditulis langsung (contoh Format 1, 2, 4),
-HyperFrames untuk yang tekniknya WebGL 2 + GLSL apa adanya (contoh
-Format 5). RAEA terpin 0.3.1 (tools/setup-raea.sh), HyperFrames
+HyperFrames untuk yang tekniknya WebGL 2 + GLSL apa adanya (Format 5
+dikunci HyperFrames, keputusan Adryan 1 Jan 2027). RAEA terpin 0.3.1 (tools/setup-raea.sh), HyperFrames
 terpin 0.10.84 (tools/setup-hyperframes.sh). Semua mesin kita
 `x86_64` dan RAEA jalan di ketiganya; yang tidak didukung RAEA hanya
 ARM64.

@@ -17,16 +17,23 @@ dibuktikan pilot bila menyangkut gaya.
   docs/PREFLIGHT.md.
 - **Dua kompor (keputusan Adryan 31 Des 2026), pilihan teknik per
   format, panduan bukan ikatan**: **RAEA** untuk format yang
-  tekniknya bisa ditulis langsung (contoh Format 1, 2, 4).
-  **HyperFrames** untuk format yang tekniknya ditulis WebGL 2 + GLSL
-  apa adanya (contoh dunia 3D realistis Format 5; RAEA harus
-  menerjemahkannya ke TSL). Semua mesin render kita `x86_64` (VM
-  GRIM, InstaBox, VM Antigravity Ubuntu 24.04 4 vCPU/15 GiB) dan RAEA
-  jalan di ketiganya; yang tidak didukung RAEA hanya ARM64
-  (`tools/setup-raea.sh`). Keduanya contoh, bukan kewajiban: pengguna
-  bebas memilih mesin render dan mengkustomisasinya. Format baru
-  menyatakan mesin pilihannya dan alasannya sebelum pilot, sebagai
+  tekniknya bisa ditulis langsung (contoh Format 1, 2, 4) — **RAEA
+  tetap kompor format lain**. **HyperFrames** untuk format yang
+  tekniknya ditulis WebGL 2 + GLSL apa adanya. Semua mesin render
+  kita `x86_64` (VM GRIM, InstaBox, VM Antigravity Ubuntu 24.04
+  4 vCPU/15 GiB) dan RAEA jalan di ketiganya; yang tidak didukung RAEA
+  hanya ARM64 (`tools/setup-raea.sh`). Keduanya contoh, bukan
+  kewajiban: pengguna bebas memilih mesin render dan mengkustomisasinya.
+  Dua kompor tetap **panduan pilihan untuk format berikutnya**; format
+  baru menyatakan mesin pilihannya dan alasannya sebelum pilot, sebagai
   catatan bukan syarat izin.
+  **Format 5 sudah diputuskan (keputusan Adryan 1 Jan 2027): mesin
+  HyperFrames, terkunci.** Pilot dua mesin pada adegan sama: RAEA
+  36,6 dtk motif bata hilang, HyperFrames 34,8 dtk motif bata terlihat
+  warna lebih pucat. Untuk Format 5 tidak ada pilihan RAEA lagi; jalur
+  WebGL 2 + GLSL, API three r188 yang tidak ada di 0.147.0 dilarang
+  dipakai (`styles/format-5/README.md`,
+  `styles/format-5/skills/dunia-3d-realistis/rujukan-threejs/README.md`).
 - **Mesin render dipilih per produksi (keputusan Adryan 31 Des
   2026), tidak ada mesin wajib**: render HyperFrames boleh di
   InstaBox (contoh teruji `muse-vm`: 4 vCPU, 8 GiB RAM, 20 GiB
