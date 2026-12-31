@@ -50,3 +50,12 @@ artifacts/
 - `publish`: URL per permukaan (IG, FB, YouTube, TikTok) sesudah terbit.
 
 Buat dan validasi dengan `tools/manifest.py`.
+
+## Penyimpanan aset dan master (keputusan Adryan 31 Des 2026)
+
+Semua aset biner dan master disimpan ke Google Drive folder
+`AveniaSTD`, bukan ke repo GitHub. Repo hanya teks/kode/dokumen dan
+registri teks aset berisi nama, lisensi, sha256, dan lokasi Drive.
+Aset bersama (font, background, SFX) dan master siap unggah
+diarsipkan ke Drive; artifact lokal tetap gitignore. Berkas biner
+baru tidak di-commit ke GitHub; yang di-commit registri teksnya.

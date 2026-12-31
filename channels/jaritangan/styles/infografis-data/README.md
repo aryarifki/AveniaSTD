@@ -37,3 +37,51 @@
 - Animasi transisi antar beat: belum dirancang. Dirancang memakai
   `prinsip-gerakan-kamera` dan `gerak-hemat`, elemen data lama menjadi
   elemen data baru, sampel sebelum render penuh.
+
+## Variasi background (keputusan Adryan 31 Des 2026)
+
+Variasi background disamakan dengan Format 4 Wealthnest. Audit
+pustaka dan kit-nya menemukan:
+
+- Pustaka latar abstrak v2: 40 aset, `bg-terang-01..20` dan
+  `bg-gelap-01..20`, 20 motif (titik grid, garis diagonal, busur
+  konsentris, gelombang, blob, siluet batang, kontur topografi,
+  kotak catur, cincin, tanda tambah, segitiga, heksagon, lengkung
+  bebas, cincin putus, arsir silang, tangga, lingkaran tumpang,
+  pita diagonal, grid perspektif, percikan titik). Mode gelap
+  berkonsep blur/liquid glass buatan tools sendiri.
+- Pemilihan acak ter-seed per konten, seed dan berkas dicatat di
+  manifest, mode mengikuti storyboard, tidak sama dengan konten
+  sebelumnya, dua adegan berurutan tidak memakai berkas sama.
+- Background berganti per beat/adegan dengan crossfade, drift
+  lambat skala 1,06, diredam scrim dan vignette supaya teks tetap
+  kontras tinggi; pola tidak merebut fokus.
+- Latar ambien hidup: blob gradasi radial bernapas dan dua lapis
+  titik paralaks berdrift lambat, fungsi periodik loop mulus,
+  latar tidak ikut lapisan kamera.
+- Palet terang/gelap berlapis lapis1-lapis4 untuk kartu dan blob.
+
+Penerapan di gaya ini: background berganti per beat dari pustaka
+gelap v2 (aset prosedural milik sendiri, tercatat per berkas di
+manifest), crossfade 0,7 detik mendahului beat, drift lambat,
+scrim hijau tua gaya ini dan vignette, blob ambien dan titik
+paralaks di atasnya. Satu background polos sepanjang video dilarang
+untuk master siap unggah.
+
+## Koreksi background: yang benar Format 4 (audit bukti terbit 31 Des 2026)
+
+Seksi variasi background di atas SALAH dan dibatalkan. Teguran
+Adryan: background infografis kemarin bukan background Wealthnest.
+Audit master dan kode episode Format 4 terbit (Foreign Flow pilot,
+FTSE, Rony, Dividen, Dana Pinjol) membuktikan background Format 4
+yang benar-benar dipakai bukan pustaka foto per beat:
+`bg-abstrak-v2` dipakai format lain (maskot/kinetik/Format 3) dan
+array BG di VideoForeignFlow bahkan tidak pernah dirender.
+Background Format 4 terbit adalah biru dongker gradient
+data-science `linear-gradient(160deg,#0D2142,#0A1834/#0A1628,#06101F)`
+tetap sepanjang video, grid data halus 90px rgba(56,189,248,0.10)
+bergeser pelan, glow radial biru bernapas, titik data paralaks,
+teks terang kontras tinggi, kartu #12233F. Variasi antar beat
+datang dari infografis hidupnya, bukan pergantian background.
+Aturan gaya ini mengikuti bukti itu; satu background dongker
+gradient sepanjang video adalah ciri Format 4, bukan kekurangan.

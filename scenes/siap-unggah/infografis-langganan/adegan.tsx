@@ -1,17 +1,23 @@
 import { easeOut, film, mix, ramp, spring, useFrame } from "raea";
+// Background Format 4 Wealthnest yang benar (audit bukti terbit
+// 31 Des 2026): biru dongker gradient data-science + grid data
+// halus + glow, sama di Foreign Flow/FTSE/Dividen/Dana Pinjol.
+// bg-abstrak-v2 BUKAN background Format 4.
+// crossfade + drift + scrim + vignette + blob ambien + titik
+// paralaks. Aset prosedural milik sendiri, tercatat assets/bg/.
 
 // Siap unggah infografis-data jaritangan: "Langganan Kecil, Tagihan Besar" diperdalam.
 // 1080x1920 30fps 1793 frame. Timing piecewise dari alignment VO Orus.
 // Contoh ilustrasi: 4 x Rp50rb = Rp200rb/bln; x12 = Rp2,4jt/thn;
 // Rp50rb/2 pakai = Rp25rb; Rp50rb/10 pakai = Rp5rb; berhenti 1 = Rp600rb/thn.
 // Tanpa caption karaoke/kalimat berjalan.
-const BG = "#0c2b26";
+const BG = "#06101F";
 const CREAM = "#f5ecd7";
 const YELLOW = "#f2c94c";
 const CORAL = "#ff7a59";
 const MUTED = "rgba(245,236,215,0.68)";
-const TEAL = "#1d4a3f";
-const TEAL_LIGHT = "#7fb8a6";
+const TEAL = "#12233F";
+const TEAL_LIGHT = "#38BDF8";
 const S = [0, 152, 372, 559, 732, 941, 1120, 1295, 1448, 1593, 1793].map((v: number) => v / 30);
 const KW = [0, 310, 505, 602, 889, 1012, 1248, 1392, 1493, 1681].map((v: number) => v / 30);
 const CARDS = ["VIDEO", "MUSIK", "GAME", "APLIKASI"];
@@ -63,6 +69,22 @@ function Scene() {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: BG, color: CREAM, overflow: "hidden", fontFamily: "sans-serif" }}>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg,#0D2142 0%,#0A1834 45%,#06101F 100%)" }} />
+      <div style={{ position: "absolute", inset: -60,
+        backgroundImage: "linear-gradient(rgba(56,189,248,0.10) 2px, transparent 2px), linear-gradient(90deg, rgba(56,189,248,0.10) 2px, transparent 2px)",
+        backgroundSize: "90px 90px",
+        transform: `translate(${Math.sin(t()*0.4)*18}px, ${Math.cos(t()*0.33)*18}px) scale(1.05)` }} />
+      {[0,1,2].map((i) => (
+        <div key={i} style={{
+          position: "absolute",
+          left: [240,830,540][i] + Math.sin(t()*0.4 + i*2.1)*34 - [420,500,380][i],
+          top: [420,1080,1680][i] + Math.cos(t()*0.4 + i*1.3)*26 - [420,500,380][i],
+          width: [420,500,380][i]*2, height: [420,500,380][i]*2, borderRadius: "50%",
+          background: `radial-gradient(circle, ${["rgba(37,99,235,0.35)","rgba(242,201,76,0.35)","rgba(255,122,89,0.4)"][i]} 0%, transparent 65%)`,
+          opacity: 0.4 + 0.1*Math.sin(t()*0.8 + i*1.7),
+        }} />
+      ))}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
       <div style={{ position: "absolute", left: 80, top: 140, fontSize: 30, fontWeight: 800, letterSpacing: 5, color: YELLOW }}>PSIKOLOGI UANG</div>
       <div style={{ position: "absolute", left: 80, top: 1570, width: 920, textAlign: "center", fontSize: 30, color: MUTED }}>Contoh ilustrasi</div>
 

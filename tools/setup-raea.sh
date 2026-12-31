@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Setup RAEA terpin untuk AveniaSTD. Versi: 0.3.0 (uji 30 Des 2026).
+# Setup RAEA terpin untuk AveniaSTD. Versi: 0.3.1 (update 31 Des 2026, uji contoh 90 frame 12,7 dtk lawan 16,0 dtk di 0.3.0; tambalan probe Bubblewrap --proc dipasang ulang sesudah update).
 # Installer resmi https://raea.io/install, sha256 terverifikasi di VM+InstaBox:
 #   ce189ff5f926cb37ad1d06d96188d23e32f014eba7ec0414ec7a029ae163b27b
 # Syarat Linux: x86_64, glibc >= 2.39, CPU ber-AVX. Tidak ada build Linux
 # ARM64 (Pixel 6/deb-arya tertutup; issue shinyobjectz/raea#1002).
 # Lisensi FSL-1.1-ALv2: komersial boleh kecuali produk pesaing.
 set -euo pipefail
-RAEA_VERSION="0.3.0"
+RAEA_VERSION="0.3.1"
 INSTALLER_SHA256="ce189ff5f926cb37ad1d06d96188d23e32f014eba7ec0414ec7a029ae163b27b"
 
 if [ -x "$HOME/.local/bin/raea" ]; then

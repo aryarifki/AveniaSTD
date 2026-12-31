@@ -65,6 +65,22 @@ tetap sumber yang dirender.
 - Transisi antar beat dirancang sebagai perpindahan elemen, bukan
   potongan tanpa alasan; whip pan dan efek khusus seperlunya,
   tercatat di beat.
+- Isyarat audio per beat wajib terisi dari rancangan narasi skill
+  perancang-vo-narasi: mood dan dinamika backsound bab itu, titik
+  SFX pada kata/ilustrasi beat itu, level relatif terhadap VO.
+  Beat tanpa isyarat audio dinyatakan hening yang dirancang, bukan
+  kosong karena lupa.
+- Variasi gerak wajib dirancang di storyboard, bukan seragam satu
+  video: mode masuk kata dan elemen dirotasi antar beat, jurus
+  keluar beat dirotasi (susut naik/jatuh/dasar/hilang, geser
+  kiri/kanan) dengan desaturasi dan blur ringan di jeda akhir beat,
+  dua beat berurutan tidak berbagi arah masuk dominan atau jurus
+  keluar yang sama. Penempatan teks dan visual bervariasi antar
+  beat mengikuti ruang negatif, tidak monoton satu titik. Lapisan
+  pendukung keluar sekeluarga arah dengan blok beat-nya, dan elemen
+  lama boleh berlanjut menjadi elemen beat berikutnya supaya
+  transisi cair. Aturan rinci per gaya hidup di
+  `channels/<kanal>/styles/`.
 - Gaya visual mengikuti gaya resmi kanal di
   `channels/<kanal>/styles/`; gaya yang belum lulus pilot bervonis
   mata Adryan dinyatakan pilot, bukan dianggap resmi.
@@ -121,3 +137,14 @@ konten master siap unggah wajib menunjukkan keutuhan isi pada
 daftar beat-nya sebelum render; daftar beat yang lebih miskin dari
 pilot tanpa alasan isi dinyatakan di storyboard adalah tanda isi
 belum utuh.
+
+## Koreografi morph poster-kinetik
+
+Untuk gaya poster-kinetik, storyboard wajib merancang koreografi
+morph, bukan hanya mode masuk/keluar: subjek visual berbeda dan
+bermakna tiap beat, elemen lama berubah bentuk/posisi/skala menjadi
+elemen baru, lingkaran jangkar bertransformasi fungsi antar beat,
+teks berpindah posisi dan ukuran mengikuti ucapan, garis lengkung
+penghubung antar subjek dan kata kunci. Transisi pudar grup sebagai
+perpindahan utama dilarang untuk gaya ini. Rincian mengikat ada di
+`channels/jaritangan/styles/poster-kinetik/README.md`.

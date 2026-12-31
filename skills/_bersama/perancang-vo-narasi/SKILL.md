@@ -191,3 +191,25 @@ Konten master siap unggah yang naskahnya hanya cukup untuk durasi
 pilot adalah naskah belum utuh, bukan master yang efisien. Durasi
 hasil akhir dilaporkan bersama alasan isinya: berapa poin, contoh
 apa, dan kenapa isi itu butuh durasi tersebut.
+
+## Perancangan audio sejak naskah (keputusan Adryan 31 Des 2026)
+
+Backsound dan SFX dirancang otomatis menyesuaikan tema, narasi, dan
+ilustrasi konten, sejak menyusun teks narasi, bukan ditempel di akhir:
+
+- Mood backsound diturunkan dari tema dan emosi naskah (mis. bocor
+  halus: tegang ringan berdenyut; solusi: hangat dan lega), tempo
+  mengikuti kecepatan VO, dinamika per bab mengikuti beat, bukan satu
+  loop datar sepanjang video.
+- Sumber backsound generate per video bila jalurnya tersedia; bila
+  tidak, aset berlisensi bersih tercatat per berkas atau dibuat
+  sendiri dan dicatat sebagai milik sendiri. Lisensi tidak dikarang.
+- Titik SFX diturunkan dari kata, beat, dan ilustrasi: whoosh hanya
+  transisi sungguhan, pop/klik pada elemen masuk, koin/ding pada
+  angka dan kata kunci uang, naik/turun mengikuti arah data. SFX
+  tidak menandai setiap kata.
+- Level backsound dan SFX di bawah VO, ucapan tidak tenggelam;
+  ducking di bawah kalimat, naik di jeda dan penutup. Peak dan RMS
+  akhir diperiksa QC angka.
+- Setiap berkas audio tayang tercatat di manifest: path, sumber,
+  lisensi, titik pakai per beat. CC0 diutamakan untuk SFX.
