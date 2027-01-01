@@ -9,15 +9,15 @@ Bank perilaku ilustrasi lintas format dengan durasi terukur pada **`30 fps`**. S
 
 ---
 
-## Peta 6 Keluarga Perilaku (26 Teknik Baku + 3 Variasi Baru)
+## Peta 6 Keluarga Perilaku (29 Teknik Baku + 3 Variasi Baru)
 
 Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2×` per teknik, `0` berurutan) dari minimal **2 keluarga berbeda**:
 
-- **Keluarga A — Aliran & Kemunculan Bertahap (7)**: `receipt_feed`, `perimeter_draw`, `timeline_scrub_pan`, `split_flap_countdown`, `calendar_range_sweep`, `step_spotlight_widget`, `highlighter_sweep`
-- **Keluarga B — Fisika, Beban & Tegangan (6)**: `weight_crush_tilt`, `fraying_thread_hang`, `fulcrum_balance_tip`, `card_drop_to_stage`, `signpost_blame_fan`, `lightning_crack_split`
+- **Keluarga A — Aliran & Kemunculan Bertahap (8)**: `receipt_feed`, `perimeter_draw`, `timeline_scrub_pan`, `split_flap_countdown`, `calendar_range_sweep`, `step_spotlight_widget`, `highlighter_sweep`, `radial_reaction_burst`
+- **Keluarga B — Fisika, Beban & Tegangan (7)**: `weight_crush_tilt`, `fraying_thread_hang`, `fulcrum_balance_tip`, `card_drop_to_stage`, `signpost_blame_fan`, `lightning_crack_split`, `strike_out_cancel`
 - **Keluarga C — Kartu, Balik & Pewarisan Ruang (5)**: `card_flip_3d`, `card_priority_swap`, `slot_inheritance`, `eye_gaze_shift`, `slot_reel_lock`
 - **Keluarga D — Angka, Data & Ambang (4)**: `digit_morph`, `threshold_spark_fill`, `multi_fader_panel`, `spread_gap_widen`
-- **Keluarga E — Massa, Swarm & Transformasi (3)**: `dot_matrix_swarm`, `collapse_iris_morph`, `persistent_world_stage`
+- **Keluarga E — Massa, Swarm & Transformasi (4)**: `dot_matrix_swarm`, `collapse_iris_morph`, `persistent_world_stage`, `persistent_hud_tracker`
 - **Keluarga F — Jeda Kontras (1)**: `beat_diam_isolasi`
 - **Variasi Baru Director (Bagian 7)**: `V1 scanner_bar_reveal`, `V2 receipt_tear_drop`, `V3 fader_threshold_cascade`
 
@@ -37,16 +37,18 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 ### 1.2 `perimeter_draw` — Stroke Perimeter Draw
 - **Durasi**: `12–20 frame` (`0.40–0.67 s`).
 - **Mekanik GSAP**: SVG `<rect>`/`<path>` digambar lewat `stroke-dasharray: totalLength` dan `stroke-dashoffset: totalLength -> 0` (`power3.inOut`) sebelum isi muncul (`6–8 frame` overlap terencana atau berurutan).
+- **Terukur dari bedah REA (`DhSpXHShrAn f=1040–1087`)**: garis rangka rumah digambar penuh `~20–29 frame` disertai gesekan pena terisolasi di stem `f=1058–1087` (`960 ms`, `-5.7 dB` vs puncak VO); di AveniaSTD dipadatkan `12–20 frame`.
 - **Mode estafet alami**: `anchor_morph` (garis kontur bingkai bertahan membentuk wadah beat berikutnya).
 - **Pantangan**: jangan mengubah warna garis secara berkedip sesudah bingkai tertutup.
-- **Sumber**: `panen-referensi` (selaras `gerak-hemat`).
+- **Sumber**: `panen:DhSpXHShrAn` (selaras `gerak-hemat`).
 
 ### 1.3 `timeline_scrub_pan` — Timeline Scrub Pan
 - **Durasi**: `12–16 frame` (`0.40–0.53 s`).
 - **Mekanik GSAP**: rel waktu/panggung horizontal digeser (`x: 0 -> -shiftPx`, `power3.inOut`) menggunakan `transform: translate3d(...)`, penanda titik aktif menempel tepat di garis fokus saat berhenti.
+- **Terukur dari bedah REA (`DhSpXHShrAn f=1658–1685`)**: rel tahun bergeser dengan transisi `slide 0.3 s` (`9 frame`) disertai *whoosh* terisolasi `540 ms` (`-6.4 dB` vs puncak VO).
 - **Mode estafet alami**: `momentum_relay` (kamera `truck`/`pan` mengikuti arah rel yang sama).
 - **Pantangan**: jangan menggeser `left`/`margin-left` (gunakan `transform` agar ringan di compositor).
-- **Sumber**: `panen-referensi` (selaras `gerak-hemat`).
+- **Sumber**: `panen:DhSpXHShrAn` (selaras `gerak-hemat`).
 
 ### 1.4 `split_flap_countdown` — Split-Flap Clock / Desk Calendar Flip
 - **Durasi**: `8–12 frame` per lembaran/flap (`0.27–0.40 s`), `power2.inOut`.
@@ -79,6 +81,15 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 - **Mode estafet alami**: `slot_inheritance` (kartu opini keluar atau menyusut menjadi data pembuktiannya).
 - **Pantangan**: dilarang menyapu stabilo pada seluruh paragraf penuh; hanya 1 frasa pendek per kartu.
 - **Sumber**: `panen:DhU0FM5hT7C` (`f=120–234`).
+
+### 1.8 `radial_reaction_burst` — Radial Acoustic Rings & Reaction Burst
+- **Durasi**: `10–16 frame` total (`0.33–0.53 s`), `stagger: 2–3 frame`, `back.out(1.3)`.
+- **Mekanik GSAP**: 2–3 cincin gelombang konsentris mengembang dari sumber suara (`scale: 0.4 -> 1.3`, `opacity: 0.9 -> 0.25`, `power3.out`) bersama 2–4 balon reaksi yang mekar keluar dari poros pusat secara deterministik (`transform: translate3d(...) scale(...)`), lalu seluruh elemen berhenti total.
+- **Terukur dari bedah REA (`DhU0FM5hT7C f=804–1020`)**: rangkaian *pop/bloop* beruntun mengiringi pancaran megafon dan balon reaksi (`90–970 ms`, `-6.5..-9.3 dB` vs puncak VO).
+- **Syarat pakai**: tepat untuk menggambarkan kebisingan opini publik atau reaksi berantai sebelum mengunci satu kesimpulan.
+- **Mode estafet alami**: `slot_inheritance` (balon reaksi mereda/hilang digantikan satu target utama).
+- **Pantangan**: nol denyut/loop gelombang saat hold; batasi maks 4 balon reaksi di dalam `safe_zone`.
+- **Sumber**: `panen:DhU0FM5hT7C`.
 
 ---
 
@@ -133,6 +144,15 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 - **Pantangan**: dilarang efek kilat berkedip ulang atau getar kamera berkepanjangan sesudah retak mendarat.
 - **Sumber**: `panen:DhU0FM5hT7C` (`f=50–77`).
 
+### 2.7 `strike_out_cancel` — Strike-Out / Sequential Cancel Slash
+- **Durasi**: `6–10 frame` (tunggal) atau `10–14 frame` (3 item beruntun, `stagger: 3–4 frame`), `power3.out`.
+- **Mekanik GSAP**: garis coret diagonal/horizontal SVG (`stroke-dashoffset: totalLength -> 0` atau batang `scaleX: 0 -> 1`, `transformOrigin: "left center"`) melintas di atas pil klaim/opsi bersamaan dengan penurunan kontras blok tercoret (`opacity: 1 -> 0.35`, `y: +2px`), lalu berhenti diam.
+- **Terukur dari bedah REA**: `DhkzA5HhSZC f=630–650` (1 coretan diagonal, stem `190 ms / 5.7f`, `-7.7 dB` vs puncak VO) dan `DhSpXHShrAn f=2353–2364` (3 coretan beruntun, stem `370 ms / 11.1f`, `-5.6 dB` vs puncak VO, `zcr=0.459`).
+- **Syarat pakai**: kuat untuk menyingkirkan faktor di luar kendali, asumsi keliru, atau mitos sebelum menyorot opsi yang tersisa.
+- **Mode estafet alami**: `slot_inheritance` atau `hard_punctuation`.
+- **Pantangan**: ketebalan garis coret `>= 3px` agar terbaca jelas di layar ponsel; nol getar atau kedip ulang saat hold.
+- **Sumber**: `panen:DhkzA5HhSZC`, `panen:DhSpXHShrAn`.
+
 ---
 
 ## 3. Keluarga C — Kartu, Balik & Pewarisan Ruang
@@ -140,7 +160,7 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 ### 3.1 `card_flip_3d` — 3D Card Flip / ScaleX (+ Laser Scanner Variant)
 - **Durasi**: `10–14 frame` per kartu (`0.33–0.47 s`), `power3.inOut`.
 - **Mekanik GSAP**: kartu depan & belakang di dalam wrapper `perspective: 1200px`, `backface-visibility: hidden`. Animasikan `rotationY: 0 -> 180` (atau fallback `scaleX: 1 -> 0 -> 1` pada raster CPU), bertukar sisi tepat di `90deg` / titik tengah.
-- **Terukur dari bedah (`DhSpXHShrAn f=1725–1785`)**: varian *Laser Scanner Flip* menyapu 3 kartu secara horizontal (`~55–60 frame` total, `12–14 frame` flip per kartu) di mana tiap kartu melewati `rotationY = 90deg` tepat saat sinar pemindai berada di sumbu tengahnya.
+- **Terukur dari bedah (`DhSpXHShrAn f=1725–1785`)**: varian *Laser Scanner Flip* menyapu 3 kartu secara horizontal (`~55–60 frame` total, `12–14 frame` flip per kartu) di mana tiap kartu melewati `rotationY = 90deg` tepat saat sinar pemindai berada di sumbu tengahnya. Verifikasi stem REA (`f=1721–1775`): sapuan/dengung pemindai berlangsung kontinu `1790 ms / 53.7 frame` (`-7.9 dB` vs puncak VO) — mengoreksi ukur campuran manual `290 ms`.
 - **Syarat pakai**: dipakai untuk menyingkap realitas di balik permukaan (harga vs biaya tersembunyi, peran lama vs terganti otomatisasi).
 - **Mode estafet alami**: `anchor_morph` (kartu yang sama membawa sisi belakang ke peran beat baru).
 - **Pantangan**: jangan membalik kartu dua kali bolak-balik tanpa alasan naratif; pastikan teks sisi belakang tidak terbalik cermin.
@@ -190,7 +210,7 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 ### 4.1 `digit_morph` — Digit Morph / 7-Segment / Count-Up
 - **Durasi**: `8–14 frame` (`0.27–0.47 s`), berhenti tepat di nilai final lalu **ditahan `>= 45 frame`**.
 - **Mekanik GSAP**: hanya digit yang nilainya berubah yang bergeser/morph vertikal (stagger `1–2 frame` pada *7-segment roll*); digit yang sama diam sebagai jangkar. Untuk *count-up*, gunakan proxy GSAP deterministik `{ val: start } -> { val: end }` (`power2.out`).
-- **Terukur dari bedah (`DhSpXHShrAn`)**: flip digit tahun `10–14 frame` (`f=53–76`), gulir 7-segment harga BBM (`f=887–919`), dan gulir vertikal `10%→13%` (`f=1415–1452`).
+- **Terukur dari bedah (`DhSpXHShrAn`)**: flip digit tahun `10–14 frame` (`f=53–76`), gulir 7-segment indikator harga (`f=887–919`), dan gulir vertikal persen awal→puncak (`f=1415–1452`).
 - **Syarat pakai**: hanya bila ada angka awal dan angka akhir yang disebut di naskah/brief.
 - **Mode estafet alami**: `anchor_morph` (angka final bertahan atau menyusut menjadi penanda skala di beat berikutnya).
 - **Pantangan**: dilarang count-up tanpa nilai awal di naskah, atau angka berdenyut/berubah setelah final.
@@ -208,6 +228,7 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 ### 4.3 `multi_fader_panel` — Multi-Channel Vertical Fader Panel (+ Reversal Plunge)
 - **Durasi**: `12–17 frame` per perpindahan tuas (`0.40–0.57 s`).
 - **Mekanik GSAP**: 3 kanal vertikal terpisah; tiap tuas bergerak lewat `y` (`power3.out` untuk naik/turun normal, `power3.in` untuk anjlok mendadak disertai pergantian lencana tag). Untuk varian *whipsaw* (bolak-balik), batasi total osilasi maks `14–18 frame` lalu berhenti tegas.
+- **Terukur dari bedah REA (`DhkzA5HhSZC packaging.md/timeline.md`)**: pita 3 tab skenario menetap `25.2–48.6 s` melintasi 3 transisi `wipe 0.3 s` (`9 frame`), disertai UI *ding* & *whoosh* `-12..-14 dB` vs puncak VO.
 - **Syarat pakai**: ideal untuk menjelaskan efek skenario ganda (mis. jika variabel X naik, maka A naik sedangkan B dan C tertekan).
 - **Mode estafet alami**: `slot_inheritance` (bingkai tab/skenario tetap di atas saat isi skenario berganti).
 - **Pantangan**: jangan menggerakkan ketiga tuas tanpa urutan atau makna berbeda; dilarang tuas bergoyang saat hold.
@@ -229,7 +250,7 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 - **Durasi**: `16–24 frame` (`0.53–0.80 s`), `power4.out`.
 - **Mekanik GSAP**: posisi awal `N` titik dihasilkan dari **PRNG ber-seed deterministik** (dilarang `Math.random()` polos). Titik bergerak berkumpul ke formasi target atau mekar membentuk cincin konsentris baru (`stagger: 0.5–1 frame`), lalu **berhenti total** pada formasi rapi. Wajib menjaga `hold_ratio >= 55%`.
 - **Terukur dari bedah (`DhSpXHShrAn`)**:
-  - *Pyramid Gather* (`f=1555–1615`): di video referensi berlangsung `~60 frame`; **di AveniaSTD wajib dipadatkan menjadi `16–24 frame`** agar `hold_ratio >= 55%` tetap terpenuhi, lalu berhenti total (`chg < 1%`).
+  - *Pyramid Gather* (`f=1555–1615`): di video referensi berlangsung `~60 frame` (verifikasi stem REA `f=1558–1616`: bunyi akumulasi titik berlangsung penuh `1950 ms / 58.5 frame`, `-9.7 dB` vs puncak VO); **di AveniaSTD wajib dipadatkan menjadi `16–24 frame`** agar `hold_ratio >= 55%` tetap terpenuhi, lalu berhenti total (`chg < 1%`).
   - *Radial Ring Expansion* (`f=1935–1972`): cincin titik baru mekar melingkar dari pusat selama `16–21 frame`, lalu diam total.
 - **Syarat pakai**: selalu tampilkan legenda skala bila titik mewakili jumlah orang/unit.
 - **Mode estafet alami**: `anchor_morph` (satu titik atau siluet formasi berkembang menjadi `ring_iris` / bentuk wadah beat baru).
@@ -246,10 +267,20 @@ Episode wajib memakai minimal **`max(3, ceil(N / 2))` teknik berbeda** (maks `2�
 ### 5.3 `persistent_world_stage` — Persistent Evolving World Stage
 - **Durasi**: `10–18 frame` per mutasi (`0.33–0.60 s`), berlangsung lintas 4–8 beat.
 - **Mekanik GSAP**: satu objek panggung berpenampang (mis. bangunan, dompet, atau mesin sederhana) **menetap di zona bawah** sebagai dunia bersama sementara teks/kartu di atas berganti. Tiap beat memodifikasi **tepat satu lapisan konkret**: lampu menyala (`contrast_cut` gelap→terang), kartu beban dipantulkan keluar (`8–12f`), pondasi bata tersusun (`stagger 2–3f`), satu wadah membelah tiga (`8–10f`), unit samping tumbuh (`7–10f`), atau beban atap disapu bersih (`10–16f`), tersinkron dengan bar status tipis.
+- **Terukur dari bedah REA (`DhU0FM5hT7C packaging.md/timeline.md`)**: bilah status bawah menetap `0.0–69.8 s` dan plakat beban `14.8–46.1 s` melintasi cut; transisi antar-babak `wipe 0.3–0.5 s` (`9–15 frame`).
 - **Syarat pakai**: sangat kuat untuk narasi masalah → langkah perbaikan berurutan agar penonton melihat progres fisik langsung di depan mata.
 - **Mode estafet alami**: `anchor_morph` (objek dunia tetap hidup dari hook hingga resolusi).
 - **Pantangan**: **wajib tanpa hujan rintik/partikel latar berulang** selama masa hold; semua mutasi berhenti total agar `hold_ratio >= 55%` terjaga.
 - **Sumber**: `panen:DhU0FM5hT7C` (`f=1241–2025`).
+
+### 5.4 `persistent_hud_tracker` — Persistent Scenario Tab / Status Bar
+- **Durasi**: mutasi indikator `6–10 frame` (`0.20–0.33 s`), `power3.out`, menetap lintas 3–6 beat.
+- **Mekanik GSAP**: pita tab skenario atas atau bilah status/meter bawah tidak di-teardown antar-beat; saat isi panggung berganti lewat `contrast_cut` atau `wipe 9–15f`, hanya indikator tab aktif (`x`/`scaleX`) atau isi meter (`clipPath` `fromTo` sepadan) yang bergeser lalu diam.
+- **Terukur dari bedah REA (`packaging.md`)**: pita 3 tab menetap `25.2–48.6 s` (`DhkzA5HhSZC`); bilah status `0.0–69.8 s` & plakat beban `14.8–46.1 s` (`DhU0FM5hT7C`).
+- **Syarat pakai**: khusus indikator substansi narasi (status kondisi/skenario), bukan HUD nomor bab/progres dekoratif kreator.
+- **Mode estafet alami**: `anchor_morph`.
+- **Pantangan**: patuhi Bagian 8 poin 4 (nol merek/HUD kreator), wajib berada di dalam `safe_zone`, nol kedipan saat hold.
+- **Sumber**: `panen:DhkzA5HhSZC`, `panen:DhU0FM5hT7C`.
 
 ---
 
@@ -300,6 +331,12 @@ Tidak semua yang ada di video referensi layak masuk sistem AveniaSTD:
 3. **Mockup aplikasi sponsor, kupon *gift code*, kotak komentar ketik, dan gelas bersulang penutup** → khas penempatan sponsor dan identitas satu kreator, bukan sistem penyutradaraan generik.
 4. **Logo kanan atas, HUD progres bab, dan palet merah-hitam-putih referensi** → dilarang menyalin merek, HUD, maupun palet kreator (`skills/_bersama/bedah-video-referensi/SKILL.md`).
 5. **Aset 3D foto-realistik perangkap dan logam mulia** (`DhkzA5HhSZC`) → aset spesifik di luar jalur SVG/DOM 2D Format 1/2/4; yang dipanen hanya gagasan jebakan & mekanik native `spread_gap_widen`.
+
+### 8.1 Kalibrasi Pacing, Transisi & Batasan Alat (Hasil Bedah Ulang REA Video)
+- **Durasi transisi terukur di 3 referensi (`timeline.md`)**: `wipe 6–21f (0.2–0.7 s)`, `slide 9f (0.3 s)`, `fade through 12–15f (0.4–0.5 s)`, `blur 15–18f (0.5–0.6 s)`, `zoom 15–33f (0.5–1.1 s)`. Di AveniaSTD tetap dipadatkan ke anggaran gerak hemat (`6–14f` standar, maks `18f` untuk `zoom_portal`) demi menjaga `hold_ratio >= 55%`.
+- **Sinkronisasi onset teks (`packaging.md` *Placed by spoken line*)**: label/kata kunci muncul `0.0–0.3 s` (`0–9f`) dari kata pemicu — menguatkan batas ketat AveniaSTD `<= 3 frame` (`0.10 s`).
+- **Penggerak ritme (`rhythm.md` & `sound.md`)**: hanya `0%–50%` cut jatuh pada ketukan musik (mendekati peluang acak `16%–41%`) — menegaskan cut dan beat digerakkan oleh **alignment VO**, bukan ketukan BGM.
+- **Batasan jujur REA tanpa VLM**: statistik piksel menandai sebagian *2D motion graphics* latar gelap sebagai `cg_3d` (`18%–53%` shot, kepercayaan `0.48–0.75`); verifikasi visual langsung tetap wajib sebelum mengadopsi teknik.
 
 ---
 
