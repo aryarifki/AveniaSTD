@@ -134,7 +134,7 @@ Contoh skema kanonik untuk satu beat (simbol `»` diisi dari skill gaya episode 
         "bgm_mood": "tegang halus, minimal, level di bawah VO",
         "sfx": [
           { "file": "assets/sfx/free-sfx-vol1-button-scrolling.wav", "at_s": 0.2, "rel_db": -14 },
-          { "file": "assets/sfx/free-sfx-vol1-flash-whoosh.wav", "at_s": 3.27, "rel_db": -11 }
+          { "file": "assets/sfx/free-sfx-vol1-flash-whoosh.wav", "at_s": 3.27, "rel_db": -8 }
         ]
       },
       "details": [
@@ -257,8 +257,9 @@ Gunakan tabel ini untuk memastikan **0 `GAGAL` dan 0 `TIDAK BISA DIPERIKSA`**:
 
 ## 4. Kontrak SFX Terukur & Sampul (Lintas Format)
 
-- **Audio & SFX**: dirancang sejak menyusun teks narasi (selaras `skills/_bersama/voice-over/SKILL.md`), menggunakan registri `assets/sfx/README.md` (`free-sfx-vol1-*.wav`).
-  - Maksimal **2 SFX per beat** (satu per peristiwa gerak); beat hening ditulis eksplisit `"hening yang dirancang"`.
-  - Pemetaan lengkap 6 jenis lama + 4 jenis baru (`isi`, `ketik`, `regang`, `fokus`), durasi, dan level relatif terhadap puncak VO (`-18..-9 dB`) ada di **`skills/_bersama/director/reference/sfx.md`**.
-  - Status **lisensi tercatat per berkas** di `assets[]` dan `manifest.json` sebelum dipakai (10 berkas `free-sfx-vol1-*.wav` masih perlu verifikasi lisensi sebelum publikasi komersial).
+- **Audio & SFX**: dirancang sejak menyusun teks narasi (selaras `skills/_bersama/voice-over/SKILL.md`), menggunakan registri `assets/sfx/README.md` (`free-sfx-vol1-*.wav` dan `free-sfx-vol2-*.wav`, 20 berkas total).
+  - **Pola pembuka baku otomatis** (semua format & kanal, kecuali eksplisit `"hening yang dirancang"`): `free-sfx-vol2-ding.wav` (`-9 dB`) di kata kunci hook, `free-sfx-vol2-metallic-riser.wav` (`-9..-6 dB`) sebelum hook selesai, lalu `free-sfx-vol2-camera-click.wav` (`-9..-6 dB`) memotong tegas ke gagasan.
+  - Maksimal **2 SFX per beat reguler** (satu per peristiwa gerak); beat hening ditulis eksplisit `"hening yang dirancang"`.
+  - Pemetaan lengkap jenis baku, koleksi `vol1` + `vol2`, durasi terukur, dan level relatif terhadap puncak VO (`-18..-6 dB`: pembuka riser/click, `whoosh`, `thump`/bentur `-9..-6 dB`; `ding` kata kunci hook `-9 dB`; `tick`/`pop`/`klik CTA` tetap `-18..-12 dB`) ada di **`skills/_bersama/director/reference/sfx.md`**.
+  - Status **lisensi tercatat per berkas** di `assets[]` dan `manifest.json` sebelum dipakai (20 berkas `free-sfx-vol1-*.wav` dan `free-sfx-vol2-*.wav` masih perlu verifikasi lisensi sebelum publikasi komersial).
 - **Sampul & metadata**: tentukan slot sampul (`metadata.cover_slot`) dan draf judul sejak penyusunan `scene-spec.json`; finalisasi dan posting menunggu persetujuan Adryan di `workflow/07-publish/`.

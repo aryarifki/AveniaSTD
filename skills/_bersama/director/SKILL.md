@@ -27,7 +27,7 @@ Buka secara berurutan sebelum memutuskan satu beat pun:
 4. **Rujukan internal Director** (buka tepat saat keputusan terkait):
    - `reference/metafora.md` — buka pada **Keputusan 2** untuk memetakan gagasan narasi menjadi benda dan kata kerja fisik.
    - `reference/teknik-ilustrasi.md` — buka pada **Keputusan 3** untuk memilih perilaku ilustrasi terukur frame dan keluarga geraknya.
-   - `reference/sfx.md` — buka pada **Keputusan 4** untuk memetakan pola bunyi, jenis SFX (6 lama + 4 baru), dan level relatif terhadap VO pada 10 berkas `free-sfx-vol1-*`.
+   - `reference/sfx.md` — buka pada **Keputusan 4** untuk menerapkan **pola SFX pembuka baku episode** (`metallic-riser` + `camera-click` + `ding` kata kunci hook), katalog 20 berkas (`free-sfx-vol1-*` & `free-sfx-vol2-*`), durasi, dan hierarki level relatif terhadap VO.
    - `reference/kontrak-scene-spec.md` — buka pada **Keputusan 5** untuk mengunci keputusan menjadi `scene-spec.json` dan `brief.json` yang lulus `tools/preflight.py`.
 
 ---
@@ -62,7 +62,7 @@ Setelah itu, tentukan **mode estafet ke beat berikutnya** agar ilustrasi tidak p
 1. **Zona & Sidik Jari (`composition_zone`, `layout_fingerprint`)**: ambil nilai sah dari skill gaya episode; pastikan komposisi selalu berpindah (atas → bawah → tengah → diagonal/split) agar mata tidak bosan di koordinat yang sama.
 2. **Transisi keluar (`transition_out`)**: pilih dari `katalog-transisi` (atau transisi sah skill gaya) yang lahir dari perilaku fisik beat itu (mis. beban jatuh → `flash_blur`/`split_curtain`; pertumbuhan masuk ke detail → `ring_iris`/`zoom_portal`; arus data → `spill_wipe`/`liquid_wave_flood`).
 3. **Kamera bermotif (`camera`)**: pilih dari `prinsip-gerakan-kamera` dengan parameter angka jelas (`scale_from/to`, `pan_x/y`, `parallax: true` untuk `0.35 / 0.75 / 1.0`, `hud_fixed: 0.00`).
-4. **Isyarat audio (`audio_cue`)**: kunci mood backsound + maks 2 SFX per beat dari `assets/sfx/README.md` (menempel awal `transition_out` dan onset kata kunci VO, puncak SFX selalu di bawah puncak VO, status lisensi per berkas jelas).
+4. **Isyarat audio (`audio_cue`)**: buka `reference/sfx.md` dan **terapkan pola pembuka baku otomatis di setiap episode** (universal semua format & kanal, tanpa perlu diminta ulang, kecuali pembuka ditulis eksplisit `"hening yang dirancang"`): `free-sfx-vol2-ding.wav` (`-9 dB`) di kata kunci hook, `free-sfx-vol2-metallic-riser.wav` (`-9..-6 dB`) membangun tegang sebelum hook selesai, lalu `free-sfx-vol2-camera-click.wav` (`-9..-6 dB`) memotong tegas masuk ke gagasan. Untuk beat berikutnya: kunci mood backsound + maks 2 SFX per beat dari koleksi `vol1` & `vol2` (`assets/sfx/README.md`) mengikuti level terbaru (`whoosh` & `thump`/bentur titik data `-9..-6 dB`; `tick`, `pop`, `klik CTA` tetap `-18..-12 dB`; status lisensi per berkas tercatat).
 5. **Alasan Sutradara (`director_rationale`)**: tulis **satu kalimat padat** yang menjawab *mengapa* kombinasi metafora + perilaku + kamera + transisi itu paling tepat untuk kalimat VO tersebut. Kalau alasannya cuma "biar keren" atau "default", ulangi ke Keputusan 2.
 
 ### Keputusan 5 — Kunci ke `scene-spec.json` & `brief.json`, lalu Uji Preflight
@@ -123,4 +123,5 @@ Katalog di `skills/_bersama/director/reference/` **harus membesar setiap episode
 - Ada label internal (`beat`, `segmen`, `#1`, `00_plan`, `Selanjutnya`) di teks layar, atau caption karaoke dibakar tanpa permintaan eksplisit Adryan.
 - Menaruh kunci top-level `"spec"` di dalam `scene-spec.json` (akan memicu mode `brief.json` di `tools/preflight.py`).
 - Menciptakan teknik baru yang keren tetapi lupa mencatatnya ke `reference/`.
+- Melewatkan pola SFX pembuka baku (`metallic-riser` + `camera-click` + `ding` kata kunci hook) tanpa penanda eksplisit `"hening yang dirancang"`, atau melewati batas level (`tick`/`pop`/`klik CTA` > `-12 dB`, atau SFX apa pun > `-6 dB` vs puncak VO).
 - Mengusulkan atau menambahkan gerbang QC baru yang memperlambat alur produksi.

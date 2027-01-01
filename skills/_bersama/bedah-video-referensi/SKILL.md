@@ -76,7 +76,7 @@ Salin **hanya pola dan angka sistem** dengan tag sumber `panen:<kode-rujukan>` (
 3. **Pola SFX wajib → [`skills/_bersama/director/reference/sfx.md`](../director/reference/sfx.md) dan [`assets/sfx/README.md`](../../../assets/sfx/README.md)**
    - Manfaatkan hasil pemisahan trek REA (**suara / VO**, **musik**, dan **efek** di `stems/vocals.wav`, `stems/music.wav`, `stems/effects.wav`, serta `video/sound.md`).
    - Catat **bunyi apa di gerak apa**, durasi terukur (`ms` / `frame`), dan level relatif terhadap puncak VO.
-   - Petakan seluruh temuan ke **10 berkas utama `free-sfx-vol1-*.wav`** di `assets/sfx/` — tanpa menambah berkas audio ke-11:
+   - Petakan seluruh temuan ke **katalog aktif 20 berkas (`free-sfx-vol1-*.wav` dan `free-sfx-vol2-*.wav`)** di `assets/sfx/README.md` dan `skills/_bersama/director/reference/sfx.md` (tabel di bawah adalah rujukan cepat `vol1`; padanan `vol2` dan `bentur` peristiwa besar ada di `reference/sfx.md`):
 
 | Jenis SFX | Status | Berkas Utama (`assets/sfx/`) | Pemicu Utama |
 | :--- | :---: | :--- | :--- |
@@ -92,7 +92,7 @@ Salin **hanya pola dan angka sistem** dengan tag sumber `panen:<kode-rujukan>` (
 | **`fokus`** | Baru | `free-sfx-vol1-lens-adjustment.wav` | Lirikan `eye_gaze_shift`, sapuan `highlighter_sweep`, sinar `card_flip_3d` / `scanner_bar_reveal`, bingkai `perimeter_draw` |
 
    - Untuk temuan yang masih berupa kandidat sinyal otomatis REA tanpa verifikasi VLM/telinga, tandai sebagai kandidat/perlu verifikasi — jangan dipresentasikan sebagai kepastian.
-   - Produksi AveniaSTD tetap menjaga seluruh level SFX di bawah puncak VO (`-18..-9 dB` relatif terhadap puncak VO).
+   - Produksi AveniaSTD tetap menjaga seluruh level SFX di bawah puncak VO (`-18..-6 dB`: `whoosh` & `thump`/bentur titik data `-9..-6 dB`; `tick`/`pop`/`klik CTA` tetap `-18..-12 dB` per `reference/sfx.md`).
 
 ## 4. Kurasi: Yang Ditolak Masuk Katalog
 
@@ -122,7 +122,7 @@ Tolak dan **catat penolakannya** di Bagian 8 (`Kurasi: Pola Referensi yang Senga
 - `VIDEO.md` dan `report.html` dihasilkan REA di luar repo; keterbatasan VLM/ASR/SFX tertulis jujur.
 - Metafora baru tercatat di `metafora.md` dengan tag `panen:<kode-rujukan>`.
 - Teknik di `teknik-ilustrasi.md` diperkaya angkanya (tanpa duplikasi), atau ditambah ID baru bila memang belum ada.
-- Pola SFX dipetakan ke 10 berkas utama `free-sfx-vol1-*` (termasuk `isi`, `ketik`, `regang`, `fokus`) di `sfx.md` dan `assets/sfx/README.md`.
+- Pola SFX dipetakan ke katalog aktif `free-sfx-vol1-*` dan `free-sfx-vol2-*` (termasuk `isi`, `ketik`, `regang`, `fokus`, `bentur`) di `sfx.md` dan `assets/sfx/README.md`.
 - Pola yang ditolak (sponsor, kupon, komentar, caption penuh bakar) dicatat di Bagian 8 `teknik-ilustrasi.md`.
 - Grep kebocoran nama merek/kreator referensi di file yang diubah menghasilkan **nol** temuan.
 - Repo bersih dari video mentah, audio mentah, maupun kode REA Video.

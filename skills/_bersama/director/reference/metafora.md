@@ -40,7 +40,7 @@ Entri `M01`–`M10` diperkaya dari pengukuran 3 video referensi (`DhkzA5HhSZC`, 
 | **`M26`** | **Kerangka skenario / status sistem yang menetap lintas babak** | **Pita tab skenario atas atau bilah status kesehatan bawah menempel konstan melintasi pergantian beat**, hanya indikator aktifnya yang bergeser atau terisi ulang. | `persistent_hud_tracker` (E) | `contrast_cut` / `wipe 9–15f` · kamera bergerak di panggung isi sementara bingkai status diam | `free-sfx-vol1-iphone-notification.wav` / `button-scrolling.wav` | `DhkzA5HhSZC 25.2–48.6 s` (3 tab skenario menetap lintas 3 shot) · `DhU0FM5hT7C 0.0–69.8 s` (bilah status & plakat beban `14.8–46.1 s` menetap lintas cut) | `panen:DhkzA5HhSZC`, `panen:DhU0FM5hT7C` |
 | **`M27`** | **Reaksi publik / opini bising yang menyebar ke segala arah** | **Megafon atau sumber suara memancarkan cincin gelombang akustik konsentris**, lalu balon reaksi mekar cepat di sekelilingnya dan berhenti total. | `radial_reaction_burst` (A) | `slash_wipe` / `slot_inheritance` · `dolly_out` pendek saat balon mekar | `free-sfx-vol1-button-scrolling.wav` (*pop* beruntun per balon) | `DhU0FM5hT7C f=804–1020`: pancaran megafon + balon reaksi mekar bergantian (`-6.5..-9.3 dB` vs puncak VO) sebelum mengunci satu target | `panen:DhU0FM5hT7C` |
 
-> **Catatan lisensi SFX:** status lisensi 10 berkas `free-sfx-vol1-*.wav` di `assets/sfx/README.md` masih wajib diverifikasi dan dicatat per berkas di `manifest.json` sebelum distribusi komersial.
+> **Catatan lisensi SFX:** status lisensi 20 berkas `free-sfx-vol1-*.wav` dan `free-sfx-vol2-*.wav` di `assets/sfx/README.md` masih wajib diverifikasi dan dicatat per berkas di `manifest.json` sebelum distribusi komersial.
 
 ---
 

@@ -4,8 +4,8 @@ Hasil panen **pola pemakaian SFX** dari bedah 3 video referensi (`DhkzA5HhSZC`, 
 
 **Aturan sumber & aset:**
 - **Yang dipanen hanya pola pemakaiannya** (bunyi apa, gerak pemicu, durasi, dan penempatan relatif terhadap VO), **bukan audio mentah**. Tidak ada audio referensi yang diekstrak atau disimpan di repo.
-- **Berkas utama tetap tepat 10 berkas `free-sfx-vol1-*.wav`** di `assets/sfx/` (`assets/sfx/README.md`). Jenis baru di bawah ini seluruhnya dipetakan ke 10 berkas tersebut tanpa menambah berkas audio baru.
-- **Peringatan lisensi**: lisensi ke-10 berkas `free-sfx-vol1-*.wav` wajib diverifikasi dan dicatat per berkas di `manifest.json` sebelum distribusi komersial.
+- **Katalog aktif 20 berkas bersama** (`10 free-sfx-vol1-*.wav` + `10 free-sfx-vol2-*.wav`) di `assets/sfx/` (`assets/sfx/README.md`) dan Google Drive `AveniaSTD/sfx/` (`assets/REGISTRI-DRIVE.md`). Biner audio tidak masuk repo Git.
+- **Peringatan lisensi**: lisensi seluruh **20 berkas (`vol1` dan `vol2`) belum terverifikasi** — wajib diverifikasi dan dicatat per berkas di `manifest.json` sebelum distribusi komersial.
 
 > **Hasil bedah ulang REA Video (stem terpisah):** ketiga video referensi kini telah didekomposisi dengan **REA Video** (`UVR MDX-Net` + `BandIt v2`) ke `stems/vocals.wav`, `stems/music.wav`, dan `stems/effects.wav`, lalu diukur ulang secara kuantitatif terhadap puncak & p90 VO aktif.
 >
@@ -15,7 +15,7 @@ Hasil panen **pola pemakaian SFX** dari bedah 3 video referensi (`DhkzA5HhSZC`, 
 > - **`DhSpXHShrAn`**: VO aktif `61%` (`155.3 Hz`), `vocals` med `-16.8` / p90 `-13.7` / peak `-3.9 dBFS`; `music` aktif `88%`, med `-29.2` / peak `-2.3 dBFS`; `effects` med `-38.3` / p90 `-26.3` / peak `-5.8 dBFS` (`86` event >= `-36 dBFS`; REA `sound.md`: `31` hit, `22` bunyi unik).
 >
 > **2 catatan jujur pemisahan stem:**
-> 1. Ukur **campuran lama** melebih-lebihkan puncak SFX (`+0.0..+6.7 dB` vs VO p90) karena konsonan VO dan pukulan BGM bertumpuk di jendela yang sama. Pada stem `effects.wav` terisolasi, mayoritas puncak SFX nyata justru duduk **`-7.5..-14.2 dB` di bawah puncak VO** — mengonfirmasi plafon produksi AveniaSTD (`-18..-9 dB`).
+> 1. Ukur **campuran lama** melebih-lebihkan puncak SFX (`+0.0..+6.7 dB` vs VO p90) karena konsonan VO dan pukulan BGM bertumpuk di jendela yang sama. Pada stem `effects.wav` terisolasi, mayoritas puncak SFX nyata justru duduk **`-7.5..-14.2 dB` di bawah puncak VO** — selaras dengan amplop produksi AveniaSTD (**`-18..-6 dB`** sesuai peran di Bagian 2–4).
 > 2. Model pemisah BandIt v2 merutekan sebagian bunyi tonal/melodik (dengung senar tipis, riser harmonik, klik sangat halus) ke `music.wav` sehingga tampak `-26..-40 dB` di `effects.wav` (ditandai `[tonal→music]` / `[hening di stem]`), sedangkan rintik hujan menerus pada `DhU0FM5hT7C` menaikkan lantai bising di `effects.wav`.
 
 ---
@@ -71,29 +71,71 @@ Hasil panen **pola pemakaian SFX** dari bedah 3 video referensi (`DhkzA5HhSZC`, 
 
 ---
 
-## 2. Tabel Jenis SFX Baku (6 Lama + 4 Baru) untuk 10 Berkas Utama
+## 2. Tabel Jenis SFX Baku & Katalog Aset (vol1 + vol2)
+
+### 2.1 Koleksi `vol1` (10 Berkas — 6 Lama + 4 Baru)
 
 | Jenis SFX | Status | Berkas Utama (`assets/sfx/`) | Pemicu Utama di Director / Scene | Durasi Target | Level Relatif vs Puncak VO (AveniaSTD) |
 | :--- | :---: | :--- | :--- | :---: | :---: |
 | **`tick`** | Lama | `free-sfx-vol1-iphone-notification.wav` | Onset kata kunci, notifikasi, percikan ambang (`<= 2 frame` dari `keyword_time_s`), UI *ding* perpindahan tab `persistent_hud_tracker` & konfirmasi fader | `1–3 frame` (`33–100 ms`) | **`-18..-14 dB`** |
-| **`whoosh`** | Lama | `free-sfx-vol1-flash-whoosh.wav` | Awal `transition_out`, sapuan bersih (`spill_wipe`, `slash_wipe`, `zoom_portal`), `strike_out_cancel` (potong rapat `3–4f`), `liquid_wave_flood`, `timeline_scrub_pan`, transisi rutin gelap↔terang | `3–12 frame` (`100–400 ms`) | **`-13..-9 dB`** |
-| **`pop`** | Lama | `free-sfx-vol1-button-scrolling.wav` | Elemen masuk, papan panah `signpost_blame_fan`, `card_priority_swap`, `radial_reaction_burst`, pengisian kisi ikon | `2–5 frame` (`67–167 ms`) | **`-15..-11 dB`** |
-| **`naik`** | Lama | `free-sfx-vol1-riser-metallic.wav` | `dot_matrix_swarm` berkumpul (dipadatkan `<= 24 frame` dari `58.5f` referensi), grafik naik, *build-up* sebelum puncak bab | `<= 24 frame` | **`-14..-10 dB`** |
+| **`whoosh`** | Lama | `free-sfx-vol1-flash-whoosh.wav` | Awal `transition_out`, sapuan bersih (`spill_wipe`, `slash_wipe`, `zoom_portal`), `strike_out_cancel` (potong rapat `3–4f`), `liquid_wave_flood`, `timeline_scrub_pan`, transisi rutin gelap↔terang | `3–12 frame` (`100–400 ms`) | **`-9..-6 dB`** |
+| **`pop`** | Lama | `free-sfx-vol1-button-scrolling.wav` | Elemen masuk, papan panah `signpost_blame_fan`, `card_priority_swap`, `radial_reaction_burst`, pengisian kisi ikon | `2–5 frame` (`67–167 ms`) | **`-15..-12 dB`** |
+| **`naik`** | Lama | `free-sfx-vol1-riser-metallic.wav` | `dot_matrix_swarm` berkumpul (dipadatkan `<= 24 frame` dari `58.5f` referensi), grafik naik, *build-up* sebelum puncak bab | `<= 24 frame` | **`-14..-10 dB`** *(reguler)*; **`-9..-6 dB`** *(puncak/pembuka)* |
 | **`koin`** | Lama | `free-sfx-vol1-digital-counting.wav` | Angka uang, `digit_morph`, 7-segment roll, akumulasi koin | `2–4 frame` (atau durasi roll) | **`-16..-13 dB`** |
 | **`klik CTA`** | Lama | `free-sfx-vol1-mouse-click.wav` | Ajakan penutup, saklar `step_spotlight_widget`, penguncian `slot_reel_lock` | `2–3 frame` (`67–100 ms`) | **`-15..-12 dB`** |
 | **`isi`** *(pengisian / charge)* | **Baru** | `free-sfx-vol1-camera-charging.wav` | Pra-portal `zoom_portal` (`DhSpXHShrAn B01 -11.3 dB`) & *build-up* energi pendek sebelum pivot (opsional bila ada *charge* visual; pivot lampu `DhU0FM5hT7C B11` senyap di stem `-40.6 dB`) | `6–15 frame` (`200–500 ms`) | **`-16..-12 dB`** |
 | **`ketik`** *(mekanik beruntun)* | **Baru** | `free-sfx-vol1-mechanical-keyboard.wav` | Baris keluar `receipt_feed` (`-14.2 dB` di stem), sapuan kisi `calendar_range_sweep`, putaran awal `slot_reel_lock`, flip `split_flap_countdown` | `2–12 frame` (rangkaian pendek) | **`-17..-13 dB`** |
-| **`regang`** *(tegangan fisik / bentur)* | **Baru** | `free-sfx-vol1-latex-glove-stretch.wav` | Celah `spread_gap_widen` (`-11.8 dB` di stem), tegangan tali `fraying_thread_hang`, retak `lightning_crack_split`, tekanan/benturan beban `weight_crush_tilt`/`card_drop_to_stage` (bass boom `-1.3 dB` referensi dipangkas `<= -10 dB` di AveniaSTD) | `3–9 frame` (`100–300 ms`) | **`-15..-10 dB`** |
+| **`regang`** *(tegangan fisik / bentur)* | **Baru** | `free-sfx-vol1-latex-glove-stretch.wav` | Celah `spread_gap_widen` (`-11.8 dB` di stem), tegangan tali `fraying_thread_hang`, retak `lightning_crack_split`, tekanan/benturan beban `weight_crush_tilt`/`card_drop_to_stage` | `3–9 frame` (`100–300 ms`) | **`-15..-10 dB`** *(regang)*; **`-9..-6 dB`** *(aksen `thump` data)* |
 | **`fokus`** *(optik / pemindai)* | **Baru** | `free-sfx-vol1-lens-adjustment.wav` | Gesekan pena `perimeter_draw` (`-5.7 dB` di stem), sapuan sinar `card_flip_3d`/`scanner_bar_reveal` (`53.7f` `-7.9 dB` di stem, dipadatkan di AveniaSTD), lirikan `eye_gaze_shift`, sapuan `highlighter_sweep` | `3–18 frame` (`100–600 ms`) | **`-16..-12 dB`** |
 
-> **Catatan `bentur / thud` dari referensi (`DhU0FM5hT7C` B04–B06, `DhSpXHShrAn` B06):** bunyi hentakan benda jatuh tidak dibuatkan berkas ke-11 karena berkas utama dibatasi 10 `free-sfx-vol1-*`. Di AveniaSTD, pakai `regang` (`latex-glove-stretch.wav`) untuk penekanan beban atau `whoosh` pendek (`flash-whoosh.wav`) dipotong rapat `3–4 frame`.
+### 2.2 Koleksi `vol2` (10 Berkas — Pembuka Baku, Variasi Mekanik & Bentur Peristiwa Besar)
+
+Status lisensi seluruh 10 berkas `vol2` **belum terverifikasi** (sama seperti `vol1`). Biner berada di `assets/sfx/` lokal dan Google Drive `AveniaSTD/sfx/` (tidak masuk repo Git).
+
+| Berkas (`assets/sfx/`) | Jenis Baku Padanan | Pemicu Utama di Director / Scene | Durasi (Berkas @30fps / Target Pakai) | Level Relatif vs Puncak VO (AveniaSTD) |
+| :--- | :--- | :--- | :--- | :---: |
+| `free-sfx-vol2-metallic-riser.wav` | `naik` | **Pembuka baku**: membangun ketegangan sebelum hook selesai menuju potongan gagasan; juga *build-up* sebelum puncak bab | `1,62 s` (`1615 ms` / `48,5f`; puncak `1471 ms`) · target `<= 24–48f` sesuai panjang hook | **`-9..-6 dB`** *(pembuka baku)*; `-14..-10 dB` *(build-up reguler)* |
+| `free-sfx-vol2-camera-click.wav` | `fokus` / `klik CTA` | **Pembuka baku**: memotong tegas dari hook masuk ke gagasan utama; juga kunci fokus optik / saklar tegas | `0,36 s` (`357 ms` / `10,7f`; puncak `53 ms`) · target `3–11f` | **`-9..-6 dB`** *(potong pembuka)*; `-16..-12 dB` *(fokus/klik reguler)* |
+| `free-sfx-vol2-ding.wav` | `tick` | **Pembuka baku**: menandai tepat onset kata kunci hook (`<= 2 frame` dari `keyword_time_s`); juga penanda kata kunci / UI *ding* | `0,39 s` (`386 ms` / `11,6f`; puncak `6 ms`) · target `3–12f` | **`-9 dB`** *(kata kunci hook pembuka)*; `-18..-12 dB` *(tick reguler)* |
+| `free-sfx-vol2-mouse-click.wav` | `klik CTA` | Ajakan penutup (CTA), saklar `step_spotlight_widget`, penguncian `slot_reel_lock` (lebih rapat dari `vol1`) | `0,15 s` (`154 ms` / `4,6f`; puncak `25 ms`) · target `2–5f` | **`-18..-12 dB`** *(umum `-15..-12 dB`)* |
+| `free-sfx-vol2-iphone-charging.wav` | `isi` | *Build-up* energi / pengisian sebelum pivot atau pra-portal `zoom_portal` bila ada isyarat *charge* visual | `0,94 s` (`944 ms` / `28,3f`; puncak `573 ms`) · target `6–18f` *(potong sesuai gerak)* | **`-16..-12 dB`** |
+| `free-sfx-vol2-mac-typing.wav` | `ketik` | Baris keluar `receipt_feed`, sapuan kisi `calendar_range_sweep`, putaran awal `slot_reel_lock`, flip `split_flap_countdown` (karakter ketik lebih halus dari `vol1`) | `1,14 s` (`1139 ms` / `34,2f`; puncak `176 ms`) · target `3–15f` *(potong pendek)* | **`-17..-13 dB`** |
+| `free-sfx-vol2-gear.wav` | `regang` | Tegangan fisik / mekanisme bergigi (`spread_gap_widen`, `fraying_thread_hang`, `lightning_crack_split`, tekanan beban `weight_crush_tilt`) | `0,70 s` (`700 ms` / `21,0f`; puncak `185 ms`) · target `3–12f` | **`-15..-10 dB`** *(regang)*; **`-9..-6 dB`** *(aksen `thump` data)* |
+| `free-sfx-vol2-camera-shutter.wav` | `fokus` / `klik CTA` | Bidikan bingkai / kunci bukti visual (`perimeter_draw`, `card_flip_3d`, `eye_gaze_shift`, penguncian klaim/CTA mekanik) | `0,32 s` (`319 ms` / `9,6f`; puncak `137 ms`) · target `3–10f` | **`-16..-12 dB`** *(fokus/klik CTA)*; **`-9..-6 dB`** *(variasi potong pembuka)* |
+| `free-sfx-vol2-punch-stop-riser.wav` | `naik` | *Riser* cepat berujung henti tegas sebelum potongan gagasan, puncak data, atau *hard punctuation* menuju *Beat Diam* | `0,79 s` (`789 ms` / `23,7f`; puncak `598 ms`) · target `<= 24f` | **`-9..-6 dB`** *(build-up puncak/pembuka)*; `-14..-10 dB` *(reguler)* |
+| `free-sfx-vol2-cinematic-impact.wav` | `bentur` *(peristiwa besar)* | Benturan peristiwa besar, titik balik utama episode, jatuhan beban masif (`weight_crush_tilt` / `card_drop_to_stage`), atau `thump` titik data puncak (hemat, maks 1–2× per episode) | `2,28 s` (`2281 ms` / `68,4f`; puncak `71 ms`) · target `12–30f` *(fade ekor rapi)* | **`-9..-6 dB`** |
+
+> **Catatan `bentur` & `thump` titik data:** peristiwa besar kini dilayani oleh `free-sfx-vol2-cinematic-impact.wav` (`-9..-6 dB`, dipakai hemat pada peristiwa besar/titik balik utama). Untuk **`thump` titik data** (`-9..-6 dB`), pakai `free-sfx-vol2-cinematic-impact.wav` dipangkas pendek, `free-sfx-vol1-latex-glove-stretch.wav`, `free-sfx-vol2-gear.wav`, atau `whoosh` pendek (`free-sfx-vol1-flash-whoosh.wav`) dipotong rapat `3–4 frame`.
 
 ---
 
-## 3. Aturan Pakai di Produksi AveniaSTD
+## 3. Pola Pembuka Baku Episode (Universal Semua Format & Kanal)
 
-1. **Maksimal 2 SFX per beat** (satu per peristiwa gerak); jangan menumpuk `pop` dan `tick` di frame yang sama.
-2. **Level wajib di bawah VO**: hasil stem nyata REA menunjukkan mayoritas SFX referensi duduk di **`-7.5..-14.2 dB` vs puncak VO**, dengan anomali benturan/whip **`-1.3..-1.9 dB`**. Di AveniaSTD, seluruh anomali tersebut **dipangkas ke `-18..-9 dB` relatif terhadap puncak VO** sesuai tabel Bagian 2 agar kejelasan narasi Orus / Format 3 tidak tertutup.
-3. **Jeda & *Beat Diam***: beat diam kontras ditulis eksplisit `"hening yang dirancang"` dengan `sfx: []`.
-4. **Satu sumber lisensi**: catat setiap berkas SFX yang dipakai di `scene-spec.json` (`assets[]`) dan `manifest.json` (`assets[]`) dengan `source` dan `license` per berkas.
-5. **Hierarki Mix VO / BGM / SFX (Kalibrasi REA)**: pada ketiga referensi, VO aktif **`61%–70%`** durasi (di AveniaSTD jeda antar kalimat tetap **`0.85–1.00 s`**), dan *BGM bed* duduk **`-11..-14 dB` di bawah median VO**. Hanya **`0%–50%`** cut jatuh pada ketukan musik (mendekati acak `16%–41%`), menegaskan bahwa ritme cut dan beat digerakkan oleh **alignment VO**, bukan ketukan BGM.
+Berlaku **secara bawaan (default) untuk setiap episode di semua format dan kanal**, tanpa perlu diinstruksikan ulang — kecuali beat pembuka ditandai eksplisit `"hening yang dirancang"`.
+
+Rangkaian 3 isyarat pembuka:
+
+| Urutan | Berkas (`assets/sfx/`) | Jenis Baku | Peran & Penempatan | Level vs Puncak VO |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `free-sfx-vol2-ding.wav` | `tick` | Menandai tepat onset **kata kunci hook** (`<= 2 frame` dari `keyword_time_s`). | **`-9 dB`** |
+| 2 | `free-sfx-vol2-metallic-riser.wav` | `naik` | Membangun ketegangan **sebelum hook selesai** sehingga puncak riser (`1471 ms`; pangkas bagian depan sesuai panjang hook) berhenti tepat sebelum potongan ke gagasan. *(Variasi hook sangat singkat: `free-sfx-vol2-punch-stop-riser.wav`, `0,79 s` / `23,7f`, level sama.)* | **`-9..-6 dB`** |
+| 3 | `free-sfx-vol2-camera-click.wav` | `fokus` / `klik CTA` | **Memotong tegas** dari akhir hook masuk ke beat gagasan utama, tepat di batas cut/transisi (`transition_out` hook / `in_frame` gagasan). *(Alternatif karakter shutter: `free-sfx-vol2-camera-shutter.wav`, level sama.)* | **`-9..-6 dB`** |
+
+**Koordinasi batas beat & tumpang tindih:**
+- `ding` (kata kunci hook) + `metallic-riser` (ekor hook) menempati beat hook (memenuhi batas maks 2 SFX di beat hook).
+- `camera-click` jatuh tepat pada potongan masuk beat gagasan utama — nol tumpang tindih pada frame yang sama, dan seluruh puncak tetap minimal `6 dB` di bawah puncak VO.
+
+---
+
+## 4. Aturan Pakai & Hierarki Level Umum di Produksi AveniaSTD
+
+1. **Pola pembuka baku aktif default**: setiap episode otomatis memakai pola 3-isyarat pada Bagian 3 tanpa perlu diminta ulang, kecuali beat pembuka ditulis eksplisit `"hening yang dirancang"`.
+2. **Maksimal 2 SFX per beat reguler** (satu per peristiwa gerak); jangan menumpuk `pop` dan `tick` di frame yang sama.
+3. **Hierarki level umum wajib di bawah puncak VO (diperbarui)**: hasil stem nyata REA menunjukkan mayoritas SFX referensi duduk di **`-7.5..-14.2 dB` vs puncak VO**, dengan anomali benturan/whip **`-1.3..-1.9 dB`**. Di AveniaSTD, seluruh anomali dipangkas agar kejelasan narasi VO tetap dominan di semua format dan kanal:
+   - **Pembuka baku**: `metallic-riser` & `camera-click` di **`-9..-6 dB`**; `ding` di kata kunci hook di **`-9 dB`**.
+   - **`whoosh` dan `thump` / `bentur` titik data** (serta `bentur` peristiwa besar): **`-9..-6 dB`**.
+   - **`tick`, `pop`, `klik CTA` reguler**: tetap **`-18..-12 dB`**.
+   - **Jenis pendukung lain (`koin`, `isi`, `ketik`, `regang`, `fokus`, `naik` reguler)**: mengikuti tabel Bagian 2 (**`-17..-10 dB`**).
+4. **Jeda & *Beat Diam***: beat diam kontras ditulis eksplisit `"hening yang dirancang"` dengan `sfx: []`.
+5. **Satu sumber lisensi**: catat setiap berkas SFX (`vol1` maupun `vol2`) yang dipakai di `scene-spec.json` (`assets[]`) dan `manifest.json` (`assets[]`) dengan `source` dan `license` per berkas (status ke-20 berkas saat ini **belum terverifikasi**).
+6. **Hierarki Mix VO / BGM / SFX (Kalibrasi REA)**: pada ketiga referensi, VO aktif **`61%–70%`** durasi (di AveniaSTD jeda antar kalimat tetap **`0.85–1.00 s`**), dan *BGM bed* duduk **`-11..-14 dB` di bawah median VO**. Hanya **`0%–50%`** cut jatuh pada ketukan musik (mendekati acak `16%–41%`), menegaskan bahwa ritme cut dan beat digerakkan oleh **alignment VO**, bukan ketukan BGM.
