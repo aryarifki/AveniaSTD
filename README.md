@@ -36,6 +36,25 @@ AveniaSTD/
 bedah-video-referensi, prinsip-gerakan-kamera,
 pencari-perancang-konten, perancang-vo-narasi, storyboard-adegan.
 
+## Lima skill resmi GSAP (`skills/_bersama/gsap-*`)
+
+Sumber resmi GreenSock (`https://github.com/greensock/gsap-skills`, lisensi MIT,
+commit `aed9cfd3277740755f6bfc1155c7aa645403b760`), salinan verbatim:
+
+- `gsap-core`: `to`, `from`, `fromTo`, easing, stagger, defaults
+- `gsap-timeline`: sequencing, position parameter, labels, nesting
+- `gsap-plugins`: `Flip`, `SplitText`, `MorphSVG`, `CustomEase`, plugin SVG
+- `gsap-utils`: `clamp`, `mapRange`, `interpolate`, `snap`, `wrap`
+- `gsap-performance`: transforms di atas layout, `will-change`, batching
+
+**Kapan dibaca agent**: **sebelum menyusun adegan format mana pun**, wajib
+bersama berkas jembatan `skills/_bersama/GSAP-AVENIASTD.md`. Indeks lengkap
+ada di `skills/README.md`.
+
+**Update berkala**: kelima skill GSAP dicek tengah malam bersama cek versi
+HyperFrames (`tools/cek-versi.py`); tidak ada update diam-diam, setiap
+perubahan dicatat.
+
 Skill yang menyebut warna, font, HUD, atau jangkar khas satu format
 tinggal di format itu: `styles/format-N/skills/`. Uji penempatannya
 tiga pertanyaan di `BRAND.md` tiap format.
