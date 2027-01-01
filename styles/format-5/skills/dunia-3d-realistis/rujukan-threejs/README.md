@@ -31,7 +31,7 @@ webxr. Tautan "See Also" ke skill yang tidak ada dibiarkan apa adanya
 
 | Mesin / sumber | Versi | Status |
 |---|---|---|
-| HyperFrames 0.10.84 (pin `tools/setup-hyperframes.sh`) | `three@0.147.0` di `devDependencies` `packages/cli/package.json` (build-time); komposisi memuat Three.js dari CDN sendiri; lint `missing_three_script` menyarankan `three@0.160` | `confirmed` |
+| HyperFrames 0.10.85 (pin `tools/setup-hyperframes.sh`) | `three@0.147.0` di `devDependencies` `packages/cli/package.json` (build-time); komposisi memuat Three.js dari CDN sendiri; lint `missing_three_script` menyarankan `three@0.160` | `confirmed` |
 | Skill sumber (CloudAI-X) | target r188 (`three@0.188.0`) | `confirmed` |
 
 Selisih: HyperFrames 0.147.0 → r188 = 41 rilis. **Skill sumber ditulis

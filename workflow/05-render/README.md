@@ -2,7 +2,7 @@
 
 Satu mesin render AveniaSTD: **HyperFrames** (keputusan Adryan
 1 Jan 2027, catatan sejarah di `docs/ATURAN-TERKUNCI.md`).
-HyperFrames terpin `0.10.84` (`tools/setup-hyperframes.sh`), memakai
+HyperFrames terpin `0.10.85` (`tools/setup-hyperframes.sh`), memakai
 DOM/SVG/Canvas/WebGL 2 + GSAP, disapu per frame lewat event `hf-seek`,
 ditangkap headless Chrome/Chromium, dijahit `ffmpeg`.
 

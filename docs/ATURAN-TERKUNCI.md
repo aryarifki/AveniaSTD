@@ -23,7 +23,7 @@ dibuktikan pilot bila menyangkut gaya.
 - **QC preflight**: tidak ada render penuh sebelum preflight lulus;
   brief terukur diaudit mesin; QC angka sesudah render. Detail
   `docs/PREFLIGHT.md`.
-- **Satu mesin render: HyperFrames** (pin `0.10.84` di
+- **Satu mesin render: HyperFrames** (pin `0.10.85` di
   `tools/setup-hyperframes.sh`). HTML + DOM/SVG/Canvas/WebGL 2 + GSAP,
   disapu deterministik per frame lewat event `hf-seek`, ditangkap
   headless Chrome/Chromium, dijahit `ffmpeg`.

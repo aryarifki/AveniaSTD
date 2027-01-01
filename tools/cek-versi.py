@@ -262,12 +262,12 @@ def self_test():
     assert banding("0.10.84", "0.10.85") == "TERTINGGAL"
     assert banding("0.10.90", "0.10.84") == "SAMA"
     assert banding(None, "0.10.84") == "TIDAK DIKETAHUI"
-    assert baca_pin("hyperframes") == "0.10.84", baca_pin("hyperframes")
+    assert baca_pin("hyperframes") == "0.10.85", baca_pin("hyperframes")
     p = ROOT / "tools" / "setup-hyperframes.sh"
     sebelum = p.read_text(encoding="utf-8")
     assert 'VERSION="' in sebelum
     assert p.read_text(encoding="utf-8") == sebelum
-    print("LULUS self-test: parsing, status, pin hyperframes=0.10.84 dihormati")
+    print("LULUS self-test: parsing, status, pin hyperframes=0.10.85 dihormati")
     return 0
 
 

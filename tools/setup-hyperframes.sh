@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Setup HyperFrames terpin untuk AveniaSTD. Versi: 0.10.84.
+# Setup HyperFrames terpin untuk AveniaSTD. Versi: 0.10.85.
 # Satu mesin render AveniaSTD (keputusan Adryan 1 Jan 2027, lihat
 # docs/ATURAN-TERKUNCI.md): DOM/SVG/Canvas/WebGL 2 + GSAP.
 # Syarat: Node 22.19+, ffmpeg, chromium / google-chrome (headless
@@ -17,7 +17,7 @@
 # malam tetap berlaku).
 # Render panjang dipecah per chunk.
 set -euo pipefail
-HYPERFRAMES_VERSION="0.10.84"
+HYPERFRAMES_VERSION="0.10.85"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "kurang: $1"; exit 1; }; }
 need node

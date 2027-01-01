@@ -23,7 +23,7 @@ referensi. HyperFrames adalah mesin render HTML + `<canvas>`, disapu
 per frame lewat event `hf-seek`, ditangkap headless Chrome, dijahit
 ffmpeg.
 
-**Jalur patuh: WebGL 2 + GLSL.** Pin HyperFrames 0.10.84 =
+**Jalur patuh: WebGL 2 + GLSL.** Pin HyperFrames 0.10.85 =
 three 0.147.0. **API three r188 yang tidak ada di 0.147.0 dilarang
 dipakai.** Daftar dan gantinya di `rujukan-threejs/README.md` (seksi
 "Tidak ada di 0.147.0"): `THREE.Timer` → `Clock`; `BatchedMesh` →
@@ -362,11 +362,11 @@ kalau dihitung per frame di CPU.
 
 | Tahap | Alat | Keluaran |
 |---|---|---|
-| Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.84 siap |
+| Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.85 siap |
 | Cek versi | `python3 tools/cek-versi.py --format format-5 --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
-| Bangun | `npx hyperframes@0.10.84 preview` | pratinjau browser |
-| Audit | `npx hyperframes@0.10.84 check` | lolos/gagal + laporan |
-| Render | `npx hyperframes@0.10.84 render -o master.mp4` | klip |
+| Bangun | `npx hyperframes@0.10.85 preview` | pratinjau browser |
+| Audit | `npx hyperframes@0.10.85 check` | lolos/gagal + laporan |
+| Render | `npx hyperframes@0.10.85 render -o master.mp4` | klip |
 | QC | `python3 tools/qc-angka.py master.mp4 00_plan/brief.json` | angka |
 
 `check` wajib lulus sebelum `render`; gerbang preflight tetap
@@ -391,7 +391,7 @@ Delapan skill Three.js (fundamentals, geometry, lighting, materials,
 textures, shaders, postprocessing, performance) dari
 CloudAI-X/threejs-skills (MIT) ada di `rujukan-threejs/` — lapisan
 ketepatan API di bawah skill ini, bukan pengganti aturan gaya.
-Pin versi: HyperFrames 0.10.84 = three 0.147.0; skill sumber target
+Pin versi: HyperFrames 0.10.85 = three 0.147.0; skill sumber target
 r188. Beda versi dan aturan pakai: `rujukan-threejs/README.md`.
 Jalur HyperFrames = WebGL 2 + GLSL (seksi WebGPU/TSL bukan jalur ini).
 
