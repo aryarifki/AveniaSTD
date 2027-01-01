@@ -122,6 +122,12 @@ frame yang lupa digerakkan.
   Pose kunci yang lemah tidak diselamatkan interpolasi yang halus.
 - Ekspresi dibaca dari mata dan mulut dulu; badan mengikuti.
 
+## Adaptasi transisi & properti Format 1 (mekanik dari `gerak-hemat`)
+
+- **Iris panggung navy & *carry-over horizon***: lingkaran sorot atau tanah navy menyusut lalu iris navy dalam mengembang (`14–17 frame`), atau garis tanah navy bertahan melintasi cut membentuk panggung baru.
+- **Properti *swap* / *flip* berpasangan reaksi**: saat properti (dompet/slip) bertukar posisi (`Card Priority Swap 12f`) atau membalik status (`ScaleX/3D Flip 10–14f`), karakter memberi *secondary action* (`2–4 frame` tertunda) dan *exaggeration* (`1.3–1.8x`).
+- **Swarm koin & *threshold spark***: koin-koin primitif navy/krem berkumpul atau mengalir (`16–24 frame`, seed deterministik) lalu berhenti total saat hold; percikan radial krem koin (`6–8 frame`) hanya muncul saat melewati ambang batas, tanpa gelembung/partikel bergerak di masa hold.
+
 ## Larangan
 
 - Gerak lurus tanpa lengkung untuk makhluk hidup, lompat tanpa

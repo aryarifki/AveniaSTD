@@ -81,21 +81,22 @@ Kelimanya dipakai bergantian; aksen yang sama tidak dipakai lebih dari 2 beat be
 
 ---
 
-## 6. Katalog 5 Transisi Elemen-ke-Elemen (5–12 Frame, Tanpa Crossfade)
+## 6. Katalog 8 Transisi Elemen-ke-Elemen (5–24 Frame, Tanpa Crossfade)
 
-**DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 7 transisi mekanis cepat (`5–12 frame` = `0.17–0.40 detik`). Nilai sah `transition_out.type` di scene spec gaya ini:
+**DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 8 transisi mekanis (`5–12 frame` standar, `20–24 frame` khusus `liquid_wave_flood`). Nilai sah `transition_out.type` di scene spec gaya ini:
 
 | Nama Transisi (nilai `transition_out.type`) | Durasi | Mekanik Eksekusi di RAEA | Kapan Dipakai |
 | :--- | :--- | :--- | :--- |
 | **1. `zoom_portal` (Zoom-Through-Portal)** | `10–12 frame` | Kamera/wrapper beat lama zoom ekstrem (`scale 1.0 -> 6.5`, `easeInCubic`) ke titik fokus rongga huruf (`o`/`0`) atau tengah objek; beat baru sudah berada di dalam portal pada `scale 0.25 -> 1.0` (`easeOutCubic`). | Hook -> Beat 2, atau masuk ke detail contoh |
 | **2. `split_curtain` (Center-Split Curtain)** | `7–10 frame` | Beat lama dirender dalam 2 belahan (`clip-path: inset(0 50% 0 0)` dan `inset(0 0 0 50%)`) yang bergeser berlawanan arah (`translateX(0 -> -560px)` dan `0 -> +560px`, `easeInOutCubic`), menyingkap beat baru di belakangnya. | Pergantian topik utama / kontras antar poin |
-| **3. `ring_iris` (Expanding Ring Iris)** | `5–8 frame` | Cincin oranye (`border: 10px solid #ff5a00`) membesar dari `r=120px` ke `r=1400px` (`easeOutCubic`) sementara subjek baru `scale(0.65 -> 1.0)` di pusat cincin. | Transisi antar metafora subjek atau antar angka |
+| **3. `ring_iris` (Expanding Ring Iris)** | `5–8 frame` | Cincin oranye (`border: 10px solid #ff5a00`) membesar dari `r=120px` ke `r=1400px` (`easeOutCubic`) sementara subjek baru `scale(0.65 -> 1.0)` di pusat cincin (dapat didahului *orbital collapse* `6–7 frame`). | Transisi antar metafora subjek atau antar angka |
 | **4. `slash_wipe` (Slash / Parallel Line Wipe)** | `6–8 frame` | 1 batang oranye diagonal (`-32deg`, tebal `28px`) ATAU 2 garis horizontal oranye paralel menyapu menembus frame (`0 -> 100%` lebar kanvas) sambil memotong lapisan beat lama. | Transisi cepat antar langkah/poin berurutan |
-| **5. `contrast_cut` (Full-Bleed Contrast Cut + Blueprint Out)** | `8 frame` | Potongan tegas ke 1 beat latar gelap (`#141414`) dengan foto/siluet grayscale + push-in lambat; lalu wipe putih ke grid blueprint tipis (`90px x 90px`, `rgba(20,20,20,0.10)`) untuk CTA. | Puncak emosi sebelum kesimpulan & CTA |
+| **5. `contrast_cut` (Full-Bleed Contrast Cut + Blueprint Out)** | `8 frame` | Potongan tegas ke 1 beat latar gelap (`#141414`) dengan foto/siluet grayscale + push-in lambat; HUD barcode & label berinterpolasi `#141414 <-> #f7f3ea` (`6–8 frame`); lalu wipe putih ke grid blueprint tipis (`90px x 90px`, `rgba(20,20,20,0.10)`) untuk CTA. | Puncak emosi sebelum kesimpulan & CTA |
 | **6. `flash_blur` (White Flash + Zoom Blur)** | `6–8 frame` | Layar memutih `opacity 0 -> 1 -> 0` (`easeOutCubic`) sambil beat lama zoom `1.0 -> 1.35` ber-motion blur; beat baru muncul dari `scale 0.9 -> 1.0` saat putih meredup. | Potong bab / pergantian topik keras |
-| **7. `spill_wipe` (Color Spill from Bottom)** | `8–12 frame` | Bidang warna aksen (pakai `#ff5a00`, satu-satunya aksen beat) naik dari tepi bawah dengan tepi bergelombang (`clip-path` gelombang), menutup beat lama lalu menyusut ke atas membuka beat baru. | Pergantian bab terang ↔ gelap / klimaks angka |
+| **7. `spill_wipe` (Color Spill from Bottom)** | `8–12 frame` | Satu bidang warna `#ff5a00` naik dari tepi bawah dengan tepi bergelombang (`clip-path`), **menutup beat lama lalu menyusut ke atas membuka beat baru**. | Pergantian bab terang ↔ gelap / klimaks angka |
+| **8. `liquid_wave_flood` (2-Layer Liquid Wave Flood)** | `20–24 frame` | Dua lapisan gelombang sinus `#ff5a00` (lapisan belakang lebih cepat `2–3 frame` & transparan) naik dari bawah; **bedanya dari `spill_wipe`**: kata kunci `Anton` `#f7f3ea` sudah terpasang di dalam masker cairan sehingga langsung tersingkap mulus saat gelombang naik (tanpa menyusut ke atas lagi). | Klimaks angka / perubahan status besar |
 
-Transisi yang sama tidak dipakai lebih dari 2 kali berturut-turut. Transisi `contrast_cut` adalah satu-satunya beat kontras penuh gaya ini (maksimal 1 per video) dan menutup ke penutup blueprint.
+Transisi yang sama tidak dipakai lebih dari 2 kali berturut-turut. Transisi `contrast_cut` adalah satu-satunya beat kontras penuh gaya ini (maksimal 1 per video) dan menutup ke penutup blueprint. Untuk mekanik *Card Priority Swap* (`12 frame` dari `gerak-hemat`) di gaya ini, pil pemenang memakai `tilted_pill` `#ff5a00` agar tetap tepat 1 elemen oranye dominan per beat.
 
 ---
 
@@ -126,7 +127,7 @@ Transisi dan penempatan gaya ini bukan potong-tempel, tapi morph. Aturan mengika
 ## 9. Pemeriksaan Preflight Gaya Ini
 
 - `composition_zone` bergantian dari 4 nilai; tidak ada 2 beat berurutan sama.
-- `transition_out.type` dari 7 nilai di atas; tidak > 2 kali berturut-turut; `duration_frames` `5–12`.
+- `transition_out.type` dari 8 nilai di atas; tidak > 2 kali berturut-turut; `duration_frames` `5–12` (`20–24` untuk `liquid_wave_flood`).
 - `keyword_accent` dari 5 nilai di atas; tidak > 2 kali berturut-turut.
 - `anchor_element.wujud = "lingkaran"`, tepat 1 elemen oranye dominan per beat.
 - Teks di dalam `x = 86..994`, `y = 260..1536`; ruang negatif `>= 45%`; ruang sekitar teks `>= 80px`.

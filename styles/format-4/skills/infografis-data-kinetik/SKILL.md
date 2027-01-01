@@ -40,7 +40,9 @@ Data digambar sebagai adegan dinamis mengikuti `gerak-hemat` (stagger `2–4 fra
 - **Batang**: batang hari/bulan masuk stagger mengikuti arah baca.
 - **Garis akumulasi**: naik mengikuti nilai, titik ujung ditandai.
 - **Wadah terisi**: toples/lapis terisi bertahap (contoh pilot: 12 lapisan).
-- **Penghitung angka**: angka bergerak naik lalu berhenti tepat di nilai final, ditahan.
+- **Penghitung angka**: mengikuti mekanisme angka `gerak-hemat` (*count-up*, *digit morph*, *7-segment roll* `8–14 frame`), berhenti tepat di nilai final lalu ditahan.
+- **Threshold spark & *dot-matrix swarm***: garis batas coral di dalam kartu `#12233F` memicu percikan coral (`6–8 frame`) saat angka menembus batas; *swarm* titik (`16–24 frame`, seed deterministik, wajib legenda skala mis. `1 titik = 100 orang`) dan *pictogram grid* 2x5 coral berhenti total saat hold (`>= 55%`).
+- **Wadah terisi & *card swap/flip***: gelombang 2 lapis coral/biru **hanya di dalam batas kartu `#12233F` atau wadah** (`overflow: hidden`), dilarang membanjiri seluruh latar dongker `#0D2142→#06101F`; kartu `#12233F` boleh memakai *3D flip* (`10–14 frame`) atau *card priority swap* (`12 frame`) dengan garis tepi coral.
 - **Beat diam**: minimal 1 beat diam sesudah angka final, hanya angka + label sumber.
 - **Larangan**: diagram yang bergerak terus-menerus tanpa henti; angka berubah tanpa perubahan data; animasi data yang tidak berasal dari nilai di brief.
 
