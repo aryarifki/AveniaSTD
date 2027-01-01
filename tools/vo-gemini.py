@@ -2,8 +2,7 @@
 """AveniaSTD — generate VO dengan Gemini TTS, jalur Jaritangan Studio.
 
 Jalur yang sama dengan yang teruji di Jaritangan Studio: Gemini TTS
-REST, model utama gemini-3.8-flash-tts dengan fallback
-gemini-2.5-flash-preview-tts lalu gemini-3.1-flash-tts-preview,
+REST, model wajib gemini-3.8-flash-tts tanpa fallback diam-diam,
 suara preset (jaritangan: Orus), keluaran WAV 24 kHz mono 16-bit.
 
 API key (TIDAK PERNAH dicetak atau ditulis ke berkas mana pun):
@@ -30,8 +29,7 @@ DEFAULT_STYLE = (
     "sedang membongkar kesalahan berpikir. Tempo sedang, artikulasi jelas, "
     "beri jeda singkat di setiap akhir kalimat."
 )
-FALLBACK_MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts",
-                   "gemini-3.1-flash-tts-preview"]
+MANDATORY_MODEL = "gemini-3.8-flash-tts"
 SAMPLE_RATE = 24000
 
 
@@ -102,14 +100,19 @@ def main() -> int:
                     help="suara preset Gemini (default: Orus, jaritangan)")
     ap.add_argument("--style", default=DEFAULT_STYLE,
                     help="prompt gaya pengarahan yang mendahului naskah")
-    ap.add_argument("--model", default="gemini-3.8-flash-tts",
-                    help="model TTS (default: gemini-3.8-flash-tts)")
+    ap.add_argument("--model", default=MANDATORY_MODEL,
+                    help=f"model TTS wajib (default: {MANDATORY_MODEL})")
     ap.add_argument("--lang", default="id-ID", help="kode bahasa (default: id-ID)")
     ap.add_argument("--out", type=Path, default=Path("vo.wav"),
                     help="berkas WAV keluaran")
     ap.add_argument("--no-fallback", action="store_true",
-                    help="jangan coba model cadangan bila model utama gagal")
+                    help="dipertahankan untuk kompatibilitas (fallback sudah dimatikan permanen)")
     args = ap.parse_args()
+
+    if args.model != MANDATORY_MODEL:
+        sys.exit(f"ERROR: model {args.model} ditolak. Model wajib adalah "
+                 f"{MANDATORY_MODEL}; dilarang diam-diam ganti model. "
+                 "Laporkan dan minta vonis Adryan.")
 
     script = read_script(args.script)
     n_words = len(script.split())
@@ -121,35 +124,33 @@ def main() -> int:
         script = (f"### DIRECTOR'S NOTES\n{args.style.strip()}\n\n"
                   f"### TRANSCRIPT\n{script}")
     key = get_api_key()
-    models = [args.model] if args.no_fallback else \
-        [args.model] + [m for m in FALLBACK_MODELS if m != args.model]
+    model = MANDATORY_MODEL
 
-    last_err = None
-    for model in models:
-        try:
-            pcm = call_tts(model, args.voice, args.lang, script, key)
-        except urllib.error.HTTPError as e:
-            last_err = f"http {e.code}: {e.read()[:160].decode(errors='replace')}"
-            print(f"FAIL model={model} {last_err}", file=sys.stderr)
-            continue
-        except Exception as e:  # noqa: BLE001
-            last_err = f"{type(e).__name__}: {str(e)[:120]}"
-            print(f"FAIL model={model} {last_err}", file=sys.stderr)
-            continue
-        wav_wrap(pcm, args.out)
-        secs = len(pcm) / 2 / SAMPLE_RATE
-        print(f"OK voice={args.voice} model={model} seconds={secs:.1f} "
-              f"file={args.out}")
-        # Cek kewajaran durasi: laju bicara TTS Indonesia ~2,0-2,8 kata/dtk.
-        if args.style.strip() and secs > (n_words / 2.0) * 1.6 + 2:
-            print("PERINGATAN: durasi jauh di atas perkiraan jumlah kata "
-                  "naskah. Kemungkinan teks gaya ikut terbaca — periksa "
-                  "dengan ASR atau generate ulang; untuk gaya yang patuh "
-                  "konsisten gunakan --model gemini-2.5-flash-preview-tts.",
-                  file=sys.stderr)
-        return 0
-    print(f"ERROR: semua model gagal. Terakhir: {last_err}", file=sys.stderr)
-    return 1
+    try:
+        pcm = call_tts(model, args.voice, args.lang, script, key)
+    except urllib.error.HTTPError as e:
+        err = f"http {e.code}: {e.read()[:160].decode(errors='replace')}"
+        print(f"GAGAL model={model} {err} — take GAGAL, tanpa fallback. "
+              "Laporkan ke Adryan dan minta vonisnya.", file=sys.stderr)
+        return 1
+    except Exception as e:  # noqa: BLE001
+        err = f"{type(e).__name__}: {str(e)[:120]}"
+        print(f"GAGAL model={model} {err} — take GAGAL, tanpa fallback. "
+              "Laporkan ke Adryan dan minta vonisnya.", file=sys.stderr)
+        return 1
+
+    wav_wrap(pcm, args.out)
+    secs = len(pcm) / 2 / SAMPLE_RATE
+    print(f"OK voice={args.voice} model={model} seconds={secs:.1f} "
+          f"file={args.out}")
+    # Cek kewajaran durasi: laju bicara TTS Indonesia ~2,0-2,8 kata/dtk.
+    if args.style.strip() and secs > (n_words / 2.0) * 1.6 + 2:
+        print("PERINGATAN: durasi jauh di atas perkiraan jumlah kata naskah. "
+              "Kemungkinan teks gaya ikut terbaca — take GAGAL bila benar "
+              "terbaca. Periksa dengan ASR, laporkan ke Adryan, dan minta "
+              "vonisnya (dilarang diam-diam ganti model).",
+              file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
