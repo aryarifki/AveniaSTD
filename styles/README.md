@@ -34,22 +34,14 @@ Adryan.
   lintas format. Uji tiga pertanyaan (lihat `BRAND.md` format mana pun,
   seksi "Pohon keputusan penempatan skill").
 - **Skill per format** tinggal di `styles/format-N/skills/`.
-- **Alat bersama** (preflight, manifest, gabung, QC angka, setup RAEA,
+- **Alat bersama** (preflight, manifest, gabung, QC angka,
   setup HyperFrames, VO) tetap di `tools/` akar. Alat yang menyebut
   palet/HUD/angka khas satu format tinggal di `styles/format-N/tools/`.
-- **Panduan mesin** (keputusan Adryan 31 Des 2026, dua kompor,
-  pilihan teknik per format): RAEA untuk format yang tekniknya
-  ditulis langsung (contoh Format 1, 2, 4) — RAEA tetap kompor format
-  lain; HyperFrames untuk yang tekniknya ditulis WebGL 2 + GLSL apa
-  adanya. RAEA jalan di semua mesin kita yang `x86_64`; yang tidak
-  didukung hanya ARM64. Dua kompor tetap panduan pilihan untuk format
-  berikutnya, bukan ikatan: pengguna bebas memilih mesin render dan
-  mengkustomisasi. **Format 5 sudah diputuskan (keputusan Adryan 1 Jan
-  2027): HyperFrames, terkunci** — pilot dua mesin adegan sama: RAEA
-  36,6 dtk motif bata hilang, HyperFrames 34,8 dtk motif bata
-  terlihat warna lebih pucat. Gerbang cek versi sebelum render
-  penuh (`tools/cek-versi.py`) ada di skill storyboard-adegan dan
-  skill gaya. Mesin dipilih per
+- **Satu mesin render: HyperFrames** (keputusan Adryan 1 Jan 2027,
+  lihat catatan sejarah di `docs/ATURAN-TERKUNCI.md`). Seluruh format
+  1 sampai 5 memakai HyperFrames (DOM/SVG/Canvas/WebGL 2 + GSAP).
+  Gerbang cek versi sebelum render penuh (`tools/cek-versi.py`) ada di
+  skill `storyboard-adegan` dan skill gaya. Mesin komputasi dipilih per
   produksi dan dicatat di brief serta manifest episode. Aturan
   terikat hanya isi skill (teknik, angka gerak, gerbang kualitas,
   metode bedah); dokumen di luar skill bersifat panduan.

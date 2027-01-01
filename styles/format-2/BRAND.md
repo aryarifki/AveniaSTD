@@ -37,12 +37,12 @@ Ruang negatif dominan `>= 45%` luas kanvas.
 | Plus Jakarta Sans 700 | `../../assets/fonts/jakarta-700.woff2` | SIL OFL 1.1, Copyright 2020 The Plus Jakarta Sans Project Authors | frasa pengantar dan sub-teks |
 | Plus Jakarta Sans 800 | `../../assets/fonts/jakarta-800.woff2` | SIL OFL 1.1, Copyright 2020 The Plus Jakarta Sans Project Authors | badan tebal |
 
-Wajib dimuat dari berkas lokal (`fonts: [...]` RAEA). Fallback Arial
+Wajib dimuat dari berkas lokal (`@font-face` lokal di HyperFrames). Fallback Arial
 atau Georgia dilarang.
 
 ## Sistem visual
 
-- Kanvas `1080x1920` @ `30fps`, RAEA murni (`film`, `mix`, `useFrame`).
+- Kanvas `1080x1920` @ `30fps`, HyperFrames native (DOM/SVG/Canvas + GSAP timeline ter-seek `hf-seek`).
 - Zona aman teks: `x = 86..994`, `y = 260..1536` (`>= 260px` atas bebas
   HUD, `<= 1536px` bawah bebas caption).
 - Maksimal 1 kata kunci besar per beat, maksimal 3 baris total, ruang

@@ -7,7 +7,7 @@ Background Format 4 **satu dongker gradient tetap sepanjang video**, bukan pusta
 - Isi: `linear-gradient(160deg,#0D2142,#0A1834 / #0A1628,#06101F)`, grid data halus `90px` `rgba(56,189,248,0.10)` bergeser pelan, glow radial biru bernapas, titik data paralaks, scrim dan vignette.
 - Variasi antar beat datang dari infografis hidupnya, bukan pergantian background.
 - **Dibatalkan**: pemakaian pustaka `bg-abstrak-v2` berganti per beat dengan crossfade untuk Format 4. Bukti master Format 4 terbit (Foreign Flow pilot, FTSE, Rony, Dividen, Dana Pinjol): array BG tidak pernah dirender.
-- Tidak ada berkas background yang perlu terpasang untuk Format 4; gradient digambar kode RAEA.
+- Tidak ada berkas background yang perlu terpasang untuk Format 4; gradient digambar kode CSS/SVG HyperFrames.
 
 ## Pustaka latar abstrak (bukan Format 4)
 

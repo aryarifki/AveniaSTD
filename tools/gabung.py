@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gabung chunk render RAEA dari manifest, verifikasi hash dulu.
+"""Gabung chunk render HyperFrames dari manifest, verifikasi hash dulu.
 
 Urutan chunk dari manifest chunks[], bukan glob nama berkas. Tiap chunk
 output_sha256 diverifikasi; satu saja tidak cocok, gabung berhenti.

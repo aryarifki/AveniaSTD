@@ -32,24 +32,22 @@ webxr. Tautan "See Also" ke skill yang tidak ada dibiarkan apa adanya
 | Mesin / sumber | Versi | Status |
 |---|---|---|
 | HyperFrames 0.10.84 (pin `tools/setup-hyperframes.sh`) | `three@0.147.0` di `devDependencies` `packages/cli/package.json` (build-time); komposisi memuat Three.js dari CDN sendiri; lint `missing_three_script` menyarankan `three@0.160` | `confirmed` |
-| RAEA 0.3.1 (pin `tools/setup-raea.sh`) | `three@0.185.0` di tag `v0.3.1` (`package.json`); `main` sudah `0.188.0` | `confirmed` |
 | Skill sumber (CloudAI-X) | target r188 (`three@0.188.0`) | `confirmed` |
 
-Selisih: HyperFrames 0.147.0 → r188 = 41 rilis; RAEA 0.185.0 → r188
-= 3 rilis. Tidak ada mesin yang memakai r188. **Skill sumber ditulis
+Selisih: HyperFrames 0.147.0 → r188 = 41 rilis. **Skill sumber ditulis
 untuk r188; HyperFrames 0.147.0 harus dianggap rujukan API versi lama.**
 
 Jalur utama HyperFrames = **WebGL 2 + GLSL** (seksi WebGL tiap skill).
-Seksi `## WebGPU and TSL` di tiap skill adalah rujukan RAEA
-(0.185.0/0.188.0), bukan jalur HyperFrames. Contoh CDN dan perintah
-install di sumber (`npm i three@0.188.0`, import map CDN, `npx skills
-add`) tidak diikuti; versi yang berlaku adalah pin di `tools/setup-*.sh`.
+Seksi `## WebGPU and TSL` di tiap skill sumber **bukan** jalur HyperFrames.
+Contoh CDN dan perintah install di sumber (`npm i three@0.188.0`, import
+map CDN, `npx skills add`) tidak diikuti; versi yang berlaku adalah pin
+di `tools/setup-hyperframes.sh`.
 
 ## API yang beda versi (tanda `[r188]`)
 
 Tanda `[r188]` di bawah: API yang **tidak ada atau beda** di
-0.147.0 (HyperFrames) dan/atau 0.185.0 (RAEA), diukur dari build npm
-resmi (`three.module.js` + `three.core.js` tiap versi).
+0.147.0 (HyperFrames), diukur dari build npm resmi (`three.module.js`
++ `three.core.js`).
 
 ### Tidak ada di 0.147.0 (HyperFrames)
 
@@ -65,25 +63,11 @@ resmi (`three.module.js` + `three.core.js` tiap versi).
 | `renderer.setEffects()` | r182+ | `EffectComposer` + `RenderPass` + `UnrealBloomPass` |
 | `WebGLRenderer` WebGL 2 saja | r163+ (WebGL 1 dibuang) | 0.147 masih punya `WebGL1Renderer`; HyperFrames tetap WebGL 2 |
 
-### Tidak ada di 0.185.0 (RAEA 0.3.1)
-
-| API | Ada di | Ganti |
-|---|---|---|
-| `THREE.GPUTimer` | r188 | ukur CPU `performance.now()`, atau naikkan pin RAEA |
-| addon `lights/SunLight.js` | r188 | `DirectionalLight` + `castShadow` |
-| addon `lighting/LightProbeGridWebGL.js` | r188 | `LightProbe` biasa |
-| addon `lights/RectAreaLightTexturesLib.js` | r185+ | `RectAreaLightUniformsLib` (WebGL) |
-| addon `lighting/ClusteredLighting.js` | r185+ | tidak ada di 0.185.0; pakai beberapa `PointLight`/`SpotLight` |
-| addon `postprocessing/FXAAPass.js` | r178+ | `SMAAPass` (ada di 0.185.0) |
-| addon `loaders/HDRLoader.js` | r180+ | `RGBELoader` (ada di 0.185.0) |
-| addon `tsl/display/GTAONode.js`, `tsl/WebGLNodesHandler.js`, `lines/webgpu/Line2.js` | r185+ | sudah ada di 0.185.0; pakai apa adanya |
-
-### Tidak ada di 0.147.0 DAN 0.185.0 (seksi WebGPU/TSL)
+### Tidak ada di 0.147.0 (seksi WebGPU/TSL)
 
 `three/webgpu`, `three/tsl`, `WebGPURenderer`, `RenderPipeline`,
 `PostProcessing`, `*NodeMaterial`, `RectAreaLightNode`, `GPUTimer`
-(baru r188) — semua ini hanya untuk RAEA (0.185.0 ke atas); di
-HyperFrames 0.147.0 tidak ada sama sekali.
+(baru r188) — di HyperFrames 0.147.0 tidak ada sama sekali.
 
 ### Aturan pakai di HyperFrames 0.147.0 (rangkuman)
 
@@ -107,6 +91,6 @@ HyperFrames 0.147.0 tidak ada sama sekali.
    `DataTexture`, `FogExp2`, `MeshPhysicalMaterial` (clearcoat,
    sheen, transmission, iridescence, anisotropy) ada di 0.147.0.
    `MeshPhysicalMaterial.dispersion` tidak ada di 0.147.0.
-9. Seksi `## WebGPU and TSL` di tiap skill: **rujukan RAEA saja**,
-   jangan diterjemahkan ke HyperFrames.
+9. Seksi `## WebGPU and TSL` di tiap skill sumber: **jangan**
+   diterjemahkan ke HyperFrames.
 10. Contoh CDN dan perintah install di skill sumber tidak diikuti.

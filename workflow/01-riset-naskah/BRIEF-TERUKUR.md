@@ -19,9 +19,14 @@ render, `python3 tools/qc-angka.py <master> 00_plan/brief.json`
 sesudah render. Lihat `docs/PREFLIGHT.md`.
 
 Sebelum render penuh: `python3 tools/cek-versi.py --format format-N
---engine <raea|hyperframes> --brief 00_plan/brief.json`, hasilnya
-masuk `brief.json` pada kunci `cek_versi` dan di manifest. Alat hanya
-melapor; versi tertinggal diputuskan pengguna, pin versi dihormati.
+--brief 00_plan/brief.json`, hasilnya masuk `brief.json` pada kunci
+`cek_versi` dan di manifest. Alat hanya melapor; versi tertinggal
+diputuskan pengguna, pin versi dihormati. Update terjadwal tengah malam
+tetap berlaku.
+
+**Wajib dari gerbang pilot (1 Jan 2027)**: brief wajib mencantumkan
+**daftar transisi dan detail satu-satu** secara eksplisit. Tidak ada
+transisi maupun detail yang boleh disederhanakan saat coding.
 
 ## Templat
 
@@ -94,7 +99,7 @@ bila episode memakai karakter).
 
 - Larangan: tidak ada janji kaya, tidak ada rekomendasi produk,
   tidak ada label beat atau nomor internal di layar.
-- Aset: lingkaran oranye dan grid dibuat sendiri di RAEA, milik sendiri.
+- Aset: lingkaran oranye dan grid dibuat sendiri di HyperFrames (SVG/DOM), milik sendiri.
 - Verifikasi: tepat 900 frame, tepat 1.440.000 sampel, peak maks
   -1 dB, RMS antara -40 dan -10 dB, keyframe lima segmen bersih.
 

@@ -1,12 +1,12 @@
 ---
 name: poster-editorial-kinetik
-description: Skill gaya Format 2 poster-kinetik (jaritangan). Sistem visual dan koreografi poster editorial vertikal 1080x1920 30fps untuk RAEA murni, kanvas putih tulang, jangkar lingkaran oranye, tipografi Anton/Playfair/Plus Jakarta Sans, 4 zona tata letak, 7 transisi mekanis, 5 aksen kata kunci. Cakupan satu gaya: Format 2 saja.
+description: Skill gaya Format 2 poster-kinetik (jaritangan). Sistem visual dan koreografi poster editorial vertikal 1080x1920 30fps untuk HyperFrames + GSAP, kanvas putih tulang, jangkar lingkaran oranye, tipografi Anton/Playfair/Plus Jakarta Sans, 4 zona tata letak, 8 transisi mekanis, 5 aksen kata kunci. Cakupan satu gaya: Format 2 saja.
 ---
 # Poster Editorial Kinetik
 
 **Cakupan: satu gaya, Format 2 `poster-kinetik` kanal jaritangan.** Skill ini tinggal di folder gayanya dan tidak berlaku untuk Format 1 `karakter`, Format 4 `infografis-data`, maupun gaya lain. Aturan mekanis lintas format (angka gerak, rig kamera, kontrak storyboard, SFX) tetap di `skills/_bersama/`; skill ini hanya menambah yang khas gaya.
 
-Sistem desain dan koreografi gerak untuk video vertikal `1080x1920` @ `30fps` di **RAEA murni** (`film`, `mix`, `useFrame`), tanpa GSAP/Remotion/HyperFrames. Mengambil mekanika visual & ritme koreografi dari video referensi `@saungmedia_` (46,37s, 1391 frame @ 30fps) tanpa menyalin aset, teks, atau brand referensi.
+Sistem desain dan koreografi gerak untuk video vertikal `1080x1920` @ `30fps` di **HyperFrames native (DOM/SVG + GSAP timeline ter-seek deterministik lewat `hf-seek`)**. Mengambil mekanika visual & ritme koreografi dari video referensi `@saungmedia_` (46,37s, 1391 frame @ 30fps) tanpa menyalin aset, teks, atau brand referensi.
 
 ---
 
@@ -17,7 +17,7 @@ Sistem desain dan koreografi gerak untuk video vertikal `1080x1920` @ `30fps` di
   - Latar: `#f7f3ea` (kecuali **maksimal 1 beat kontras penuh** menjelang penutup: latar `#111111`–`#1a1a1a` dengan foto/ilustrasi grayscale atmosferik).
   - Tinta: `#141414`.
   - Aksen: `#ff5a00` (tepat 1 elemen oranye dominan per beat).
-- **Font (wajib dimuat via `@fontsource` / file `.woff2` lokal di `fonts: [...]` RAEA, dilarang fallback Arial/Georgia)**:
+- **Font (wajib dimuat via `@font-face` lokal `.woff2` di komposisi HyperFrames, dilarang fallback Arial/Georgia)**:
   - **Kata kunci utama**: `Anton` (tebal, uppercase/tegas, `letter-spacing: -1px..0px`, `line-height: 0.96..1.02`).
   - **Aksen kontras**: `Playfair Display` italic (hanya untuk 1 kata penekanan emosional/kontras, maksimal 2–3 beat per video).
   - **Frasa pengantar & sub-teks**: `Plus Jakarta Sans` (`fontWeight: 500..700`, lega, `letter-spacing: -0.3px..0px`).
@@ -85,7 +85,7 @@ Kelimanya dipakai bergantian; aksen yang sama tidak dipakai lebih dari 2 beat be
 
 **DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis). Setiap perpindahan beat wajib memakai salah satu dari 8 transisi mekanis (`5–12 frame` standar, `20–24 frame` khusus `liquid_wave_flood`). Nilai sah `transition_out.type` di scene spec gaya ini:
 
-| Nama Transisi (nilai `transition_out.type`) | Durasi | Mekanik Eksekusi di RAEA | Kapan Dipakai |
+| Nama Transisi (nilai `transition_out.type`) | Durasi | Mekanik Eksekusi di HyperFrames + GSAP | Kapan Dipakai |
 | :--- | :--- | :--- | :--- |
 | **1. `zoom_portal` (Zoom-Through-Portal)** | `10–12 frame` | Kamera/wrapper beat lama zoom ekstrem (`scale 1.0 -> 6.5`, `easeInCubic`) ke titik fokus rongga huruf (`o`/`0`) atau tengah objek; beat baru sudah berada di dalam portal pada `scale 0.25 -> 1.0` (`easeOutCubic`). | Hook -> Beat 2, atau masuk ke detail contoh |
 | **2. `split_curtain` (Center-Split Curtain)** | `7–10 frame` | Beat lama dirender dalam 2 belahan (`clip-path: inset(0 50% 0 0)` dan `inset(0 0 0 50%)`) yang bergeser berlawanan arah (`translateX(0 -> -560px)` dan `0 -> +560px`, `easeInOutCubic`), menyingkap beat baru di belakangnya. | Pergantian topik utama / kontras antar poin |
@@ -128,6 +128,8 @@ Transisi dan penempatan gaya ini bukan potong-tempel, tapi morph. Aturan mengika
 
 - `composition_zone` bergantian dari 4 nilai; tidak ada 2 beat berurutan sama.
 - `transition_out.type` dari 8 nilai di atas; tidak > 2 kali berturut-turut; `duration_frames` `5–12` (`20–24` untuk `liquid_wave_flood`).
+- `clipPath` pada transisi (`split_curtain`, `ring_iris`, `slash_wipe`, `spill_wipe`, `liquid_wave_flood`) wajib memakai `gsap.fromTo()` dengan bentuk awal & akhir sepadan.
+- Bukti gerak frame demi frame tiap transisi wajib ada; subjek ilustrasi wajib tampil per frame; tidak ada transisi/detail yang boleh disederhanakan.
 - `keyword_accent` dari 5 nilai di atas; tidak > 2 kali berturut-turut.
 - `anchor_element.wujud = "lingkaran"`, tepat 1 elemen oranye dominan per beat.
 - Teks di dalam `x = 86..994`, `y = 260..1536`; ruang negatif `>= 45%`; ruang sekitar teks `>= 80px`.

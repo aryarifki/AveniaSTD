@@ -1,8 +1,8 @@
 # Kontrak Artifact
 
-Kontrak artifact AveniaSTD, dua mesin sebagai panduan: `raea` dan
-`hyperframes` (lihat `docs/ATURAN-TERKUNCI.md`). Mesin render dipilih
-per produksi; pengguna bebas memakai dan mengkustomisasi.
+Kontrak artifact AveniaSTD, satu mesin render: `hyperframes`
+(lihat `docs/ATURAN-TERKUNCI.md`). Mesin komputasi dipilih per produksi;
+pengguna bebas memakai dan mengkustomisasi.
 
 ## Struktur
 
@@ -14,7 +14,7 @@ styles/format-N/artifacts/
     ├── 00_plan/              # RESEARCH.md, SCRIPT.md, TIMELINE.json, scene-spec.json
     ├── 01_audio/             # takes/, VO.wav, WORDS.tsv, mix.wav
     ├── 02_assets/            # gambar/video, STYLE_LOCK
-    ├── 03_chunks/            # chunk render (raea | hyperframes) + json per chunk
+    ├── 03_chunks/            # chunk render (hyperframes) + json per chunk
     ├── 04_qc/                # contact sheet, QC_REPORT.md, hasil preflight
     └── 05_publish/           # master final, thumbnail, metadata, signoff.json
 ```
@@ -38,7 +38,7 @@ styles/format-N/artifacts/
   isi timeline tidak disalin ke manifest.
 - `scene_spec`: `{path, sha256}` menunjuk scene spec yang lulus preflight.
 - `audio`: path VO/mix + sha256 + durasi.
-- `chunks[]`: id, engine (`raea` | `hyperframes`), start/end,
+- `chunks[]`: id, engine (`hyperframes`), start/end,
   expected_frames, path,
   input_hash, output_sha256, status. `tools/gabung.py` membaca urutan
   dari manifest, bukan glob, dan memverifikasi output_sha256 sebelum

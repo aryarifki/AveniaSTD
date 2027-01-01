@@ -202,4 +202,4 @@ lalu berhenti. Tidak ditambah poin baru di tengah.
 Sebagian prinsip pengarahan di skill ini diadaptasi dengan parafrase
 dari skill openmotion-director, proyek OpenMotion
 (github.com/nexu-io/openmotion), lisensi Apache 2.0. Mesin dan alat
-OpenMotion tidak dipakai; implementasi tetap RAEA murni.
+OpenMotion tidak dipakai; implementasi tetap HyperFrames + GSAP.

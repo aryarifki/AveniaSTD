@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Gerbang cek versi sebelum render (keputusan Adryan 31 Des 2026).
+"""Gerbang cek versi sebelum render (keputusan Adryan 31 Des 2026,
+satu mesin HyperFrames 1 Jan 2027).
 
 Melaporkan versi terpasang lawan terbaru. Hanya melapor: tidak pernah
-memperbarui, memasang, atau mengganti pin. Keputusan update milik pengguna.
+memperbarui, memasang, atau mengganti pin. Keputusan update milik pengguna;
+update terjadwal tengah malam tetap berlaku.
 
 Yang diperiksa:
-- mesin render episode itu (raea | hyperframes) lawan rilis terbaru
+- HyperFrames lawan rilis npm terbaru
 - skill yang dipakai episode itu lawan commit terbaru repo
 - Node, ffmpeg, Chromium lawan batas minimum HyperFrames
-- pin versi (tools/setup-raea.sh, tools/setup-hyperframes.sh) dihormati
+- pin versi (tools/setup-hyperframes.sh) dihormati
 
 Pakai:
+  python3 tools/cek-versi.py --format format-2 --brief 00_plan/brief.json
   python3 tools/cek-versi.py --format format-5 --engine hyperframes \
       --brief 00_plan/brief.json [--skill skills/_bersama/storyboard-adegan/SKILL.md ...]
   python3 tools/cek-versi.py ... --json         # keluaran JSON untuk brief/manifest
@@ -19,7 +22,7 @@ Pakai:
 Kode keluar: 0 semua SAMA (tidak ada TERTINGGAL), 1 ada TERTINGGAL,
 2 masukan tidak terbaca.
 """
-import argparse, json, os, re, subprocess, sys, urllib.request
+import argparse, json, re, subprocess, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,19 +97,6 @@ def baca_pin(nama):
     return m.group(2) if m else None
 
 
-def versi_raea():
-    for c in [os.path.expanduser("~/.local/bin/raea"), "raea"]:
-        if c == "raea" or Path(c).exists():
-            try:
-                out = subprocess.run([c, "--version"], capture_output=True, text=True, timeout=15)
-                m = re.search(r"(\d+\.\d+\.\d+)", (out.stdout or "") + (out.stderr or ""))
-                if m:
-                    return m.group(1)
-            except Exception:
-                pass
-    return None
-
-
 def versi_hyperframes():
     try:
         out = subprocess.run(["npx", "--yes", "hyperframes", "--version"],
@@ -155,16 +145,6 @@ def versi_chromium():
     return None
 
 
-def terbaru_raea():
-    d = ambil_json("https://api.github.com/repos/shinyobjectz/raea/releases?per_page=5")
-    if not d:
-        return None
-    for r in d:
-        if not r.get("prerelease") and not r.get("draft"):
-            return r.get("tag_name", "").lstrip("v")
-    return None
-
-
 def terbaru_hyperframes():
     d = ambil_json("https://registry.npmjs.org/hyperframes/latest")
     return d.get("version") if isinstance(d, dict) else None
@@ -191,28 +171,7 @@ def skill_lokal(rel):
         return None
 
 
-def engine_brief(brief_path):
-    """Engine dari brief.json (mesin/engine), None bila tidak ada."""
-    p = Path(brief_path)
-    if not p.is_file():
-        return None
-    try:
-        b = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-    for k in ["engine", "mesin", "renderer_mesin"]:
-        v = b.get(k)
-        if isinstance(v, str) and v.strip():
-            return v.strip().lower()
-    return None
-
-
 def jalankan(args):
-    engine = (args.engine or "").strip().lower()
-    if not engine and args.brief:
-        engine = (engine_brief(args.brief) or "").lower()
-    if engine not in ("raea", "hyperframes"):
-        engine = "hyperframes" if args.format == "format-5" else "raea"
     if args.brief and not Path(args.brief).is_file():
         print(f"GAGAL: brief tidak terbaca: {args.brief}"); return 2
 
@@ -222,19 +181,12 @@ def jalankan(args):
     skill = [s for s in skill if s]
 
     baris = []  # (nama, terpasang, terbaru, status, catatan)
-    pin_raea = baca_pin("raea")
     pin_hf = baca_pin("hyperframes")
 
-    if engine == "raea":
-        t = versi_raea()
-        u = terbaru_raea()
-        cat = f"pin {pin_raea}" if pin_raea else "tanpa pin"
-        baris.append(("raea", t or "tidak terpasang", u or "-", banding(t, u), cat))
-    else:
-        t = versi_hyperframes()
-        u = terbaru_hyperframes()
-        cat = f"pin {pin_hf}" if pin_hf else "tanpa pin"
-        baris.append(("hyperframes", t or "tidak terpasang", u or "-", banding(t, u), cat))
+    t = versi_hyperframes()
+    u = terbaru_hyperframes()
+    cat = f"pin {pin_hf}" if pin_hf else "tanpa pin"
+    baris.append(("hyperframes", t or "tidak terpasang", u or "-", banding(t, u), cat))
 
     for s in skill:
         l = skill_lokal(s)
@@ -251,7 +203,6 @@ def jalankan(args):
         t = fn()
         u = None
         if nama == "node":
-            # ambil rilis LTS stabil, bukan alpha
             d = ambil_json(alamat)
             if isinstance(d, list) and d:
                 lts = [x for x in d if x.get("lts")]
@@ -284,7 +235,6 @@ def jalankan(args):
                          indent=2, ensure_ascii=False))
         return 1 if tertinggal else 0
 
-    # tabel
     w = [max(len(str(r[i])) for r in baris + [("ALAT", "TERPASANG", "TERBARU", "STATUS", "CATATAN")])
          for i in range(5)]
     head = ("ALAT", "TERPASANG", "TERBARU", "STATUS", "CATATAN")
@@ -312,22 +262,19 @@ def self_test():
     assert banding("0.10.84", "0.10.85") == "TERTINGGAL"
     assert banding("0.10.90", "0.10.84") == "SAMA"
     assert banding(None, "0.10.84") == "TIDAK DIKETAHUI"
-    assert baca_pin("raea") == "0.3.1", baca_pin("raea")
     assert baca_pin("hyperframes") == "0.10.84", baca_pin("hyperframes")
-    # pin dihormati: alat hanya melapor, tidak menulis ke file setup
-    for nama in ("raea", "hyperframes"):
-        p = ROOT / "tools" / f"setup-{nama}.sh"
-        sebelum = p.read_text(encoding="utf-8")
-        assert f'VERSION="' in sebelum
-        assert p.read_text(encoding="utf-8") == sebelum
-    print("LULUS self-test: parsing, status, pin raea=0.3.1 hyperframes=0.10.84 dihormati")
+    p = ROOT / "tools" / "setup-hyperframes.sh"
+    sebelum = p.read_text(encoding="utf-8")
+    assert 'VERSION="' in sebelum
+    assert p.read_text(encoding="utf-8") == sebelum
+    print("LULUS self-test: parsing, status, pin hyperframes=0.10.84 dihormati")
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description="Gerbang cek versi sebelum render (hanya melapor)")
-    ap.add_argument("--format", help="format-N, mis. format-5")
-    ap.add_argument("--engine", choices=["raea", "hyperframes"], help="mesin render episode")
+    ap.add_argument("--format", help="format-N, mis. format-2")
+    ap.add_argument("--engine", choices=["hyperframes"], default="hyperframes", help="mesin render episode (hyperframes)")
     ap.add_argument("--brief", help="00_plan/brief.json episode")
     ap.add_argument("--skill", action="append", help="path skill episode (boleh berulang)")
     ap.add_argument("--self-test", action="store_true", help="uji tanpa jaringan")
@@ -335,7 +282,7 @@ def main():
     a = ap.parse_args()
     if a.self_test:
         return self_test()
-    if a.format or a.engine or a.skill:
+    if a.format or a.skill or a.brief:
         return jalankan(a)
     ap.print_help(); return 2
 

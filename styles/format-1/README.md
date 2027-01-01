@@ -17,7 +17,7 @@
 
 ## Ciri gaya (dari brief pilot)
 
-- Karakter baru dari primitif RAEA, bukan maskot/aset lama: badan bulat
+- Karakter baru dari primitif SVG/DOM HyperFrames, bukan maskot/aset lama: badan bulat
   krem/kuning koin, mata besar, pipi, antena berujung bintang kecil,
   lengan/kaki kapsul, syal teal. Konsisten di semua segmen.
 - Latar navy dalam, tanah, koin-koin. Teks aman x 80-1000, y 140-1650.
@@ -29,7 +29,7 @@
 
 ## Aturan terkunci dari pilot
 
-- Karakter wajib baru dari primitif RAEA; maskot/aset kanal lama dilarang.
+- Karakter wajib baru dari primitif SVG/DOM HyperFrames; maskot/aset kanal lama dilarang.
 - Label internal, nomor segmen, nama prinsip, istilah produksi dilarang
   di layar.
 - Janji kaya, rekomendasi produk, sinyal beli/jual dilarang.

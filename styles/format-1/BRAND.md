@@ -15,7 +15,7 @@ berkas ini ikut berubah.
 - **Vonis**: LULUS, Adryan, 30 Desember 2026 23.44 WIB.
 - **Pilot**: "Gaji Masuk, Kok Cepat Habis?", 1080x1920, 30fps, 30 detik,
   tepat 900 frame, tanpa VO.
-- **Janji visual**: karakter baru dari primitif RAEA yang konsisten di
+- **Janji visual**: karakter baru dari primitif SVG/DOM HyperFrames yang konsisten di
   semua segmen — bukan maskot atau aset kanal lama.
 
 ## Palet dan peran
@@ -40,7 +40,7 @@ sini — kalau butuh terkunci, putuskan di README gaya lalu salin.
 
 ## Sistem visual
 
-- Karakter dibangun dari primitif RAEA: badan bulat krem/kuning koin,
+- Karakter dibangun dari primitif SVG/DOM HyperFrames: badan bulat krem/kuning koin,
   mata besar, pipi, antena berujung bintang kecil, lengan/kaki kapsul,
   syal teal.
 - Latar navy dalam, tanah, koin-koin.
@@ -77,7 +77,7 @@ sini — kalau butuh terkunci, putuskan di README gaya lalu salin.
   glow biru milik Format 4.
 - Teknik dunia 3D realistis (Format 5) dilarang di sini.
 - Maskot atau aset kanal lama dilarang; karakter wajib baru dari
-  primitif RAEA.
+  primitif SVG/DOM HyperFrames.
 - Label internal, nomor segmen, nama prinsip, istilah produksi dilarang
   tampil di layar.
 - Janji kaya, rekomendasi produk, sinyal beli/jual dilarang.

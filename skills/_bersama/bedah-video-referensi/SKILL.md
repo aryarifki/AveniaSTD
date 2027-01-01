@@ -1,12 +1,12 @@
 ---
 name: bedah-video-referensi
-description: Metode membedah video referensi menjadi skill gaya, skill gerak, skill narasi, dan scene spec RAEA untuk AveniaSTD. Ukur dulu sebelum menafsir, pisahkan sistem visual, gerak, dan narasi, ambil sistemnya bukan isi dan asetnya. Dipakai saat Adryan mengirim video contoh dan meminta dianalisis atau dijadikan skill/gaya.
+description: Metode membedah video referensi menjadi skill gaya, skill gerak, skill narasi, dan scene spec HyperFrames untuk AveniaSTD. Ukur dulu sebelum menafsir, pisahkan sistem visual, gerak, dan narasi, ambil sistemnya bukan isi dan asetnya. Dipakai saat Adryan mengirim video contoh dan meminta dianalisis atau dijadikan skill/gaya.
 ---
 
 # Bedah Video Referensi
 
 Metode mengubah video contoh menjadi bahan produksi kita sendiri:
-skill gaya yang bisa dipakai ulang dan scene spec RAEA yang bisa
+skill gaya yang bisa dipakai ulang dan scene spec HyperFrames yang bisa
 dirender. Lahir dari praktik membedah dua video @saungmedia pada
 30 Desember 2026, yang menghasilkan skill poster-editorial-kinetik,
 gerak-hemat, dan narasi-panduan-singkat, digabung metode pengukuran
@@ -67,10 +67,10 @@ tanpa narasi tidak dipaksa punya pola narasi.
 
 ## 3. Pilih representasi sebelum membangun
 
-Tentukan dulu tiap bagian akan diwakili bagaimana di RAEA, sebelum
+Tentukan dulu tiap bagian akan diwakili bagaimana di HyperFrames, sebelum
 menulis adegan:
 
-- **Kode native RAEA** untuk semua yang bisa dibawa kode: teks,
+- **Kode native HyperFrames** untuk semua yang bisa dibawa kode: teks,
   bentuk, diagram, grafik, caption, gerak kamera dan lapisan.
   Ini pilihan pertama, mengikuti tangga keputusan bahan di skill
   gerak-hemat.
@@ -96,7 +96,7 @@ dari:
   sebagai aturan yang bisa diperiksa: prinsip, larangan, dan
   pemeriksaan preflight, bukan esai kesan. Salinan global dipasang
   hanya bila Adryan memerintahkan.
-- **Scene spec RAEA** untuk pilot: beat per kalimat, kata kunci,
+- **Scene spec HyperFrames** untuk pilot: beat per kalimat, kata kunci,
   elemen jangkar, gerak dan easing tercatat, onset menempel kata VO,
   mengikuti kontrak artifact dan preflight AveniaSTD.
 - **Laporan bedah** singkat: yang terukur, sistem yang ditemukan,
@@ -131,7 +131,7 @@ Bila bedah diteruskan jadi pilot render:
 - Mengisi bagian yang tidak terbaca dengan karangan; nyatakan
   celahnya dan dampaknya.
 - Memasang alat atau mesin dari ekosistem referensi hanya karena
-  referensinya memakainya. Implementasi AveniaSTD tetap RAEA murni.
+  referensinya memakainya. Implementasi AveniaSTD tetap HyperFrames murni.
 - Generate berbayar tanpa persetujuan Adryan, termasuk untuk
   menambal bagian yang sebenarnya bisa dibawa kode native.
 
@@ -153,4 +153,4 @@ kunci di skill ini diadaptasi dengan parafrase dari skill
 openmotion-recreate dan openmotion-video-to-template, proyek
 OpenMotion (github.com/nexu-io/openmotion), lisensi Apache 2.0.
 Mesin, templat, dan alat OpenMotion tidak dipakai; keluaran bedah
-adalah skill dan scene spec RAEA AveniaSTD.
+adalah skill dan scene spec HyperFrames AveniaSTD.

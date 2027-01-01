@@ -67,3 +67,12 @@ QC-PEAK dan QC-RMS (batas dB dari `verification` brief), dan
 QC-KEYFRAME mengekstrak keyframe tengah tiap segmen untuk audit mata.
 Status dan kode keluar sama seperti preflight. Gerbang ini menambah,
 bukan mengganti, freezedetect dan sweep frame QC pasca-render.
+
+## Gerbang baru dari cacat pilot (1 Jan 2027)
+
+- **Bukti gerak frame demi frame tiap transisi**: setiap jendela transisi wajib disertai strip/keyframe berturutan (bukan hanya screenshot tengah beat) untuk membuktikan transisi benar-benar bergerak mulus.
+- **`clipPath` wajib `fromTo` bentuk awal sepadan**: jumlah titik/fungsi CSS `clip-path` awal dan akhir wajib identik agar GSAP menginterpolasi mulus tanpa lompatan.
+- **Subjek ilustrasi wajib per frame**: subjek utama tidak boleh hilang atau kosong pada frame transisi maupun frame hold.
+- **Tanpa penyederhanaan**: tidak ada transisi maupun detail dari brief yang boleh disederhanakan saat implementasi.
+- **Daftar satu-satu di brief**: `BRIEF.md`/`brief.json` wajib merinci daftar transisi dan detail satu-satu sebelum coding dan render.
+

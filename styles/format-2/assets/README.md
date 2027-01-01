@@ -1,7 +1,7 @@
 # Assets Format 2
 
 Lingkaran oranye, barcode, orbital arcs, dan grid blueprint digambar
-kode RAEA. Font Anton/Playfair/Plus Jakarta dipakai dari
+kode SVG/DOM HyperFrames. Font Anton/Playfair/Plus Jakarta dipakai dari
 `assets/fonts/` (bersama), tidak disalin ke sini.
 
 Kalau nanti format ini butuh aset biner sendiri (mis. foto grayscale

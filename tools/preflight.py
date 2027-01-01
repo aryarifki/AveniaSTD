@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preflight AveniaSTD — gerbang mekanis SEBELUM render RAEA.
+"""Preflight AveniaSTD — gerbang mekanis SEBELUM render HyperFrames.
 
 Daftar periksa docs/PREFLIGHT.md, melawan scene spec JSON dan brief terukur.
 

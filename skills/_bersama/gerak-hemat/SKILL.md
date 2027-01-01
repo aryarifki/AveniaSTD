@@ -1,11 +1,11 @@
 ---
 name: gerak-hemat
-description: Aturan koreografi gerak terukur (frame, detik, easing, stagger, antisipasi, hold) untuk RAEA murni. Mengganti transisi lamban/crossfade menjadi gerak snappy 5-12 frame dengan masa diam (hold) 20-80 frame yang disengaja.
+description: Aturan koreografi gerak terukur (frame, detik, easing, stagger, antisipasi, hold) dan katalog transisi lengkap untuk HyperFrames + GSAP. Mengganti transisi lamban/crossfade menjadi gerak snappy 5-12 frame dengan masa diam (hold) 20-80 frame yang disengaja.
 ---
 
-# Gerak Hemat (Koreografi Terukur RAEA)
+# Gerak Hemat (Koreografi Terukur HyperFrames + GSAP)
 
-Pasangan wajib skill gaya episode itu dan `prinsip-gerakan-kamera`. Implementasi **RAEA murni** (`ramp`, `spring`, `mix`, `useFrame`), tanpa GSAP atau pustaka luar.
+Pasangan wajib skill gaya episode itu dan `prinsip-gerakan-kamera`. Implementasi **HyperFrames native (HTML/DOM/SVG/Canvas/WebGL + GSAP timeline ter-seek deterministik lewat `hf-seek`)**.
 
 Prinsip inti dari bedah video referensi (`@saungmedia_`, 30fps): **gerak yang terasa mahal bukan gerak yang lama atau terus-menerus, melainkan gerak masuk yang sangat singkat dan tegas (`5–12 frame`) diikuti masa diam (*hold*) yang panjang dan bersih (`20–80 frame`)**.
 
@@ -15,14 +15,14 @@ Prinsip inti dari bedah video referensi (`@saungmedia_`, 30fps): **gerak yang te
 
 Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angka di tabel ini mekanis dan lintas gaya; nama/wujud transisi dan jangkar milik skill gaya episode itu:
 
-| Jenis Gerak | Durasi Baku | Easing RAEA | Parameter Terukur |
+| Jenis Gerak | Durasi Baku | Easing GSAP | Parameter Terukur |
 | :--- | :--- | :--- | :--- |
-| **Transisi keluar beat lama** | `5–10 frame` (`0.17–0.33s`) | `easeInOutCubic` / `easeInCubic` | Jauh tempuh translasi `±400..560px` atau skala `1 -> 5..7`; nama/wujud transisinya dari daftar skill gaya episode itu. **Dilarang crossfade > 4 frame** (kecuali gaya yang skill-nya mengizinkan crossfade data, mis. Format 4 `crossfade_lembut` `14–21 frame`). |
-| **Subjek utama masuk** | `7–11 frame` (`0.23–0.37s`) | `easeOutQuint` atau `easeOutBack(1.4)` | `translateY: +70px -> 0` atau `scale: 0.72 -> 1.0` (overshoot maks `1.06`). |
-| **`anchor_element` berubah/pindah** | `6–10 frame` (`0.20–0.33s`) | `easeOutCubic` | Berpindah/berubah ukuran di depan mata; **tidak boleh** memakan waktu `> 12 frame`. Wujud jangkarnya per gaya. |
-| **Frasa pengantar (per kata)** | `4–7 frame` per kata | `easeOutCubic` | Stagger antar kata **`2–3 frame` (`0.07–0.10s`)**, `translateY: +10..24px -> 0`, `opacity: 0 -> 1`, opsional `blur(6px -> 0px)` (`4–5 frame`). **Hanya frasa pengantar & kata kunci**, bukan kalimat penuh mengikuti VO (caption karaoke bakar tetap dilarang). |
-| **Kata kunci utama** | `6–9 frame` (`0.20–0.30s`) | `easeOutBack(1.5)` / Caret Wipe | Muncul tepat pada **onset kata VO** (toleransi `<= 3 frame`), `blur = 0px` saat menetap. |
-| **Stagger kelompok elemen/diagram** | `2–4 frame` (`0.07–0.13s`) antar item | `easeOutBack(1.3)` | Misal 5–9 bilah kipas mekar dalam total `14–18 frame` (`0.47–0.60s`). |
+| **Transisi keluar beat lama** | `5–10 frame` (`0.17–0.33s`) | `power3.inOut` / `power3.in` | Jauh tempuh translasi `±400..560px` atau skala `1 -> 5..7`; nama/wujud transisinya dari katalog bagian 5 atau skill gaya episode itu. **Dilarang crossfade > 4 frame** (kecuali gaya yang skill-nya mengizinkan crossfade data, mis. Format 4 `crossfade_lembut` `14–21 frame`). |
+| **Subjek utama masuk** | `7–11 frame` (`0.23–0.37s`) | `power4.out` atau `back.out(1.4)` | `y: 70 -> 0` atau `scale: 0.72 -> 1.0` (overshoot maks `1.06`). |
+| **`anchor_element` berubah/pindah** | `6–10 frame` (`0.20–0.33s`) | `power2.out` | Berpindah/berubah ukuran di depan mata; **tidak boleh** memakan waktu `> 12 frame`. Wujud jangkarnya per gaya. |
+| **Frasa pengantar (per kata)** | `4–7 frame` per kata | `power2.out` | Stagger antar kata **`2–3 frame` (`0.07–0.10s`)**, `y: 10..24 -> 0`, `opacity: 0 -> 1`, opsional `filter: blur(6px) -> blur(0px)` (`4–5 frame`). **Hanya frasa pengantar & kata kunci**, bukan kalimat penuh mengikuti VO (caption karaoke bakar tetap dilarang). |
+| **Kata kunci utama** | `6–9 frame` (`0.20–0.30s`) | `back.out(1.5)` / Caret Wipe | Muncul tepat pada **onset kata VO** (toleransi `<= 3 frame`), `blur = 0px` saat menetap. |
+| **Stagger kelompok elemen/diagram** | `2–4 frame` (`0.07–0.13s`) antar item | `back.out(1.3)` | Misal 5–9 bilah kipas mekar dalam total `14–18 frame` (`0.47–0.60s`). |
 | **Masa Diam (Hold)** | `20–80 frame` (`0.67–2.67s`) | — (statis/micro-drift) | Setelah gerak selesai, **semua elemen teks & subjek diam** agar terbaca lega. |
 
 ---
@@ -30,10 +30,10 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angk
 ## 2. Empat Prinsip dengan Parameter Eksekusi
 
 ### A. Easing (Dilarang Linear untuk Elemen Utama)
-- **Masuk / Menetap**: `easeOutQuint(t) = 1 - (1 - t)^5` (cepat di awal, mendarat halus tanpa hentakan) atau `easeOutBack` (`overshoot` ringan `4–6%`).
-- **Keluar / Transisi**: `easeInCubic(t) = t^3` (percepatan menuju titik potong).
-- **Antar-posisi**: `easeInOutCubic` untuk transisi geser/curtain dan perpindahan `anchor_element`.
-- **Pengecualian linear**: Hanya untuk `micro-drift` kamera lambat pada beat penuh-gambar (`scale 1.0 -> 1.06` sepanjang beat) atau perbandingan edukatif yang memang mendemonstrasikan gerak linear.
+- **Masuk / Menetap**: `power4.out` (`easeOutQuint`, cepat di awal, mendarat halus tanpa hentakan) atau `back.out(1.4)` (`overshoot` ringan `4–6%`).
+- **Keluar / Transisi**: `power3.in` (`easeInCubic`, percepatan menuju titik potong).
+- **Antar-posisi**: `power3.inOut` (`easeInOutCubic`) untuk transisi geser/curtain dan perpindahan `anchor_element`.
+- **Pengecualian linear**: `ease: "none"` hanya untuk `micro-drift` kamera lambat pada beat penuh-gambar (`scale 1.0 -> 1.06` sepanjang beat) atau perbandingan edukatif yang memang mendemonstrasikan gerak linear.
 
 ### B. Stagger (Gelombang Berurutan, Bukan Serentak)
 - **Kelompok 3–12 elemen** (koin, kapsul, titik, bilah grafik, baris progress): jeda antar item **`2–4 frame` (`0.067–0.133s`)**.
@@ -56,7 +56,9 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angk
 - **Potong antar-bab menempel beat audio**: pergantian bab/segmen menempel onset audio (hit musik atau kata pertama), bukan potong di tengah jeda; elemen pembawa (angka/objek) menyeberang di jendela transisi.
 - **Overlap & Carry-Over Lintas Cut**: elemen beat baru mulai masuk `4–6 frame` sebelum beat lama selesai keluar (dilarang layar kosong antar-beat); pertahankan minimal satu elemen struktur (*carry-over anchor*: garis dasar, indikator, atau kartu) melintasi cut.
 - **Adaptasi Kontras HUD (`6–8 frame`)**: bila transisi mengubah terang ↔ gelap latar, HUD tetap (`k = 0.00x`) menginterpolasi warna tintanya selama `6–8 frame`.
-- **Jangkar VO**: Suara Orus (`gemini-3.8-flash-tts`), `130–133 wpm`, jeda antar kalimat `0,90–0,93 detik`, **beat mengikuti alignment kata sebenarnya** (toleransi kata kunci `<= 3 frame`), **tanpa caption karaoke bakar**.
+- **Jangkar VO**: Suara Orus (`gemini-3.8-flash-tts`), `125–140 wpm` (ideal `130–133 wpm`), jeda antar kalimat **`0,90–0,93 detik`**, **beat mengikuti alignment kata sebenarnya** (toleransi kata kunci `<= 3 frame`), **tanpa caption karaoke bakar**.
+- **Pengucapan QRIS**: tulis **`kris`** pada teks input TTS saat membaca `QRIS`.
+- **Data grafis wajib masuk narasi**: angka/grafik yang tampil di layar wajib disebut dan selaras dengan kalimat VO.
 - **Jeda VO = Jendela Transisi**: Manfaatkan jeda antar kalimat (`0,90–0,93s` = `27–28 frame`) untuk menyelesaikan hold akhir kalimat lama + mengeksekusi transisi cepat `6–10 frame` ke beat baru, sehingga beat baru sudah siap di layar saat kata pertama kalimat berikutnya terucap.
 - **Satu Gerak Utama per Beat**: Saat kata kunci atau diagram utama sedang bergerak masuk, elemen pendukung diam.
 
@@ -64,9 +66,9 @@ Setiap beat wajib memisahkan **Fase Gerak Aktif** dan **Fase Diam (Hold)**. Angk
 
 ## 4. Penghitung & Perubahan Angka (Count-Up, Digit Morph, 7-Segment)
 Semua perubahan angka di layar (count-up, *digit morph*, maupun *7-segment roll*) tunduk pada satu mekanisme resmi ini:
-- **Durasi**: `8–14 frame` (`0.27–0.47s`), `easeOutCubic`, berhenti tepat di nilai final.
+- **Durasi**: `8–14 frame` (`0.27–0.47s`), `power2.out`, berhenti tepat di nilai final.
 - **Mode eksekusi**:
-  - **Count-up**: nilai antar-frame dihitung dari nilai awal → final di brief, tidak boleh mengarang nilai antara di luar rentang itu.
+  - **Count-up**: nilai antar-frame dihitung deterministik dari objek proxy GSAP `{ val: start } -> { val: end }`, tidak boleh mengarang nilai antara di luar rentang itu.
   - **Digit morph**: hanya digit yang berubah nilainya yang bergeser/morph vertikal; digit yang sama tetap diam sebagai jangkar.
   - **7-segment roll**: tiap digit bergulir dengan stagger `1–2 frame` antar digit.
 - **Berhenti tegas**: nilai final ditahan `>= 45 frame`; tidak ada angka yang berubah lagi sesudah berhenti.
@@ -74,31 +76,52 @@ Semua perubahan angka di layar (count-up, *digit morph*, maupun *7-segment roll*
 
 ---
 
-## 5. Katalog Mekanik Objek & Sambungan Lintas Format (Inspirasi `@kokoh_cheng`)
-Mekanik netral format untuk dipakai RAEA sesuai kebutuhan adegan (wujud warna/font/HUD tetap milik skill gaya):
-- **Stroke Perimeter Draw (`12–20 frame`, `easeInOutCubic`)**: garis tepi wadah/kartu tergambar via `pathLength={1}` + `stroke-dashoffset` sebelum isi muncul.
-- **Card Priority Swap (`12 frame`, `easeInOutCubic`)**: kartu prioritas naik `z-index`, `scale 1.0 -> 1.04`, miring `±2deg -> 0deg`, bayangan melebar sesaat; nomor urut bertukar di titik tengah (`frame 6`).
-- **3D Card Flip / ScaleX (`10–14 frame`, `easeInOutCubic`)**: `rotateY(0 -> 180deg)` atau `scaleX(1 -> 0 -> 1)` untuk membalik status sebelum → sesudah.
-- **Receipt / Paper Feed (`14–18 frame`, `easeOutQuint`)**: daftar muncul dari balik celah (`overflow: hidden`) baris demi baris (`stagger 3–4 frame`).
-- **Timeline Scrub Pan (`12–16 frame`, `easeInOutCubic`)**: panggung bergeser horizontal mengikuti garis progres.
-- **Dot-Matrix / Swarm Gather (`16–24 frame`, `easeOutQuint`)**: partikel deterministik (seed tetap, dilarang `Math.random()` tanpa seed) berkumpul ke formasi lalu berhenti total; **wajib tetap menjaga hold ratio `>= 55%`**.
-- **Collapse-to-Dot + Radial Iris (`14–17 frame`) & Stroke-to-Scene Morph (`10–14 frame`)**: elemen/lingkaran lama menyusut ke pusat (`6–7 frame`) lalu iris mengembang (`8–10 frame`), atau garis dasar bertahan membentuk siluet wadah baru.
+## 5. Katalog Transisi Lengkap (HyperFrames + GSAP)
+
+**Aturan wajib `clipPath` di GSAP**: setiap animasi `clipPath` **wajib memakai `gsap.fromTo()`** dengan **bentuk awal dan akhir sepadan** (fungsi CSS sama dan jumlah titik `polygon()` / argumen `inset()` / `circle()` identik) agar interpolasi berjalan mulus tiap frame tanpa lompatan mendadak.
+
+| Nama Transisi | Durasi | Implementasi HyperFrames + GSAP |
+| :--- | :--- | :--- |
+| **`liquid_wave_flood`** (banjir gelombang cairan 2 lapis) | `20–24 frame` | Dua `<svg>` gelombang sinus bertumpuk (lapisan belakang lebih cepat `2–3 frame` dan lebih transparan), digerakkan `y: "110%" -> "-10%"` + geser fase horizontal `x: "0%" -> "-25%"` lewat GSAP timeline. Teks/kata kunci kontras sudah terpasang di dalam wrapper bermasker cairan sehingga tersingkap mulus saat gelombang naik. |
+| **`spill_wipe`** (tumpahan warna dari bawah) | `8–12 frame` | Satu bidang warna aksen bertepi gelombang (`<svg>`/`clip-path: polygon(...)` sepadan) naik dari tepi bawah (`fromTo`) menutup beat lama penuh, lalu menyusut ke atas membuka beat baru. |
+| **`split_curtain`** (tirai belah dua separuh) | `7–10 frame` | Beat lama dirender dalam **dua separuh DOM terpisah** (`left` dengan `clip-path: inset(0% 50% 0% 0%)` dan `right` dengan `clip-path: inset(0% 0% 0% 50%)`). GSAP menggeser keduanya berlawanan arah (`x: 0 -> -560` dan `x: 0 -> +560`, `power3.inOut`) menyingkap beat baru di belakangnya. |
+| **`ring_iris`** (iris bercincin) | `5–8 frame` | Cincin aksen (`border`/`stroke` melingkar) dan masker `clip-path: circle(r% at cx% cy%)` (`fromTo` sepadan dari `circle(8% at 50% 50%)` ke `circle(150% at 50% 50%)`, `power2.out`) membuka beat baru sementara subjek baru `scale: 0.65 -> 1.0` di pusat cincin. |
+| **`slash_wipe`** (tebasan bilah diagonal / paralel) | `6–8 frame` | Satu bilah diagonal (`rotate(-32deg)`) atau dua garis paralel melesat menembus kanvas (`x: "-120%" -> "120%"`) berpasangan `clip-path: polygon(...)` `fromTo` sepadan yang memotong lapisan beat lama dan menyingkap beat baru. |
+| **`zoom_portal`** (zoom menembus portal) | `10–12 frame` | Wrapper beat lama `scale: 1 -> 6.5` (`power3.in`, `transformOrigin` di titik fokus rongga huruf/objek); beat baru sudah berada di dalam portal `scale: 0.25 -> 1.0` (`power2.out`). |
+| **`contrast_cut`** (potong kontras penuh) | `8 frame` | Potong tegas ke latar kontras penuh; HUD tetap (`0.00x`) menginterpolasi warna tinta `6–8 frame`; opsional keluar ke grid blueprint. |
+| **`flash_blur`** (kilat + zoom blur) | `6–8 frame` | Lapisan kilat `opacity: 0 -> 1 -> 0` sambil beat lama `scale: 1.0 -> 1.35` + `filter: blur(0px) -> blur(10px)`; beat baru masuk `scale: 0.9 -> 1.0`. |
 
 ---
 
-## 6. Efek Gerak Ringan (Blur, Glow, Grain, Shadow)
+## 6. Katalog Mekanik Objek & Sambungan Lintas Format
+Mekanik netral format untuk dipakai HyperFrames + GSAP sesuai kebutuhan adegan (wujud warna/font/HUD tetap milik skill gaya):
+- **Stroke Perimeter Draw (`12–20 frame`, `power3.inOut`)**: garis tepi wadah/kartu tergambar via `stroke-dasharray` + `stroke-dashoffset` (dari `totalLength` ke `0`) sebelum isi muncul.
+- **Card Priority Swap (`12 frame`, `power3.inOut`)**: kartu prioritas naik `zIndex`, `scale: 1.0 -> 1.04`, miring `rotation: ±2 -> 0`, bayangan melebar sesaat; nomor urut bertukar di titik tengah (`frame 6`).
+- **3D Card Flip / ScaleX (`10–14 frame`, `power3.inOut`)**: `rotationY: 0 -> 180` (dengan `perspective` dan `backface-visibility: hidden`) atau `scaleX: 1 -> 0 -> 1`.
+- **Receipt / Paper Feed (`14–18 frame`, `power4.out`)**: daftar muncul dari balik celah (`overflow: hidden`) baris demi baris (`stagger 3–4 frame`).
+- **Timeline Scrub Pan (`12–16 frame`, `power3.inOut`)**: panggung bergeser horizontal mengikuti garis progres.
+- **Dot-Matrix / Swarm Gather (`16–24 frame`, `power4.out`)**: partikel deterministik (seed tetap, dilarang `Math.random()` tanpa seed) berkumpul ke formasi lalu berhenti total; **wajib tetap menjaga hold ratio `>= 55%`**.
+- **Collapse-to-Dot + Radial Iris (`14–17 frame`) & Stroke-to-Scene Morph (`10–14 frame`)**: elemen/lingkaran lama menyusut ke pusat (`6–7 frame`) lalu `ring_iris` mengembang (`8–10 frame`), atau garis dasar bertahan membentuk siluet wadah baru.
+
+---
+
+## 7. Efek Gerak Ringan (Blur, Glow, Grain, Shadow)
 Efek visual hanya boleh menempel pada jendela gerak, bukan dekorasi tetap:
-- **Motion blur & Blur-to-Sharp**: motion blur hanya selama transisi `5–12 frame` (skala/geser cepat); *blur-to-sharp* (`blur(6px -> 0px)`) hanya pada jendela masuk frasa pengantar/kata kunci (`4–5 frame`), **tepat `0px` di masa diam**.
+- **Motion blur & Blur-to-Sharp**: motion blur hanya selama transisi `5–12 frame` (skala/geser cepat); *blur-to-sharp* (`blur(6px) -> blur(0px)`) hanya pada jendela masuk frasa pengantar/kata kunci (`4–5 frame`), **tepat `0px` di masa diam**.
 - **Glow / Threshold Spark Burst**: glow hanya di titik potong bab atau kata kunci, maksimal `8–10 frame`; *threshold spark* (`8–16` percikan radial `6–8 frame`) hanya pada frame pelanggaran ambang batas, tidak berdenyut loop.
 - **Grain & Elevation Shadow**: amplitudo grain tetap, tidak berubah antar frame; bayangan melebar hanya saat kartu terangkat (*z-lift*), lalu kembali rapat saat mendarat.
 - **Larangan**: blur di elemen yang sudah menetap; glow berdenyut terus-menerus; gelembung/partikel mengambang (*passive micro-bubbles*) yang masih bergerak di masa hold (wajib dibuang atau dibekukan saat hold).
 
 ---
 
-## 7. Larangan Mutlak
+## 8. Gerbang Pilot & Larangan Mutlak
 
-- **DILARANG** memakai `beatOp` crossfade lambat (`0.3–0.6s`) di tempat yang sama antar-beat.
+- **Bukti gerak frame demi frame tiap transisi**: setiap transisi wajib punya strip/keyframe berurutan selama jendela transisinya, bukan hanya screenshot tengah beat.
+- **`clipPath` wajib `fromTo` bentuk awal sepadan**: dilarang `gsap.to(..., { clipPath: ... })` tanpa state awal eksplisit yang sepadan.
+- **Subjek ilustrasi wajib per frame**: subjek utama wajib tampil di setiap frame yang relevan (tidak menghilang kosong di tengah transisi atau hold).
+- **Tanpa penyederhanaan**: dilarang mengganti transisi katalog atau memangkas detail brief dengan alasan "lebih sederhana".
+- **DILARANG** memakai crossfade lambat (`0.3–0.6s`) di tempat yang sama antar-beat (kecuali gaya yang skill-nya mengizinkan, mis. Format 4 `crossfade_lembut`).
 - **DILARANG** animasi melayang/berdenyut terus-menerus (*idle bobbing/pulsing*, termasuk partikel/gelembung bergerak) pada elemen yang sudah menetap di masa hold.
 - **DILARANG** memakai *blur-to-sharp* untuk kalimat penuh mengikuti VO (caption karaoke bakar tetap dilarang).
 - **DILARANG** stagger lambat (`> 6 frame` per item untuk teks pengantar atau item kecil) yang membuat penonton menunggu.
-- **DILARANG** menambah pustaka gerak luar (GSAP, Framer Motion, Remotion).
+- **DILARANG** `Math.random()` tanpa seed atau timer `Date.now()`/`requestAnimationFrame` bebas yang tidak mengikuti `hf-seek` / timeline paused GSAP.

@@ -14,26 +14,12 @@ Sumber: bedah video referensi 720x1280, 30 fps, 3092 frame,
 103,07 dtk. Yang diambil dari referensi hanya daftar dan urutan
 teknik; teks, aset, dan bentuk penyampaiannya tidak.
 
-## Mesin: HyperFrames (dikunci untuk Format 5)
+## Mesin: HyperFrames (satu mesin AveniaSTD)
 
-**Keputusan Adryan 1 Jan 2027: Format 5 memakai HyperFrames.** Sudah
-diputuskan, bukan panduan pilihan lagi; RAEA tidak dipakai untuk
-Format 5. Format lain tetap bebas: RAEA tetap kompor format lain
-(contoh Format 1, 2, 4), dan dua kompor tetap panduan pilihan untuk
-format berikutnya.
-
-Alasan keputusan — pilot dua mesin, adegan sama:
-
-- RAEA 36,6 dtk, motif bata **hilang**.
-- HyperFrames 34,8 dtk, motif bata **terlihat** (warna lebih pucat).
-
-HyperFrames lebih cepat dan mempertahankan motif. Alasan teknis
-pendukung: teknik dunia 3D realistis ditulis WebGL 2 + GLSL apa
-adanya, sehingga tidak ada terjemahan shader seperti yang dibutuhkan
-RAEA (TSL).
+**Keputusan Adryan 1 Jan 2027: seluruh AveniaSTD memakai satu mesin, HyperFrames** (lihat catatan sejarah di `docs/ATURAN-TERKUNCI.md`).
 
 Teknik ditulis sebagai **Three.js WebGL 2 + GLSL**, sama seperti
-referensi. HyperFrames hanya alat bantu: HTML + `<canvas>`, disapu
+referensi. HyperFrames adalah mesin render HTML + `<canvas>`, disapu
 per frame lewat event `hf-seek`, ditangkap headless Chrome, dijahit
 ffmpeg.
 
@@ -47,30 +33,28 @@ dipakai.** Daftar dan gantinya di `rujukan-threejs/README.md` (seksi
 `texture.encoding`/`renderer.outputEncoding`;
 `<colorspace_fragment>` → `<encodings_fragment>`;
 `renderer.setEffects()` → `EffectComposer`. Seksi
-`## WebGPU and TSL` di rujukan adalah rujukan RAEA, **bukan** jalur
+`## WebGPU and TSL` di rujukan sumber **bukan** jalur
 HyperFrames — jangan diterjemahkan ke sini.
 
 **Mesin render dipilih per produksi**, tidak ada mesin wajib. Contoh
 teruji: InstaBox `muse-vm` (4 vCPU, 8 GiB RAM, 20 GiB `/data`
-persisten) dan VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM);
-jalur CPU SwiftShader tanpa GPU. Render panjang dipecah per chunk.
-Mesin terpilih, renderer, dan angka biaya per frame dicatat di brief
-(`00_plan/brief.json`) dan manifest episode; belum diukur =
-`UNVERIFIED`.
+persisten), VM Antigravity (Ubuntu 24.04, 4 vCPU, 15 GiB RAM), atau
+Colab bila butuh GPU asli; mesin harian memakai jalur CPU SwiftShader
+tanpa GPU. Render panjang dipecah per chunk. Mesin terpilih, renderer,
+dan angka biaya per frame dicatat di brief (`00_plan/brief.json`) dan
+manifest episode; belum diukur = `UNVERIFIED`.
 
 **Gerbang cek versi (wajib sebelum render penuh)**: jalankan
-`python3 tools/cek-versi.py --format format-5 --engine hyperframes
---brief 00_plan/brief.json`. Tabel terpasang/terbaru/status (mesin
-render episode itu, skill episode itu lawan commit terbaru repo, Node,
-ffmpeg, Chromium) dicatat di brief dan manifest. Alat hanya melapor:
-versi tertinggal dilaporkan, keputusan update milik pengguna, tidak
-ada update diam-diam di tengah produksi, pin versi dihormati.
+`python3 tools/cek-versi.py --format format-5 --brief 00_plan/brief.json`.
+Tabel terpasang/terbaru/status (HyperFrames, skill episode itu lawan
+commit terbaru repo, Node, ffmpeg, Chromium) dicatat di brief dan
+manifest. Alat hanya melapor: versi tertinggal dilaporkan, keputusan
+update milik pengguna, tidak ada update diam-diam di tengah produksi,
+pin versi dihormati.
 
 Tanpa GPU, Chromium memakai SwiftShader (software). Angka pilot
 terukur: **180 frame `1080x1920` di HyperFrames InstaBox SwiftShader
-34,8 dtk = 0,19 dtk/frame, berkas 3,2 MB** (`confirmed`). RAEA di VM
-llvmpipe 36,6 dtk, berkas 5,9 MB, motif bata hilang — alasan RAEA
-tidak dipakai Format 5.
+34,8 dtk = 0,19 dtk/frame, berkas 3,2 MB** (`confirmed`).
 
 ## Doktrin
 
@@ -358,15 +342,13 @@ mesin terpilih:
 | Chromium | `--enable-unsafe-swiftshader` wajib, kalau tidak WebGL ditolak |
 
 **Pilot pemilihan mesin (Adryan 1 Jan 2027, `confirmed`)**: 180 frame,
-`1080x1920`, adegan sama di dua mesin.
+`1080x1920`.
 
 | Mesin | Renderer | Waktu | Per frame | Berkas | Motif bata |
 |---|---|---|---|---|---|
 | HyperFrames | InstaBox SwiftShader | 34,8 dtk | 0,19 dtk | 3,2 MB | terlihat (warna lebih pucat) |
-| RAEA | VM llvmpipe | 36,6 dtk | UNVERIFIED | 5,9 MB | hilang |
 
-Hasil: HyperFrames dipilih untuk Format 5. Penyebab motif bata hilang
-di RAEA belum dianalisis (`UNVERIFIED`).
+Hasil: seluruh AveniaSTD kini satu mesin HyperFrames (catatan sejarah di `docs/ATURAN-TERKUNCI.md`).
 
 Biaya bangun sekali-mount (Node 24, aarch64, terukur): 8.000 genteng
 0,2 ms; 50.000 matriks 30,6 ms; noise 512x512 80,4 ms; voronoi
@@ -381,7 +363,7 @@ kalau dihitung per frame di CPU.
 | Tahap | Alat | Keluaran |
 |---|---|---|
 | Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.84 siap |
-| Cek versi | `python3 tools/cek-versi.py --format format-5 --engine hyperframes --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
+| Cek versi | `python3 tools/cek-versi.py --format format-5 --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
 | Bangun | `npx hyperframes@0.10.84 preview` | pratinjau browser |
 | Audit | `npx hyperframes@0.10.84 check` | lolos/gagal + laporan |
 | Render | `npx hyperframes@0.10.84 render -o master.mp4` | klip |
@@ -402,15 +384,13 @@ menit per run), tiap chunk dicatat di `manifest.json` dengan
    teknik tanpa bukti = gagal.
 4. Tidak ada fotoreal palsu: bagian yang masih primitif disebut
    primitif.
-5. Satu mesin render per episode, dicatat di brief dan manifest;
-   tidak dicampur dua mesin tanpa keputusan produksi.
+5. Satu mesin render (HyperFrames), dicatat di brief dan manifest.
 6. Biaya yang belum terukur ditulis `UNVERIFIED`.
 ## Rujukan API
 Delapan skill Three.js (fundamentals, geometry, lighting, materials,
 textures, shaders, postprocessing, performance) dari
 CloudAI-X/threejs-skills (MIT) ada di `rujukan-threejs/` — lapisan
 ketepatan API di bawah skill ini, bukan pengganti aturan gaya.
-Pin versi: HyperFrames 0.10.84 = three 0.147.0; RAEA 0.3.1 = three
-0.185.0; skill sumber target r188. Beda versi dan aturan pakai:
-`rujukan-threejs/README.md`. Seksi WebGPU/TSL di rujukan = rujukan
-RAEA; jalur HyperFrames = WebGL 2 + GLSL.
+Pin versi: HyperFrames 0.10.84 = three 0.147.0; skill sumber target
+r188. Beda versi dan aturan pakai: `rujukan-threejs/README.md`.
+Jalur HyperFrames = WebGL 2 + GLSL (seksi WebGPU/TSL bukan jalur ini).
