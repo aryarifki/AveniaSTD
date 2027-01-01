@@ -12,7 +12,7 @@
   tepat 900 frame, tanpa VO.
 - Skill dipakai: `infografis-data-kinetik`
   (`skills/infografis-data-kinetik/SKILL.md` di folder gaya ini),
-  `gerak-hemat`, `narasi-panduan-singkat`, dan
+  `gerak-hemat`, dan
   `styles/format-1/skills/animasi-karakter-bergerak`
   untuk moving hold/anticipation karakter.
 

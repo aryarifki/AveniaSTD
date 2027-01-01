@@ -2,16 +2,12 @@
 
 ## Skill Bersama Inti (`skills/_bersama/`)
 
-Delapan skill lintas format untuk alur produksi HyperFrames:
+Empat skill lintas format untuk alur produksi HyperFrames:
 
 1. `katalog-transisi/SKILL.md` — katalog bersama delapan transisi (`liquid_wave_flood`, `spill_wipe`, `split_curtain`, `ring_iris`, `slash_wipe`, `zoom_portal`, `contrast_cut`, `flash_blur`), aturan transisi bersih tanpa tumpang tindih, urutan `z-index`, `clipPath` `fromTo`, dan parallax `0.35 / 0.75 / 1.0`.
 2. `gerak-hemat/SKILL.md` — angka waktu baku, easing, stagger, antisipasi, hold, count-up, dan efek gerak ringan.
 3. `prinsip-gerakan-kamera/SKILL.md` — rig kamera aktif dan parallax tiga lapisan `0.35 / 0.75 / 1.0` + HUD tetap `0.00`.
-4. `storyboard-adegan/SKILL.md` — kontrak `scene-spec.json`, daftar transisi & detail satu-satu, serta gerbang QC.
-5. `bedah-video-referensi/SKILL.md` — metode membedah video referensi menjadi sistem visual, gerak, dan narasi.
-6. `narasi-panduan-singkat/SKILL.md` — struktur naskah panduan singkat.
-7. `pencari-perancang-konten/SKILL.md` — perancangan ide dan klaim berjangkar.
-8. `perancang-vo-narasi/SKILL.md` — perancangan VO Orus, jeda `0,90–0,93 detik`, alignment kata, dan pengucapan `QRIS` = `kris`.
+4. `bedah-video-referensi/SKILL.md` — metode membedah video referensi menjadi sistem visual, gerak, dan narasi.
 
 ## Lima Skill Resmi GSAP (`skills/_bersama/gsap-*`)
 

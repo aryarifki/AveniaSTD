@@ -15,7 +15,7 @@ Yang diperiksa:
 Pakai:
   python3 tools/cek-versi.py --format format-2 --brief 00_plan/brief.json
   python3 tools/cek-versi.py --format format-5 --engine hyperframes \
-      --brief 00_plan/brief.json [--skill skills/_bersama/storyboard-adegan/SKILL.md ...]
+      --brief 00_plan/brief.json [--skill skills/_bersama/katalog-transisi/SKILL.md ...]
   python3 tools/cek-versi.py ... --json         # keluaran JSON untuk brief/manifest
   python3 tools/cek-versi.py --self-test        # uji tanpa jaringan
 
@@ -37,7 +37,7 @@ FORMAT_SKILL = {
     "format-4": ["styles/format-4/skills/infografis-data-kinetik/SKILL.md"],
     "format-5": ["styles/format-5/skills/dunia-3d-realistis/SKILL.md"],
 }
-SHARED_SKILL = "skills/_bersama/storyboard-adegan/SKILL.md"
+SHARED_SKILL = "skills/_bersama/katalog-transisi/SKILL.md"
 
 
 def ambil(url, timeout=12):

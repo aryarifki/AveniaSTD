@@ -13,7 +13,7 @@
 - Skill dipakai: `animasi-karakter-bergerak`
   (`skills/animasi-karakter-bergerak/SKILL.md` di folder gaya ini),
   `prinsip-gerakan-kamera`,
-  `gerak-hemat`, `narasi-panduan-singkat`.
+  `gerak-hemat`.
 
 ## Ciri gaya (dari brief pilot)
 

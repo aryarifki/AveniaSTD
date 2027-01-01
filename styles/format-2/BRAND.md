@@ -100,8 +100,7 @@ cincin iris `stroke 6..12`, bola penanda `r 38..65`, geometri aksen).
   `0,85–1,00` detik; beat mengikuti alignment kata sebenarnya,
   toleransi kata kunci `<= 3 frame`.
 - Tanpa caption karaoke/kalimat berjalan bakar.
-- SFX mengikuti kontrak terukur lintas format di
-  `skills/_bersama/storyboard-adegan`.
+- SFX mengikuti kontrak terukur lintas format.
 
 ## Larangan bocor dari format lain
 
@@ -120,10 +119,6 @@ cincin iris `stroke 6..12`, bola penanda `r 38..65`, geometri aksen).
   `styles/format-2/skills/poster-editorial-kinetik/SKILL.md`
 - Skill bersama: `skills/_bersama/gerak-hemat`,
   `skills/_bersama/prinsip-gerakan-kamera`,
-  `skills/_bersama/narasi-panduan-singkat`,
-  `skills/_bersama/storyboard-adegan`,
-  `skills/_bersama/perancang-vo-narasi`,
-  `skills/_bersama/pencari-perancang-konten`,
   `skills/_bersama/bedah-video-referensi` (metode)
 
 ## Pohon keputusan penempatan skill

@@ -12,7 +12,7 @@
   tepat 900 frame, tanpa VO.
 - Skill dipakai: `poster-editorial-kinetik`
   (`skills/poster-editorial-kinetik/SKILL.md` di folder gaya ini),
-  `gerak-hemat`, `narasi-panduan-singkat`.
+  `gerak-hemat`.
 
 ## Ciri gaya (dari brief pilot)
 

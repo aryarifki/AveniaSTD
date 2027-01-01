@@ -88,8 +88,7 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
 
 - VO Jaritangan: Orus (`gemini-3.8-flash-tts`), `125–140` kpm, jeda
   `0,85–1,00` detik.
-- SFX mengikuti kontrak terukur lintas format di
-  `skills/_bersama/storyboard-adegan` (`free-sfx-vol1-riser-metallic.wav`
+- SFX mengikuti kontrak terukur lintas format (`free-sfx-vol1-riser-metallic.wav`
   untuk data naik, `free-sfx-vol1-digital-counting.wav` untuk angka uang).
 - Tanpa caption karaoke bakar.
 
@@ -111,10 +110,6 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
 - Karakter (bila muncul): `styles/format-1/skills/animasi-karakter-bergerak/SKILL.md`
 - Skill bersama: `skills/_bersama/gerak-hemat`,
   `skills/_bersama/prinsip-gerakan-kamera`,
-  `skills/_bersama/narasi-panduan-singkat`,
-  `skills/_bersama/storyboard-adegan`,
-  `skills/_bersama/perancang-vo-narasi`,
-  `skills/_bersama/pencari-perancang-konten`,
   `skills/_bersama/bedah-video-referensi` (metode)
 
 ## Pohon keputusan penempatan skill

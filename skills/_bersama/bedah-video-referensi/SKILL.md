@@ -8,8 +8,8 @@ description: Metode membedah video referensi menjadi skill gaya, skill gerak, sk
 Metode mengubah video contoh menjadi bahan produksi kita sendiri:
 skill gaya yang bisa dipakai ulang dan scene spec HyperFrames yang bisa
 dirender. Lahir dari praktik membedah dua video @saungmedia pada
-30 Desember 2026, yang menghasilkan skill poster-editorial-kinetik,
-gerak-hemat, dan narasi-panduan-singkat, digabung metode pengukuran
+30 Desember 2026, yang menghasilkan skill poster-editorial-kinetik dan
+gerak-hemat, digabung metode pengukuran
 dan pemilihan representasi yang diadaptasi dari OpenMotion.
 
 Aturan pokoknya satu: **sistemnya diambil, isinya tidak.** Palet,

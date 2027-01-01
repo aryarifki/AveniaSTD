@@ -86,11 +86,7 @@ sini — kalau butuh terkunci, putuskan di README gaya lalu salin.
 
 - Skill gaya: `styles/format-1/skills/animasi-karakter-bergerak/SKILL.md`
 - Skill bersama: `skills/_bersama/gerak-hemat`,
-  `skills/_bersama/prinsip-gerakan-kamera`,
-  `skills/_bersama/narasi-panduan-singkat`,
-  `skills/_bersama/storyboard-adegan`,
-  `skills/_bersama/perancang-vo-narasi`,
-  `skills/_bersama/pencari-perancang-konten`
+  `skills/_bersama/prinsip-gerakan-kamera`
 - Metode bedah referensi: `skills/_bersama/bedah-video-referensi`
 
 ## Pohon keputusan penempatan skill

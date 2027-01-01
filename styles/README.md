@@ -41,7 +41,7 @@ Adryan.
   lihat catatan sejarah di `docs/ATURAN-TERKUNCI.md`). Seluruh format
   1 sampai 5 memakai HyperFrames (DOM/SVG/Canvas/WebGL 2 + GSAP).
   Gerbang cek versi sebelum render penuh (`tools/cek-versi.py`) ada di
-  skill `storyboard-adegan` dan skill gaya. Mesin komputasi dipilih per
+  skill gaya. Mesin komputasi dipilih per
   produksi dan dicatat di brief serta manifest episode. Aturan
   terikat hanya isi skill (teknik, angka gerak, gerbang kualitas,
   metode bedah); dokumen di luar skill bersifat panduan.

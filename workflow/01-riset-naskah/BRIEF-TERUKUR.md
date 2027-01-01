@@ -36,7 +36,7 @@ transisi maupun detail yang boleh disederhanakan saat coding.
 - Format: <styles/format-N> · Kanal: <kanal> · Akun: <akun tujuan terbit> ·
   Gaya: <nama gaya format itu>
 - Profil narasi: <profil_narasi kanal di config/<kanal>/channel.yaml;
-  gaya narasi tiap kanal berbeda, skill perancang-vo-narasi>
+  gaya narasi tiap kanal berbeda>
 - Janji hook: <satu kalimat janji yang dibayar seluruh isi>
 - Perubahan penonton: <satu kalimat, penonton berubah dari apa jadi apa>
 
