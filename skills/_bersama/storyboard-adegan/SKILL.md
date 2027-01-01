@@ -102,12 +102,12 @@ SFX mekanis, jadi angkanya berlaku di semua gaya. Berkas lisensi tercatat per be
 
 | Jenis | Pemicu | Durasi | Level relatif | Berkas registri |
 |---|---|---|---|---|
-| **tick** | onset kata kunci, toleransi `<= 2 frame` dari `keyword_time_s` | `1–2 frame` (`0,03–0,07 s`) | `-18..-15 dB` di bawah puncak VO | `iphone-notification.wav` / `mouse-click.wav` |
-| **whoosh** | awal `transition_out`, tumpang tindih transisi | `5–8 frame` (`0,17–0,27 s`) | `-12..-9 dB` di bawah puncak VO | `flash-whoosh.wav` |
-| **pop** | kemunculan objek baru, elemen masuk utama | `2–4 frame` (`0,07–0,13 s`) | `-15..-12 dB` di bawah puncak VO | `button-scrolling.wav` |
-| **naik** | data/angka bergerak naik, penghitung berhenti | mengikuti durasi gerak data | `-14..-11 dB` di bawah puncak VO | `free-sfx-vol1-riser-metallic.wav` / `digital-counting.wav` |
-| **koin** | angka uang muncul | `2–4 frame` | `-16..-13 dB` di bawah puncak VO | `digital-counting.wav` |
-| **klik CTA** | satu ajakan penutup | `2–3 frame` | `-15..-12 dB` di bawah puncak VO | `mouse-click.wav` |
+| **tick** | onset kata kunci, toleransi `<= 2 frame` dari `keyword_time_s` | `1–2 frame` (`0,03–0,07 s`) | `-18..-15 dB` di bawah puncak VO | `free-sfx-vol1-iphone-notification.wav` / `free-sfx-vol1-mouse-click.wav` |
+| **whoosh** | awal `transition_out`, tumpang tindih transisi | `5–8 frame` (`0,17–0,27 s`) | `-12..-9 dB` di bawah puncak VO | `free-sfx-vol1-flash-whoosh.wav` |
+| **pop** | kemunculan objek baru, elemen masuk utama | `2–4 frame` (`0,07–0,13 s`) | `-15..-12 dB` di bawah puncak VO | `free-sfx-vol1-button-scrolling.wav` |
+| **naik** | data/angka bergerak naik, penghitung berhenti | mengikuti durasi gerak data | `-14..-11 dB` di bawah puncak VO | `free-sfx-vol1-riser-metallic.wav` / `free-sfx-vol1-digital-counting.wav` |
+| **koin** | angka uang muncul | `2–4 frame` | `-16..-13 dB` di bawah puncak VO | `free-sfx-vol1-digital-counting.wav` |
+| **klik CTA** | satu ajakan penutup | `2–3 frame` | `-15..-12 dB` di bawah puncak VO | `free-sfx-vol1-mouse-click.wav` |
 
 - **Aturan level**: puncak semua SFX wajib di bawah puncak VO beat itu; SFX tidak boleh menutupi kata. Angka dB di atas relatif terhadap puncak VO, bukan angka mutlak master.
 - **Aturan tempo**: tick menempel onset kata, bukan awal beat; whoosh menutup transisi, bukan membuka beat; pop dan tick pada beat yang sama dilarang menumpuk.

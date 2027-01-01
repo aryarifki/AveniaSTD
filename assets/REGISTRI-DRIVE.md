@@ -19,15 +19,15 @@ Keputusan Adryan 31 Des 2026: aset biner dan master di Google Drive folder BARU 
 | jakarta-800.woff2 | aset bersama | lihat README folder aset | 27348 | 153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79 | AveniaSTD/ | terunggah 2026-12-31 |
 | playfair-700i.woff2 | aset bersama | lihat README folder aset | 23196 | de2f4041e7ef84f418bd0144484e521e8df849aff47762230c981704b9661877 | AveniaSTD/ | terunggah 2026-12-31 |
 | free-sfx-vol1-riser-metallic.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| button-scrolling.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| camera-charging.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| mechanical-keyboard.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| mouse-click.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| latex-glove-stretch.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| flash-whoosh.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| lens-adjustment.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| digital-counting.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
-| iphone-notification.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-button-scrolling.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-camera-charging.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-mechanical-keyboard.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-mouse-click.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-latex-glove-stretch.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-flash-whoosh.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-lens-adjustment.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-digital-counting.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| free-sfx-vol1-iphone-notification.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
 | diskon-bukan-berarti-hemat.mp4 | master siap unggah | milik sendiri | 9197207 | 086acfe7ac5fd89abe737586c505878ec5dbe2343dc895c12759a949fe3c6b6e | AveniaSTD/ | terunggah 2026-12-31 |
 | gaji-naik-gaya-ikut-naik.mp4 | master siap unggah | milik sendiri | 15169149 | c5089a564df36f05207fce83033e4d5c86b879d64a2a29c283c96df4d21e651e | AveniaSTD/ | terunggah 2026-12-31 |
 | langganan-kecil-tagihan-besar.mp4 | master siap unggah | milik sendiri | 12443903 | a0b08f8755decb264db944df33fbdccadea67611c336ca8378beec5bdde17809 | AveniaSTD/ | terunggah 2026-12-31 |

@@ -9,14 +9,14 @@ per beat dicatat di manifest episode.
 — wajib diverifikasi sebelum distribusi/publikasi komersial.
 
 Daftar berkas dan peran utama:
-- `flash-whoosh.wav` — transisi
-- `button-scrolling.wav` — elemen masuk
-- `iphone-notification.wav` — kata kunci / notifikasi
-- `digital-counting.wav` — angka uang / hitung data
-- `mouse-click.wav` — CTA / klik antarmuka
+- `free-sfx-vol1-flash-whoosh.wav` — transisi
+- `free-sfx-vol1-button-scrolling.wav` — elemen masuk
+- `free-sfx-vol1-iphone-notification.wav` — kata kunci / notifikasi
+- `free-sfx-vol1-digital-counting.wav` — angka uang / hitung data
+- `free-sfx-vol1-mouse-click.wav` — CTA / klik antarmuka
 - `free-sfx-vol1-riser-metallic.wav` — data naik / build-up
-- `camera-charging.wav` — pengisian / fokus kamera
-- `mechanical-keyboard.wav` — ketikan / input teks
-- `latex-glove-stretch.wav` — tarikan / tegangan fisik
-- `lens-adjustment.wav` — penyesuaian fokus / bidik lensa
+- `free-sfx-vol1-camera-charging.wav` — pengisian / fokus kamera
+- `free-sfx-vol1-mechanical-keyboard.wav` — ketikan / input teks
+- `free-sfx-vol1-latex-glove-stretch.wav` — tarikan / tegangan fisik
+- `free-sfx-vol1-lens-adjustment.wav` — penyesuaian fokus / bidik lensa
 

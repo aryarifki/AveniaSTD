@@ -90,7 +90,7 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
   `0,85–1,00` detik.
 - SFX mengikuti kontrak terukur lintas format di
   `skills/_bersama/storyboard-adegan` (`free-sfx-vol1-riser-metallic.wav`
-  untuk data naik, `digital-counting.wav` untuk angka uang).
+  untuk data naik, `free-sfx-vol1-digital-counting.wav` untuk angka uang).
 - Tanpa caption karaoke bakar.
 
 ## Larangan bocor dari format lain
