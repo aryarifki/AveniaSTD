@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Contoh Transisi Bersih Format 4 — Jaritangan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #06101F;
+      font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #F1F5F9;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0D2142 0%, #0A1834 38%, #0A1628 70%, #06101F 100%);
+    }
+
+    /* bg_far (z-index: 10) */
+    #bg-far {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .grid-90 {
+      position: absolute;
+      inset: -90px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.10) 1px, transparent 1px);
+      background-size: 90px 90px;
+      will-change: transform;
+    }
+    .glow-radial {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 960px;
+      height: 960px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(13, 33, 66, 0) 68%);
+      will-change: transform, opacity;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(3, 8, 18, 0.72) 100%);
+    }
+
+    /* Lapisan beat (default tersembunyi, dikendalikan timeline GSAP) */
+    .beat {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 15;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity, clip-path;
+      /* Latar solid dongker agar tidak tembus ke beat di bawah saat wipe/iris */
+      background: linear-gradient(160deg, #0D2142 0%, #0A1834 38%, #0A1628 70%, #06101F 100%);
+    }
+    .beat::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.10) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+    .beat-inner {
+      position: relative;
+      z-index: 2;
+      width: 1080px;
+      height: 1920px;
+      padding: 180px 80px 270px 80px; /* safe zone x=80..1000, y=140..1650 */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 44px;
+    }
+
+    /* Kartu data Format 4 */
+    .card {
+      background: #12233F;
+      border: 2px solid rgba(148, 197, 255, 0.24);
+      border-radius: 32px;
+      padding: 52px 48px;
+      box-shadow: 0 28px 64px rgba(2, 8, 20, 0.50);
+    }
+    .card-coral {
+      border-color: rgba(255, 107, 87, 0.45);
+    }
+    .eyebrow {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #93C5FD;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .big-num {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #FACC15;
+    }
+    .big-num.coral {
+      color: #FF6B57;
+    }
+    .big-num.xl {
+      font-size: 128px;
+    }
+    .headline {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+    .subtext {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: #CBD5E1;
+      margin-top: 18px;
+    }
+    .source-pill {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(148, 197, 255, 0.30);
+      background: rgba(15, 23, 42, 0.55);
+      font-size: 24px;
+      font-weight: 600;
+      color: #BAE6FD;
+    }
+
+    /* Visual batang sederhana */
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      height: 220px;
+      margin-top: 32px;
+    }
+    .bar {
+      flex: 1;
+      border-radius: 12px 12px 6px 6px;
+      background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%);
+    }
+    .bar.accent {
+      background: linear-gradient(180deg, #FF6B57 0%, #C2410C 100%);
+    }
+
+    /* Split layout */
+    .split-row {
+      display: flex;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .split-col {
+      flex: 1;
+    }
+
+    /* Layer transisi aksen (z-index: 40) */
+    #wipe-bar {
+      position: absolute;
+      top: 0;
+      left: -10px;
+      width: 14px;
+      height: 1920px;
+      z-index: 40;
+      visibility: hidden;
+      opacity: 0;
+      background: linear-gradient(180deg, #38BDF8 0%, #FF6B57 50%, #FACC15 100%);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.85);
+      pointer-events: none;
+    }
+    #iris-ring {
+      position: absolute;
+      left: 540px;
+      top: 960px;
+      width: 900px;
+      height: 900px;
+      margin-left: -450px;
+      margin-top: -450px;
+      border-radius: 50%;
+      border: 14px solid rgba(56, 189, 248, 0.90);
+      box-shadow: 0 0 70px rgba(56, 189, 248, 0.65), inset 0 0 40px rgba(255, 107, 87, 0.35);
+      z-index: 40;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* hud_fixed (z-index: 50) */
+    #hud-fixed {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .watermark {
+      position: absolute;
+      top: 96px;
+      right: 84px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: rgba(241, 245, 249, 0.28);
+    }
+    .hud-source {
+      position: absolute;
+      left: 80px;
+      bottom: 120px;
+      font-size: 24px;
+      font-weight: 500;
+      color: rgba(203, 213, 225, 0.62);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="format4-transisi-bersih" data-width="1080" data-height="1920" data-fps="30" data-duration="8.5">
+    <div id="bg-far">
+      <div class="grid-90" id="bg-grid"></div>
+      <div class="glow-radial" id="bg-glow"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Adegan 1: kartu_atas_teks_bawah -->
+    <section id="beat-1" class="beat">
+      <div class="beat-inner" style="justify-content: flex-start; padding-top: 260px;">
+        <div class="card">
+          <div class="eyebrow">Pengeluaran Harian</div>
+          <div class="big-num">Rp20.000</div>
+          <div class="bars">
+            <div class="bar" style="height: 36%;"></div>
+            <div class="bar" style="height: 48%;"></div>
+            <div class="bar" style="height: 42%;"></div>
+            <div class="bar" style="height: 55%;"></div>
+            <div class="bar accent" style="height: 68%;"></div>
+          </div>
+          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+        </div>
+        <div>
+          <div class="headline">Jajan kecil terasa ringan tiap hari</div>
+          <div class="subtext">Namun angkanya terus berjalan diam-diam.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adegan 2: teks_atas_kartu_bawah -->
+    <section id="beat-2" class="beat">
+      <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 320px;">
+        <div>
+          <div class="headline">Dalam sebulan langsung terasa besar</div>
+          <div class="subtext">Hitungannya 20 hari kerja tanpa jeda.</div>
+        </div>
+        <div class="card card-coral">
+          <div class="eyebrow">Akumulasi 20 Hari</div>
+          <div class="big-num coral">Rp400.000</div>
+          <div class="bars">
+            <div class="bar" style="height: 30%;"></div>
+            <div class="bar" style="height: 46%;"></div>
+            <div class="bar" style="height: 62%;"></div>
+            <div class="bar" style="height: 78%;"></div>
+            <div class="bar accent" style="height: 94%;"></div>
+          </div>
+          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adegan 3: angka_tengah -->
+    <section id="beat-3" class="beat">
+      <div class="beat-inner" style="align-items: center; text-align: center;">
+        <div class="card" style="width: 100%; padding: 80px 56px;">
+          <div class="eyebrow">Terkumpul 12 Bulan</div>
+          <div class="big-num xl">Rp4.800.000</div>
+          <div class="subtext" style="margin-top: 28px;">Dua puluh ribu per hari menjadi dana darurat utuh.</div>
+          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adegan 4: split_data_teks -->
+    <section id="beat-4" class="beat">
+      <div class="beat-inner">
+        <div class="split-row">
+          <div class="split-col card card-coral" style="display: flex; flex-direction: column; justify-content: center;">
+            <div class="eyebrow">Target 2 Tahun</div>
+            <div class="big-num coral" style="font-size: 76px;">Rp9.600.000</div>
+            <span class="source-pill" style="font-size: 20px; padding: 10px 18px;">Contoh ilustrasi</span>
+          </div>
+          <div class="split-col" style="display: flex; flex-direction: column; justify-content: center; padding-left: 12px;">
+            <div class="headline" style="font-size: 54px;">Disiplin kecil memberi bantalan nyata</div>
+            <div class="subtext" style="font-size: 32px;">Mulai dari angka yang paling mudah dijaga hari ini.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer aksen transisi -->
+    <div id="wipe-bar"></div>
+    <div id="iris-ring"></div>
+
+    <!-- HUD tetap -->
+    <div id="hud-fixed">
+      <div class="watermark">JARITANGAN</div>
+      <div class="hud-source">Contoh ilustrasi, bukan data survei</div>
+    </div>
+  </div>
+
+  <script src="./gsap.min.js"></script>
+  <script type="module">
+    import { initBeats, geserKartu, gridWipe, glowIris } from "./transisi-bersih.js";
+
+    const FPS = 30;
+    const f = (frames) => frames / FPS;
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Inisialisasi semua beat agar hanya beat-1 yang tampil di frame 0
+    initBeats(tl, ["#beat-1", "#beat-2", "#beat-3", "#beat-4"], 0);
+
+    // Subtle parallax bg_far drift sepanjang video (8.5 detik = 255 frame)
+    tl.fromTo("#bg-grid", { x: 0, y: 0 }, { x: -45, y: -45, duration: f(255), ease: "none" }, 0);
+    tl.fromTo("#bg-glow", { scale: 0.96, opacity: 0.72 }, { scale: 1.06, opacity: 0.95, duration: f(127), ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+    // Transisi 1 (frame 50..68, 18f): geser_kartu (sekuensial bersih, nol overlap)
+    geserKartu(tl, "#beat-1", "#beat-2", f(50), f(18), 1120);
+
+    // Transisi 2 (frame 118..134, 16f): grid_wipe (clip-path inset fromTo + garis sapuan)
+    gridWipe(tl, "#beat-2", "#beat-3", "#wipe-bar", f(118), f(16));
+
+    // Transisi 3 (frame 184..200, 16f): glow_iris (clip-path circle fromTo + cincin glow)
+    glowIris(tl, "#beat-3", "#beat-4", "#iris-ring", f(184), f(16), "50% 50%");
+
+    // Hold akhir >= 45 frame (frame 200..255 = 55 frame)
+    tl.set("#beat-4", { autoAlpha: 1 }, f(255));
+
+    // Kontrak seek deterministik HyperFrames (kunci wajib = data-composition-id)
+    window.__timelines = { "format4-transisi-bersih": tl };
+    window.seekTo = (t) => {
+      tl.time(Math.max(0, Math.min(t, f(255))));
+    };
+    window.addEventListener("hf-seek", (ev) => {
+      const t = ev?.detail?.time ?? ev?.detail?.t ?? 0;
+      window.seekTo(t);
+    });
+    window.seekTo(0);
+  </script>
+</body>
+</html>

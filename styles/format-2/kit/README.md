@@ -1,8 +1,5 @@
 # Kit Format 2
 
-Primitif adegan khusus format ini. Folder `kit/` akar sudah dihapus
-pada perapihan 31 Des 2026; primitif yang terbukti dipakai lebih
-dari satu format nanti dibuat folder bersama baru sesudah keputusan
-Adryan, bukan ditempel ke folder format lain.
+Primitif adegan khusus format ini.
 
-Kosong sampai ada kebutuhan berulang yang terbukti dari episode.
+- [`transisi-bersih.js`](./transisi-bersih.js) — helper transisi HyperFrames + GSAP bersih untuk Format 2 (`initBeats`, `splitCurtain`, `ringIris`, `slashWipe`, `spillWipe`, `flashBlur`, `contrastCut`): urutan `z-index` tegas (`bg_far: 10`, beat belakang `20`, beat masker `30`, lapisan penutup `40`, `hud_fixed: 50`), `clipPath` `fromTo` sepadan, dan penutupan beat lama `autoAlpha: 0, visibility: "hidden"`.

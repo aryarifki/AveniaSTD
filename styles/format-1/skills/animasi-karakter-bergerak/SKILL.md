@@ -123,9 +123,9 @@ frame yang lupa digerakkan.
 
 ## Adaptasi transisi & properti Format 1 (mekanik dari `gerak-hemat`)
 
-- **Iris panggung navy & *carry-over horizon***: lingkaran sorot atau tanah navy menyusut lalu iris navy dalam mengembang (`14–17 frame`), atau garis tanah navy bertahan melintasi cut membentuk panggung baru.
-- **Properti *swap* / *flip* berpasangan reaksi**: saat properti (dompet/slip) bertukar posisi (`Card Priority Swap 12f`) atau membalik status (`ScaleX/3D Flip 10–14f`), karakter memberi *secondary action* (`2–4 frame` tertunda) dan *exaggeration* (`1.3–1.8x`).
-- **Swarm koin & *threshold spark***: koin-koin primitif navy/krem berkumpul atau mengalir (`16–24 frame`, seed deterministik) lalu berhenti total saat hold; percikan radial krem koin (`6–8 frame`) hanya muncul saat melewati ambang batas, tanpa gelembung/partikel bergerak di masa hold.
+- **Iris panggung navy & *carry-over horizon***: lingkaran sorot atau tanah navy menyusut lalu iris navy dalam mengembang (`14–17 frame`), atau garis tanah navy bertahan sebagai lapisan terpisah melintasi cut membentuk panggung baru. Saat iris menutup/selesai membuka, beat lama **wajib** di-`set` ke `autoAlpha: 0, visibility: "hidden"` (tidak ada sisa karakter/properti beat lama di frame beat baru).
+- **Properti *swap* / *flip* berpasangan reaksi**: saat properti (dompet/slip) bertukar posisi (`Card Priority Swap 12f`) atau membalik status (`ScaleX/3D Flip 10–14f`), karakter memberi *secondary action* (`2–4 frame` tertunda) dan *exaggeration* (`1.3–1.8x`); kartu/properti yang tertutup di balik flip memakai `backface-visibility: hidden` dan `z-index` eksplisit.
+- **Swarm koin & *threshold spark***: koin-koin primitif navy/krem berkumpul atau mengalir (`16–24 frame`, seed deterministik) lalu berhenti total saat hold; percikan radial krem koin (`6–8 frame`) hanya muncul saat melewati ambang batas, lalu di-`set` `autoAlpha: 0` tanpa gelembung/partikel bergerak di masa hold.
 
 ## Larangan
 

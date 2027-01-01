@@ -50,6 +50,18 @@ Tiga modul web scroll/komponen **tidak dipasang** karena bukan wilayah video fra
 7. **Pola `Flip` untuk Perpindahan/Swap Posisi**
    - Gunakan `Flip` (atau pola capture-state → reparent/ubah layout → animasikan delta transform `fromTo`) untuk *card priority swap* dan morph jangkar antar zona secara deterministik dalam timeline paused yang ter-seek `hf-seek`.
 
+8. **Aturan Transisi Bersih (Tanpa Tumpang Tindih Tidak Terkendali)**
+   - **Satu transisi selesai sebelum beat berikutnya masuk**: setiap tween beat lama (`exit`/keluar) wajib selesai dan tertutup/tersembunyi penuh sebelum animasi masuk beat baru dimulai, **kecuali** overlap yang dirancang eksplisit di katalog transisi dengan durasi dan lapisan yang jelas (seperti `crossfade_lembut` khusus Format 4, titik puncak `flash_blur`, atau `ring_iris`/`split_curtain` yang bermasker penuh).
+   - **Inisialisasi & penutupan wajib dengan `autoAlpha` / `visibility`**:
+     - Semua beat selain beat aktif awal wajib diinisialisasi `{ autoAlpha: 0, visibility: "hidden", pointerEvents: "none" }`.
+     - Pada akhir transisi keluar (tepat di batas `out_frame`), beat lama **wajib** di-`set` ke `{ autoAlpha: 0, visibility: "hidden", pointerEvents: "none" }` agar tidak ada sisa teks, bayangan, `border`, atau potongan `clip-path` yang tertinggal di frame beat baru.
+   - **Urutan `z-index` lapisan transisi eksplisit**:
+     - `bg_far` (`z-index: 10`), beat lama (`z-index: 20`), beat baru (`z-index: 30` saat membuka lewat masker `clip-path` atau `z-index: 15` saat berada di belakang `split_curtain`), lapisan penutup transisi seperti `spill_wipe`/`liquid_wave_flood`/`flash_blur` (`z-index: 40`), `hud_fixed` + watermark kecil redup (`z-index: 50`).
+     - Untuk `split_curtain`, beat lama (2 separuh DOM) wajib di atas beat baru (`z-index: 30` vs `20`), lalu keduanya di-`set` `autoAlpha: 0` tepat saat selesai bergeser.
+   - **Tidak ada tween yang melewati batas beat**: gunakan label/posisi absolut (`tStart`, `tTransStart`, `tCut`, `tTransEnd`) di timeline utama GSAP dan `overwrite: "auto"` bila properti target disentuh ulang oleh beat berikutnya.
+   - **`clipPath` selalu direset/ditutup penuh**: bentuk akhir `clipPath` untuk beat baru wajib membuka penuh kanvas (`inset(0% 0% 0% 0%)`, `circle(150% at 50% 50%)`, atau `polygon(...)` penuh), dan `clipPath` untuk beat lama wajib menutup penuh atau beat lama langsung di-`set` `autoAlpha: 0`.
+
+
 ## Update Berkala
 
 - Kelima modul `gsap-*` dicek berkala **setiap tengah malam** bersamaan dengan cek versi HyperFrames (`tools/cek-versi.py`).
