@@ -20,7 +20,7 @@ AveniaSTD/
 ├── config/              # konfigurasi kanal + akun (bukan gaya)
 │   ├── jaritangan/      # channel.yaml + accounts/ (format 1, 2, 4)
 │   └── format3/         # channel.yaml + accounts/
-├── skills/_bersama/     # lima skill lintas format (HyperFrames + GSAP + VO)
+├── skills/_bersama/     # enam skill lintas format (HyperFrames + GSAP + VO + Director)
 ├── tools/               # alat bersama lintas format
 ├── workflow/            # pipa 01-07, satu README per tahap
 ├── docs/                # ATURAN, ARTIFACT, PREFLIGHT
@@ -30,10 +30,10 @@ AveniaSTD/
 └── scenes/              # dihapus: contoh gaya tidak disimpan di repo
 ```
 
-## Lima skill lintas format
+## Enam skill lintas format
 
 `skills/_bersama/`: katalog-transisi, gerak-hemat,
-bedah-video-referensi, prinsip-gerakan-kamera, voice-over.
+bedah-video-referensi, prinsip-gerakan-kamera, voice-over, director.
 
 ## Lima skill resmi GSAP (`skills/_bersama/gsap-*`)
 

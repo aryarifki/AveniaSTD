@@ -101,6 +101,7 @@ dari:
   mengikuti kontrak artifact dan preflight AveniaSTD.
 - **Laporan bedah** singkat: yang terukur, sistem yang ditemukan,
   yang sengaja tidak diambil dan alasannya.
+- **Panen ke katalog Director**: setiap metafora visual dan teknik ilustrasi terukur frame yang ditemukan dari referensi wajib ditambahkan ke `skills/_bersama/director/reference/metafora.md` dan `skills/_bersama/director/reference/teknik-ilustrasi.md` (hanya sistem dan polanya, tanpa video mentah atau aset referensi).
 
 Nama skill menyebut sistemnya, bukan nama kreator referensi.
 Atribusi sumber inspirasi ditulis di dalam skill, bukan jadi merek.
