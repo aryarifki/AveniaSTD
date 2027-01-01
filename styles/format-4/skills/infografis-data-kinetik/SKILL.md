@@ -25,9 +25,16 @@ Background gaya ini **tetap sepanjang video**, bukan pustaka latar yang berganti
 ## 2. Kartu, Palet, Liquid Glass UI (Wajib), dan Tipografi
 
 - **Palet resmi**: `#1A0C12`, `#6D261F`, `#F15A3A`, `#FF9B77`, `#FFE2D2` (maksimal satu elemen coral `#F15A3A` dominan per beat).
+- **Aturan kontras wajib (WCAG: teks kecil `>= 4,5:1`, teks besar `>= 3,0:1`)**:
+  - Teks utama dan nilai memakai **cream (`#FFE2D2`)** di atas obsidian/crimson atau kartu kaca gelap (lapisan obsidian **minimal 70%**, `--f4-glass-surface`: `0.78–0.88`).
+  - Kicker/eyebrow dan label **peach (`#FF9B77`)** hanya di atas obsidian/crimson/kaca gelap; **dilarang** peach di atas coral, peach, atau sheen terang.
+  - **Coral (`#F15A3A`)** hanya untuk **teks besar** (`>= 24px`) di atas obsidian/kaca gelap atau warna border/bar, **dilarang** untuk font kecil.
+  - **Stempel**: teks cream border coral di kaca gelap (`.f4-stamp--dark`), **atau** teks obsidian di isian coral/peach (`.f4-stamp--coral` / `.f4-stamp--peach`).
+  - Glow mesh terang digeser keluar dari zona teks atau blok teks diberi scrim obsidian (`.f4-text-scrim`).
+  - Watermark kanal: **`24px`**, cream **`opacity: 0,72`** (`.f4-watermark`).
 - **Liquid Glass UI (wajib pada setiap grid dan ilustrasi)**:
-  - **Transparency & Blur**: permukaan kaca tembus pandang (`.f4-glass-card`, `.f4-glass-grid`, `.f4-glass-illus`) dengan `backdrop-filter: blur(22px) saturate(145%)` dan tepi tipis `rgba(255,226,210,0.34)`.
-  - **Depth & Light**: inset highlight spekular, bayangan hangat, kilau diagonal tipis, serta orb kaca (`.f4-glass-orb`) dengan kaustik coral.
+  - **Transparency & Blur**: permukaan kaca gelap berlapis obsidian `>= 70%` (`.f4-glass-card`, `.f4-glass-grid`, `.f4-glass-illus`) dengan `backdrop-filter: blur(22px) saturate(145%)` dan tepi tipis `rgba(255,226,210,0.34)`.
+  - **Depth & Light**: inset highlight spekular, bayangan hangat, kilau diagonal tipis (`<= 0,05` di area teks), serta orb kaca (`.f4-glass-orb`) dengan kaustik coral.
   - **Layering & Motion**: plat kaca berlapis (`.f4-glass-plate`), badge nomor bulat (`.f4-glass-badge-num`), batang kaca (`.f4-glass-bar`), dan easing liquid halus.
 - **Tipografi (3 font)**:
   - **Utama**: `Helvetica Neue` (`400/500/600`) untuk headline, subjudul, dan teks badan (*lisensi komersial; gunakan fallback sistem aman bila `.woff2` belum tersedia*).

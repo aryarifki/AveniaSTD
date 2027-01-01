@@ -22,13 +22,42 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
 
 | Warna | Kode | Peran | Larangan |
 |---|---|---|---|
-| Obsidian Base | `#1A0C12` | dasar latar gelap, kedalaman bayangan, kontras pinggir | dilarang jadi warna teks di atas latar gelap |
+| Obsidian Base | `#1A0C12` | dasar latar gelap, kedalaman bayangan, teks di atas isian coral/peach solid | dilarang jadi warna teks di atas latar gelap |
 | Burnt Crimson | `#6D261F` | midtone mesh latar & bayangan hangat kaca | dilarang jadi warna teks badan utama |
-| Signal Coral | `#F15A3A` | aksen utama, highlight data, batas kartu penting | maksimal satu elemen coral dominan per beat |
-| Warm Peach | `#FF9B77` | gradien cahaya, label eyebrow, aksen sekunder | bukan latar penuh tanpa kedalaman gelap |
-| Cream Highlight | `#FFE2D2` | teks utama kontras tinggi & pantulan spekular kaca | dilarang jadi latar blok solid terang penuh |
+| Signal Coral | `#F15A3A` | **hanya teks besar** (`>= 24px` / `>= 18.66px bold`) di atas obsidian, border, bar, dan isian stempel (teks obsidian) | **dilarang untuk font kecil**; maksimal satu elemen coral dominan per beat |
+| Warm Peach | `#FF9B77` | gradien cahaya, kicker/eyebrow dan label **hanya di atas obsidian/crimson** | **dilarang** di atas coral, peach, atau sheen terang; bukan latar penuh tanpa kedalaman gelap |
+| Cream Highlight | `#FFE2D2` | teks utama dan nilai kontras tinggi di atas obsidian/crimson & pantulan spekular tepi kaca | dilarang jadi latar blok solid terang penuh |
 
-- **Latar resmi**: `.f4-bg-mesh` (radial glow hangat `#1A0C12 → #6D261F → #F15A3A → #FF9B77`), tetap sepanjang video, ditambah grid `90px` halus beraksen liquid glass (`.f4-bg-grid`) dan vignette hangat (`.f4-bg-vignette`).
+- **Latar resmi**: `.f4-bg-mesh` (radial glow hangat `#1A0C12 → #6D261F → #F15A3A → #FF9B77`), tetap sepanjang video, ditambah grid `90px` halus beraksen liquid glass (`.f4-bg-grid`) dan vignette hangat (`.f4-bg-vignette`). **Glow mesh terang wajib digeser ke tepi/sudut di luar zona teks utama** (`x = 80..1000, y = 140..1650`), atau blok teks di atas mesh wajib diberi scrim obsidian (`.f4-text-scrim`).
+
+### Kontras Font Wajib Format 4 (WCAG 2.1)
+
+Ambang baca: **teks kecil `>= 4,5:1`**, **teks besar (`>= 24px` normal atau `>= 18,66px` bold) `>= 3,0:1`**.
+
+Aturan mengikat:
+1. **Teks utama & nilai**: wajib cream (`#FFE2D2`) di atas obsidian (`#1A0C12`) atau crimson (`#6D261F`). Kartu liquid glass wajib digelapkan lapisan obsidian **minimal 70%** (`--f4-glass-surface`: dasar `rgba(26,12,18,0.78–0.86)`).
+2. **Kicker & label peach (`#FF9B77`)**: **hanya** di atas obsidian/crimson atau kartu kaca gelap (`>= 70%` obsidian); **dilarang** peach di atas coral, peach, atau sheen terang.
+3. **Coral (`#F15A3A`)**: **hanya teks besar** di atas obsidian/kaca gelap atau warna border/bar; **dilarang** untuk font kecil.
+4. **Stempel**: pilih salah satu — teks **cream** dengan **border coral** di **kaca gelap** (`.f4-stamp--dark`), **atau** teks **obsidian** di atas **isian coral/peach solid** (`.f4-stamp--coral` / `.f4-stamp--peach`).
+5. **Glow mesh & scrim**: glow terang dijauhkan dari zona teks atau diberi `.f4-text-scrim` (`rgba(26,12,18,0.76)`).
+6. **Watermark**: ukuran **`24px`**, warna cream (`#FFE2D2`) dengan **opacity `0,72`**.
+
+| Kombinasi Resmi (Teks / Latar) | Rasio | Ambang | Status |
+|---|---|---|---|
+| Cream `#FFE2D2` / Obsidian `#1A0C12` | `15,44:1` | `4,5:1` | LOLOS |
+| Cream `#FFE2D2` / Crimson `#6D261F` | `8,76:1` | `4,5:1` | LOLOS |
+| Cream `#FFE2D2` / Kaca gelap 78% (di atas Crimson) | `12,34:1` | `4,5:1` | LOLOS |
+| Cream `#FFE2D2` / Kaca gelap 78% (terburuk di atas Peach) | `8,58:1` | `4,5:1` | LOLOS |
+| Peach `#FF9B77` / Obsidian `#1A0C12` | `9,23:1` | `4,5:1` | LOLOS |
+| Peach `#FF9B77` / Crimson `#6D261F` | `5,24:1` | `4,5:1` | LOLOS |
+| Peach `#FF9B77` / Kaca gelap 78% (terburuk di atas Peach) | `5,13:1` | `4,5:1` | LOLOS |
+| Coral `#F15A3A` (teks besar) / Obsidian `#1A0C12` | `5,67:1` | `3,0:1` | LOLOS |
+| Coral `#F15A3A` (teks besar) / Kaca gelap 78% (di atas Peach) | `3,15:1` | `3,0:1` | LOLOS |
+| Stempel Cream `#FFE2D2` / Kaca gelap 82% border Coral | `9,43–13,70:1` | `4,5:1` | LOLOS |
+| Stempel Obsidian `#1A0C12` / Isian Coral `#F15A3A` | `5,67:1` | `4,5:1` | LOLOS |
+| Stempel Obsidian `#1A0C12` / Isian Peach `#FF9B77` | `9,23:1` | `4,5:1` | LOLOS |
+| Watermark `24px` Cream `opacity 0,72` / Obsidian `#1A0C12` | `8,28:1` | `4,5:1` | LOLOS |
+| ~~Peach / Coral atau Coral / Peach atau Coral / Cream~~ | `1,63–2,72:1` | — | **DILARANG** |
 
 ## Tipografi (3 font)
 
@@ -40,10 +69,10 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
 
 **Aturan wajib**: setiap **grid** dan **ilustrasi/diagram** yang muncul di Format 4 wajib memiliki aksen **liquid glass** (mengikuti 6 prinsip di `format4-brand-sheet.html`):
 
-1. **Transparency** — permukaan berlapis tembus pandang dengan tepi spekular tipis (`rgba(255,226,210,0.34)`).
+1. **Transparency** — permukaan kaca gelap berlapis obsidian **>= 70%** (`rgba(26,12,18,0.78–0.86)`) dengan tepi spekular tipis (`rgba(255,226,210,0.34)`).
 2. **Blur** — pemisahan visual jelas lewat `backdrop-filter: blur(22px) saturate(145%)` (`.f4-glass-card`, `.f4-glass-pill`).
-3. **Depth** — hierarki bidang lewat inset highlight (`inset 0 1.5px 0 rgba(255,226,210,0.48)`) dan bayangan hangat.
-4. **Light** — pantulan sudut, kilau diagonal tipis, dan aksen bola kaca spekular (`.f4-glass-orb`) dengan kaustik coral.
+3. **Depth** — hierarki bidang lewat inset highlight (`inset 0 1.5px 0 rgba(255,226,210,0.42)`) dan bayangan hangat.
+4. **Light** — pantulan sudut dan kilau diagonal tipis (`<= 0,06–0,08` di area teks agar tidak menurunkan kontras), serta aksen bola kaca spekular (`.f4-glass-orb`) dengan kaustik coral.
 5. **Layering** — plat kaca bertumpuk/tumpang tindih (`.f4-glass-plate`), badge nomor bulat (`.f4-glass-badge-num`), dan batang data kaca (`.f4-glass-bar`).
 6. **Motion** — transisi halus natural mengikuti easing liquid (`cubic-bezier(0.22, 1, 0.36, 1)`) atau kurva GSAP bersih.
 
@@ -60,7 +89,7 @@ Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/for
 
 ## HUD dan elemen jangkar
 
-- HUD tetap: label sumber (`.f4-glass-pill`) dan label kanal bila ada, `parallax = 0.0`.
+- HUD tetap: label sumber (`.f4-glass-pill`), watermark kanal **`24px` cream `opacity: 0,72`** (`.f4-watermark`), `parallax = 0.0`.
 - `anchor_element.wujud`: kartu data liquid glass (`.f4-glass-card`) atau glow radial hangat.
 - Tidak memakai barcode atau label tepi vertikal Format 2.
 

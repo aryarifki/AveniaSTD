@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Contoh Katalog Transisi Bersama — Format 4 Jaritangan</title>
+  <title>Bukti Kontras &amp; Transisi Reveal (ring_iris + slash_wipe) — Format 4 Jaritangan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,14 +37,14 @@
       position: absolute;
       inset: -90px;
       will-change: transform;
-      opacity: 0.78;
+      opacity: 0.72;
     }
     .glow-radial {
       position: absolute;
-      left: 42%;
-      top: 52%;
-      width: 1080px;
-      height: 1080px;
+      left: 12%;
+      top: 90%;
+      width: 960px;
+      height: 960px;
       transform: translate(-50%, -50%);
       will-change: transform, opacity;
     }
@@ -56,17 +56,17 @@
       position: absolute;
       top: 210px;
       right: 54px;
-      width: 112px;
-      height: 112px;
-      opacity: 0.78;
+      width: 108px;
+      height: 108px;
+      opacity: 0.68;
     }
     .bg-orb-2 {
       position: absolute;
-      bottom: 240px;
+      bottom: 220px;
       left: 42px;
       width: 78px;
       height: 78px;
-      opacity: 0.7;
+      opacity: 0.62;
     }
 
     /* Lapisan beat (default tersembunyi, dikendalikan timeline GSAP) */
@@ -84,7 +84,7 @@
     .beat-grid-overlay {
       position: absolute;
       inset: 0;
-      opacity: 0.55;
+      opacity: 0.50;
       pointer-events: none;
     }
     .beat-inner {
@@ -92,25 +92,20 @@
       z-index: 2;
       width: 1080px;
       height: 1920px;
-      padding: 180px 80px 270px 80px;
+      padding: 180px 80px 260px 80px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 44px;
     }
 
-    /* Kartu data Liquid Glass Format 4 */
+    /* Kartu data Liquid Glass Format 4 (sudah digelapkan obsidian >= 78% di theme) */
     .card {
       padding: 52px 48px;
       border-radius: 32px;
     }
     .eyebrow {
-      font-family: var(--f4-font-mono);
       font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--f4-peach);
-      text-transform: uppercase;
       margin-bottom: 14px;
     }
     .big-num {
@@ -143,7 +138,7 @@
       font-size: 34px;
       font-weight: 400;
       line-height: 1.4;
-      color: rgba(255, 226, 210, 0.80);
+      color: var(--f4-cream);
       margin-top: 18px;
     }
     .source-pill {
@@ -154,6 +149,12 @@
       font-size: 20px;
       font-weight: 500;
       color: var(--f4-cream);
+    }
+    .stamp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
     }
 
     .bars-wrap {
@@ -170,37 +171,35 @@
     }
     .bar { flex: 1; }
 
-    .split-row { display: flex; gap: 28px; align-items: stretch; }
-    .split-col { flex: 1; }
+    /* Layer transisi katalog bersama (z-index: 40) */
+    /* Cincin ring_iris: ketebalan border KONSTAN karena dianimasikan via width/height, bukan scale() */
+    #iris-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0px;
+      height: 0px;
+      border-radius: 50%;
+      border: 10px solid var(--f4-cream);
+      box-shadow:
+        0 0 36px rgba(241, 90, 58, 0.78),
+        inset 0 0 18px rgba(255, 155, 119, 0.45);
+      z-index: 40;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
 
-    /* Layer transisi katalog bersama (z-index: 40, warna palet baru Format 4) */
-    #spill-layer {
+    /* Bilah slash_wipe: ukuran penuh stage, clip-path polygon dikunci ke tepi reveal beat baru */
+    #slash-blade {
       position: absolute;
       inset: 0;
       z-index: 40;
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, #FF9B77 0%, #F15A3A 40%, #6D261F 76%, #1A0C12 100%);
+      background: linear-gradient(180deg, #FFE2D2 0%, #F15A3A 50%, #FFE2D2 100%);
       will-change: clip-path, opacity;
-    }
-    #iris-ring {
-      position: absolute;
-      left: 540px;
-      top: 960px;
-      width: 900px;
-      height: 900px;
-      margin-left: -450px;
-      margin-top: -450px;
-      border-radius: 50%;
-      border: 14px solid rgba(255, 226, 210, 0.88);
-      box-shadow:
-        0 0 80px rgba(241, 90, 58, 0.72),
-        inset 0 0 46px rgba(255, 155, 119, 0.45);
-      z-index: 40;
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
     }
 
     /* hud_fixed (parallax 0.00x, z-index: 50) */
@@ -214,25 +213,24 @@
       position: absolute;
       top: 96px;
       right: 84px;
-      font-family: var(--f4-font-mono);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      color: rgba(255, 226, 210, 0.34);
     }
     .hud-source {
       position: absolute;
       left: 80px;
-      bottom: 120px;
+      bottom: 112px;
       font-family: var(--f4-font-mono);
       font-size: 22px;
       font-weight: 500;
-      color: rgba(255, 226, 210, 0.62);
+      color: var(--f4-cream);
+      padding: 8px 18px;
+      background: rgba(26, 12, 18, 0.78);
+      border: 1px solid rgba(255, 226, 210, 0.28);
+      border-radius: 999px;
     }
   </style>
 </head>
 <body>
-  <div id="stage" class="f4-bg-mesh" data-composition-id="format4-katalog-bersama" data-width="1080" data-height="1920" data-fps="30" data-duration="8.0">
+  <div id="stage" class="f4-bg-mesh" data-composition-id="format4-katalog-bersama" data-width="1080" data-height="1920" data-fps="30" data-duration="5.5">
     <div id="bg-far">
       <div class="grid-90 f4-bg-grid" id="bg-grid"></div>
       <div class="glow-radial f4-glow-radial" id="bg-glow"></div>
@@ -241,12 +239,12 @@
       <div class="vignette f4-bg-vignette"></div>
     </div>
 
-    <!-- Adegan 1: kartu_atas_teks_bawah -->
+    <!-- Beat 1: kartu_atas_teks_bawah (cream di kaca gelap >= 78% obsidian, stempel resmi) -->
     <section id="beat-1" class="beat f4-bg-mesh">
       <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="justify-content: flex-start; padding-top: 260px;">
         <div class="f4-glass-card card">
-          <div class="eyebrow">Pengeluaran Harian</div>
+          <div class="f4-kicker eyebrow">Pengeluaran Harian</div>
           <div class="big-num"><span class="f4-text-gradient">Rp20.000</span></div>
           <div class="f4-glass-illus bars-wrap">
             <div class="bars">
@@ -257,48 +255,30 @@
               <div class="bar f4-glass-bar f4-glass-bar--accent" style="height: 68%;"></div>
             </div>
           </div>
+          <div class="stamp-row">
+            <span class="f4-stamp f4-stamp--dark" style="font-size: 20px;">Border Coral</span>
+            <span class="f4-stamp f4-stamp--coral" style="font-size: 20px;">Teks Obsidian</span>
+            <span class="f4-stamp f4-stamp--peach" style="font-size: 20px;">Isian Peach</span>
+          </div>
           <span class="f4-glass-pill source-pill">Contoh ilustrasi, bukan data survei</span>
         </div>
-        <div>
+        <div class="f4-text-scrim">
           <div class="headline">Jajan kecil terasa <em>ringan</em> tiap hari</div>
           <div class="subtext">Namun angkanya terus berjalan diam-diam.</div>
         </div>
       </div>
     </section>
 
-    <!-- Adegan 2 (dua separuh DOM untuk split_curtain dari katalog bersama) -->
-    <section id="beat-2-left" class="beat f4-bg-mesh">
+    <!-- Beat 2: dibuka lewat ring_iris (konten langsung visible di dalam clip, border cincin konstan) -->
+    <section id="beat-2" class="beat f4-bg-mesh">
       <div class="beat-grid-overlay f4-bg-grid"></div>
-      <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 320px;">
-        <div>
+      <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 310px;">
+        <div class="f4-text-scrim">
           <div class="headline">Dalam sebulan langsung terasa <em>besar</em></div>
           <div class="subtext">Hitungannya 20 hari kerja tanpa jeda.</div>
         </div>
         <div class="f4-glass-card f4-glass-card--accent card">
-          <div class="eyebrow">Akumulasi 20 Hari</div>
-          <div class="big-num coral">Rp400.000</div>
-          <div class="f4-glass-illus bars-wrap">
-            <div class="bars">
-              <div class="bar f4-glass-bar" style="height: 30%;"></div>
-              <div class="bar f4-glass-bar" style="height: 46%;"></div>
-              <div class="bar f4-glass-bar" style="height: 62%;"></div>
-              <div class="bar f4-glass-bar" style="height: 78%;"></div>
-              <div class="bar f4-glass-bar f4-glass-bar--accent" style="height: 94%;"></div>
-            </div>
-          </div>
-          <span class="f4-glass-pill source-pill">Contoh ilustrasi, bukan data survei</span>
-        </div>
-      </div>
-    </section>
-    <section id="beat-2-right" class="beat f4-bg-mesh">
-      <div class="beat-grid-overlay f4-bg-grid"></div>
-      <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 320px;">
-        <div>
-          <div class="headline">Dalam sebulan langsung terasa <em>besar</em></div>
-          <div class="subtext">Hitungannya 20 hari kerja tanpa jeda.</div>
-        </div>
-        <div class="f4-glass-card f4-glass-card--accent card">
-          <div class="eyebrow">Akumulasi 20 Hari</div>
+          <div class="f4-kicker eyebrow">Akumulasi 20 Hari</div>
           <div class="big-num coral">Rp400.000</div>
           <div class="f4-glass-illus bars-wrap">
             <div class="bars">
@@ -314,79 +294,63 @@
       </div>
     </section>
 
-    <!-- Adegan 3: angka_tengah -->
+    <!-- Beat 3: dibuka lewat slash_wipe (bilah diagonal dikunci tepat di tepi polygon clip) -->
     <section id="beat-3" class="beat f4-bg-mesh">
       <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="align-items: center; text-align: center;">
         <div class="f4-glass-card f4-glass-card--accent card" style="width: 100%; padding: 80px 56px; display: flex; flex-direction: column; align-items: center;">
-          <div class="eyebrow">Terkumpul 12 Bulan</div>
+          <div class="f4-kicker eyebrow">Terkumpul 12 Bulan</div>
           <div class="big-num xl"><span class="f4-text-gradient">Rp4.800.000</span></div>
           <div class="subtext" style="margin-top: 28px;">Dua puluh ribu per hari menjadi dana darurat utuh.</div>
+          <div class="stamp-row" style="justify-content: center;">
+            <span class="f4-stamp f4-stamp--dark" style="font-size: 20px;">Ring Iris + Slash Wipe</span>
+          </div>
           <span class="f4-glass-pill source-pill" style="align-self: center;">Contoh ilustrasi, bukan data survei</span>
         </div>
       </div>
     </section>
 
-    <!-- Adegan 4: split_data_teks -->
-    <section id="beat-4" class="beat f4-bg-mesh">
-      <div class="beat-grid-overlay f4-bg-grid"></div>
-      <div class="beat-inner">
-        <div class="f4-glass-grid split-row" style="grid-template-columns: 1fr 1fr; display: grid;">
-          <div class="split-col f4-glass-card f4-glass-card--accent card" style="display: flex; flex-direction: column; justify-content: center;">
-            <div class="eyebrow">Target 2 Tahun</div>
-            <div class="big-num coral" style="font-size: 64px;">Rp9.600.000</div>
-            <span class="f4-glass-pill source-pill" style="font-size: 18px; padding: 10px 18px;">Contoh ilustrasi</span>
-          </div>
-          <div class="split-col f4-glass-card card" style="display: flex; flex-direction: column; justify-content: center;">
-            <div class="headline" style="font-size: 50px;">Disiplin kecil memberi <em>bantalan</em> nyata</div>
-            <div class="subtext" style="font-size: 30px;">Mulai dari angka yang paling mudah dijaga hari ini.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Layer transisi katalog bersama -->
-    <div id="spill-layer"></div>
     <div id="iris-ring"></div>
+    <div id="slash-blade"></div>
 
     <!-- HUD tetap -->
     <div id="hud-fixed">
-      <div class="watermark">JARITANGAN</div>
+      <div class="watermark f4-watermark">JARITANGAN</div>
       <div class="hud-source">Contoh ilustrasi, bukan data survei</div>
     </div>
   </div>
 
+  <!-- Runtime GSAP disuplai HyperFrames atau salinan lokal gsap.min.js -->
   <script src="./gsap.min.js"></script>
   <script type="module">
-    import { initBeats, spillWipe, splitCurtain, ringIris } from "./transisi-bersih.js";
+    import { initBeats, ringIris, slashWipe } from "./transisi-bersih.js";
 
     const FPS = 30;
     const f = (frames) => frames / FPS;
+    const DURATION_F = 165;
     const tl = gsap.timeline({ paused: true });
 
     // Inisialisasi semua beat agar hanya beat-1 yang tampil di frame 0
-    initBeats(tl, ["#beat-1", "#beat-2-left", "#beat-2-right", "#beat-3", "#beat-4"], 0);
+    initBeats(tl, ["#beat-1", "#beat-2", "#beat-3"], 0);
 
-    // Subtle parallax bg_far drift (0.35x) sepanjang 8.0s = 240 frame
-    tl.fromTo("#bg-grid", { x: 0, y: 0 }, { x: -42, y: -42, duration: f(240), ease: "none" }, 0);
-    tl.fromTo("#bg-glow", { scale: 0.96, opacity: 0.72 }, { scale: 1.06, opacity: 0.95, duration: f(120), ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    // Subtle parallax bg_far drift (0.35x) sepanjang 5.5s = 165 frame
+    tl.fromTo("#bg-grid", { x: 0, y: 0 }, { x: -32, y: -32, duration: f(DURATION_F), ease: "none" }, 0);
+    tl.fromTo("#bg-glow", { scale: 0.96, opacity: 0.70 }, { scale: 1.05, opacity: 0.92, duration: f(82), ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
 
-    // Transisi 1 katalog bersama (frame 50..62, 12f): spill_wipe
-    spillWipe(tl, "#beat-1", ["#beat-2-left", "#beat-2-right"], "#spill-layer", f(50), f(12));
+    // Transisi 1 (frame 45..55, 10f): ring_iris — cincin border konstan, konten beat-2 sudah terlihat di dalam clip
+    ringIris(tl, "#beat-1", "#beat-2", "#iris-ring", f(45), f(10), "50% 50%");
 
-    // Transisi 2 katalog bersama (frame 112..121, 9f): split_curtain dua separuh DOM
-    splitCurtain(tl, "#beat-2-left", "#beat-2-right", "#beat-3", f(112), f(9));
+    // Transisi 2 (frame 100..110, 10f): slash_wipe — bilah diagonal dikunci tepat ke tepi polygon clip
+    slashWipe(tl, "#beat-2", "#beat-3", "#slash-blade", f(100), f(10), { skew: 28, bladeHalfWidth: 1.6 });
 
-    // Transisi 3 katalog bersama (frame 171..179, 8f): ring_iris bercincin
-    ringIris(tl, "#beat-3", "#beat-4", "#iris-ring", f(171), f(8), "50% 50%");
-
-    // Hold akhir >= 45 frame (frame 179..240 = 61 frame)
-    tl.set("#beat-4", { autoAlpha: 1 }, f(240));
+    // Hold akhir >= 45 frame (frame 110..165 = 55 frame)
+    tl.set("#beat-3", { autoAlpha: 1 }, f(DURATION_F));
 
     // Kontrak seek deterministik HyperFrames (kunci wajib = data-composition-id)
     window.__timelines = { "format4-katalog-bersama": tl };
     window.seekTo = (t) => {
-      tl.time(Math.max(0, Math.min(t, f(240))));
+      tl.time(Math.max(0, Math.min(t, f(DURATION_F))));
     };
     window.addEventListener("hf-seek", (ev) => {
       const t = ev?.detail?.time ?? ev?.detail?.t ?? 0;
