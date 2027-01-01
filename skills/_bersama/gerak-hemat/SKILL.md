@@ -76,23 +76,11 @@ Semua perubahan angka di layar (count-up, *digit morph*, maupun *7-segment roll*
 
 ---
 
-## 5. Katalog Transisi Lengkap (HyperFrames + GSAP)
+## 5. Katalog Transisi Bersama (Dipindahkan ke `katalog-transisi`)
 
-**Aturan wajib transisi bersih di GSAP**:
-- Setiap animasi `clipPath` **wajib memakai `gsap.fromTo()`** dengan **bentuk awal dan akhir sepadan** (fungsi CSS sama dan jumlah titik `polygon()` / argumen `inset()` / `circle()` identik) agar interpolasi berjalan mulus tiap frame tanpa lompatan mendadak.
-- **Tutup & bersihkan beat lama**: semua beat selain beat aktif awal wajib dimulai dengan `autoAlpha: 0, visibility: "hidden", pointerEvents: "none"`. Pada akhir jendela transisi, beat lama **wajib** di-`set` ke `{ autoAlpha: 0, visibility: "hidden", pointerEvents: "none" }` agar tidak ada sisa teks, bayangan, atau potongan `clip-path` di frame beat baru.
-- **Urutan `z-index` wajib tegas**: `bg_far: 10`, beat di belakang (`15–20`), beat pembuka masker (`30`), lapisan penutup transisi (`40`), `hud_fixed` + watermark kecil redup (`50`). Tidak ada dua beat tampil bersamaan kecuali overlap yang tertulis eksplisit pada baris transisi di bawah ini.
+Seluruh katalog delapan transisi (`liquid_wave_flood`, `spill_wipe`, `split_curtain`, `ring_iris`, `slash_wipe`, `zoom_portal`, `contrast_cut`, `flash_blur`), aturan transisi bersih tanpa tumpang tindih, urutan `z-index` (`10/20/30/40/50`), aturan `clipPath` `fromTo` (`immediateRender: false`), dan kontrak parallax `0.35 / 0.75 / 1.0` kini berada di satu sumber tunggal: **`skills/_bersama/katalog-transisi/SKILL.md`**.
 
-| Nama Transisi | Durasi | Lapisan & Implementasi HyperFrames + GSAP (Termasuk Cleanup Beat Lama) |
-| :--- | :--- | :--- |
-| **`liquid_wave_flood`** (banjir gelombang cairan 2 lapis) | `20–24 frame` | Dua `<svg>` gelombang sinus bertumpuk di `z-index: 40` (lapisan belakang lebih cepat `2–3 frame` dan lebih transparan), digerakkan `y: "110%" -> "-10%"` + geser fase `x: "0%" -> "-25%"`. Saat gelombang menutup penuh kanvas (`y <= 0%`), `set` beat lama ke `autoAlpha: 0` dan beat baru ke `autoAlpha: 1` (`z-index: 30`) di balik masker cairan. |
-| **`spill_wipe`** (tumpahan warna dari bawah) | `8–12 frame` | Satu bidang warna aksen bertepi gelombang (`z-index: 40`, `clip-path: polygon(...)` `fromTo` sepadan) naik dari tepi bawah menutup penuh beat lama (`frame 0–5`). **Di titik tutup penuh**: `set` beat lama `autoAlpha: 0` dan beat baru `autoAlpha: 1`. Kemudian bidang aksen menyusut ke atas (`frame 6–12`) membuka beat baru bersih, lalu bidang aksen di-`set` `autoAlpha: 0`. |
-| **`split_curtain`** (tirai belah dua separuh) | `7–10 frame` | Beat lama (`z-index: 30`) dirender dalam **dua separuh DOM terpisah** (`left`: `inset(0% 50% 0% 0%)`, `right`: `inset(0% 0% 0% 50%)`); beat baru sudah siap diam di belakang (`z-index: 20`, `autoAlpha: 1`). GSAP menggeser keduanya berlawanan arah (`x: 0 -> -560` dan `0 -> +560`, `power3.inOut`). **Tepat di akhir frame**: `set` kedua separuh beat lama ke `autoAlpha: 0` dan reset `x: 0`. |
-| **`ring_iris`** (iris bercincin) | `5–8 frame` | Beat baru (`z-index: 30`) membuka lewat `clip-path: circle(8% at 50% 50%) -> circle(150% at 50% 50%)` (`fromTo` sepadan, `power2.out`) bersama cincin aksen (`z-index: 40`). Beat lama tetap di `z-index: 20` di luar iris selama `5–8 frame` tersebut (**overlap bermasker eksplisit**). **Tepat di akhir iris**: `set` beat lama `autoAlpha: 0`, cincin `autoAlpha: 0`, beat baru penuh kanvas. |
-| **`slash_wipe`** (tebasan bilah diagonal / paralel) | `6–8 frame` | Bilah diagonal (`z-index: 40`, `rotate(-32deg)`) melesat `x: "-120%" -> "120%"` berpasangan `clip-path: polygon(...)` `fromTo` sepadan yang membuka beat baru (`z-index: 30`) di atas beat lama (`z-index: 20`). **Tepat di akhir tebasan**: `set` beat lama dan bilah ke `autoAlpha: 0`. |
-| **`zoom_portal`** (zoom menembus portal) | `10–12 frame` | Wrapper beat lama (`z-index: 30`) `scale: 1 -> 6.5` (`power3.in`, `transformOrigin` di rongga huruf/objek) dan `autoAlpha: 1 -> 0` di `3 frame` terakhir; beat baru (`z-index: 20`) sudah siap di `scale: 0.25 -> 1.0` (`power2.out`). **Di akhir frame**: beat lama wajib `autoAlpha: 0` dan reset `scale: 1`. |
-| **`contrast_cut`** (potong kontras penuh) | `8 frame` | **Potong tegas tanpa overlap**: `tl.set` pada frame potong mengubah beat lama `autoAlpha: 0` dan beat baru `autoAlpha: 1` secara serentak; HUD tetap (`z-index: 50`, `0.00x`) menginterpolasi warna tinta selama `6–8 frame`; opsional keluar ke grid blueprint. |
-| **`flash_blur`** (kilat + zoom blur) | `6–8 frame` | Lapisan kilat (`z-index: 40`) `opacity: 0 -> 1` pada paruh pertama sementara beat lama `scale: 1.0 -> 1.35` + `filter: blur(0px) -> blur(10px)`. **Tepat di puncak kilat (`opacity: 1`)**: `set` beat lama `autoAlpha: 0` (reset `scale`/`blur`) dan beat baru `autoAlpha: 1`. Paruh kedua: kilat `opacity: 1 -> 0` sementara beat baru `scale: 0.9 -> 1.0`, lalu kilat `autoAlpha: 0`. |
+Rujuk skill tersebut untuk semua format (Format 1, 2, 4, 5). Warna, tipografi, HUD, dan gaya tetap milik skill format masing-masing.
 
 ---
 

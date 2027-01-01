@@ -394,3 +394,7 @@ ketepatan API di bawah skill ini, bukan pengganti aturan gaya.
 Pin versi: HyperFrames 0.10.84 = three 0.147.0; skill sumber target
 r188. Beda versi dan aturan pakai: `rujukan-threejs/README.md`.
 Jalur HyperFrames = WebGL 2 + GLSL (seksi WebGPU/TSL bukan jalur ini).
+
+## Transisi Antar-Adegan (Bila Ada)
+Bila episode Format 5 memakai pergantian beat/adegan atau lapisan HUD 2D, rujuk katalog bersama dan aturan transisi bersih di `skills/_bersama/katalog-transisi/SKILL.md` (tidak ada aturan gaya format lain yang ikut dibawa).
+

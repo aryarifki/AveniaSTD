@@ -37,8 +37,8 @@ Tiga modul web scroll/komponen **tidak dipasang** karena bukan wilayah video fra
      - `subject_fg`: **`1.00x`**
    - Ditambah `hud_fixed` (`0.00x`, termasuk watermark kecil redup). Terapkan via `gsap.utils.mapRange` / `clamp` dan CSS transform (`translate3d`, `scale`, `rotate`).
 
-6. **Katalog Transisi Format (Tanpa Penyederhanaan)**
-   - Gunakan katalog transisi lengkap di `skills/_bersama/gerak-hemat/SKILL.md` dan skill gaya masing-masing format, termasuk:
+6. **Katalog Transisi Bersama (`skills/_bersama/katalog-transisi/SKILL.md`)**
+   - Keputusan Adryan 1 Jan 2027: katalog delapan transisi resmi naik menjadi skill bersama untuk semua format (gaya tiap format tetap terpisah):
      - **`liquid_wave_flood`** (2 lapis gelombang sinus naik dari bawah, `20–24 frame`)
      - **`spill_wipe`** (bidang aksen bertepi gelombang naik menutup lalu menyusut, `8–12 frame`)
      - **`split_curtain`** (dua separuh DOM `inset()` berlawanan arah, `7–10 frame`)

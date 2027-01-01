@@ -81,22 +81,16 @@ Kelimanya dipakai bergantian; aksen yang sama tidak dipakai lebih dari 2 beat be
 
 ---
 
-## 6. Katalog 8 Transisi Elemen-ke-Elemen (5–24 Frame, Tanpa Crossfade)
+## 6. Transisi (Merujuk Katalog Bersama `katalog-transisi`)
 
-**Aturan Transisi Bersih Format 2**: **DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis) atau membiarkan dua beat tampil bersamaan tanpa masker/penutup eksplisit. Semua beat selain beat aktif awal dimulai dengan `autoAlpha: 0, visibility: "hidden"`. Gunakan urutan `z-index` baku (`bg_far: 10`, beat belakang `20`, beat pembuka masker `30`, lapisan penutup transisi `40`, `hud_fixed` `50`). **Tepat di akhir jendela transisi**, beat lama dan lapisan penutup (bilah/kilat/bidang tumpahan) **wajib** di-`set` ke `{ autoAlpha: 0, visibility: "hidden" }` agar tidak ada sisa teks, lingkaran oranye, atau potongan `clip-path` di frame beat baru.
+**Keputusan Adryan 1 Januari 2027**: katalog delapan transisi (`liquid_wave_flood`, `spill_wipe`, `split_curtain`, `ring_iris`, `slash_wipe`, `zoom_portal`, `contrast_cut`, `flash_blur`), aturan transisi bersih tanpa tumpang tindih, urutan `z-index`, aturan `clipPath` `fromTo`, dan kontrak parallax `0.35 / 0.75 / 1.0` kini hidup di **`skills/_bersama/katalog-transisi/SKILL.md`**. Format 2 **tidak lagi menyimpan salinan tabel katalognya sendiri**.
 
-| Nama Transisi (nilai `transition_out.type`) | Durasi | Mekanik Eksekusi di HyperFrames + GSAP | Kapan Dipakai |
-| :--- | :--- | :--- | :--- |
-| **1. `zoom_portal` (Zoom-Through-Portal)** | `10–12 frame` | Kamera/wrapper beat lama (`z-index: 30`) zoom ekstrem (`scale 1.0 -> 6.5`, `easeInCubic`, `autoAlpha: 1 -> 0` di 3 frame terakhir); beat baru (`z-index: 20`) siap di `scale 0.25 -> 1.0` (`easeOutCubic`). Akhir frame: beat lama `autoAlpha: 0`, reset `scale: 1`. | Hook -> Beat 2, atau masuk ke detail contoh |
-| **2. `split_curtain` (Center-Split Curtain)** | `7–10 frame` | Beat lama (`z-index: 30`) dirender dalam 2 belahan (`clip-path: inset(0% 50% 0% 0%)` dan `inset(0% 0% 0% 50%)`) yang bergeser berlawanan arah (`x: 0 -> -560` dan `0 -> +560`, `power3.inOut`), menyingkap beat baru (`z-index: 20`). Akhir frame: kedua belahan `autoAlpha: 0`. | Pergantian topik utama / kontras antar poin |
-| **3. `ring_iris` (Expanding Ring Iris)** | `5–8 frame` | Beat baru (`z-index: 30`) membuka lewat `clip-path: circle(8% at 50% 50%) -> circle(150% at 50% 50%)` (`fromTo` sepadan) + cincin oranye (`z-index: 40`, `border: 10px solid #ff5a00`). Beat lama tetap di `z-index: 20` sampai iris penuh; akhir frame: beat lama & cincin `autoAlpha: 0`. | Transisi antar metafora subjek atau antar angka |
-| **4. `slash_wipe` (Slash / Parallel Line Wipe)** | `6–8 frame` | Batang oranye diagonal (`z-index: 40`, `-32deg`, tebal `28px`) melesat `x: -120% -> 120%` berpasangan `clip-path: polygon(...)` `fromTo` sepadan membuka beat baru (`z-index: 30`) di atas beat lama (`z-index: 20`). Akhir frame: beat lama & bilah `autoAlpha: 0`. | Transisi cepat antar langkah/poin berurutan |
-| **5. `contrast_cut` (Full-Bleed Contrast Cut + Blueprint Out)** | `8 frame` | **Potong tegas tanpa overlap**: `tl.set` pada frame potong mengubah beat lama `autoAlpha: 0` dan beat baru gelap (`#141414`) `autoAlpha: 1`; HUD barcode & label (`z-index: 50`) berinterpolasi `#141414 <-> #f7f3ea` (`6–8 frame`); lalu wipe putih ke blueprint (`90px x 90px`, `rgba(20,20,20,0.10)`). | Puncak emosi sebelum kesimpulan & CTA |
-| **6. `flash_blur` (White Flash + Zoom Blur)** | `6–8 frame` | Lapisan kilat (`z-index: 40`) `opacity 0 -> 1` sambil beat lama zoom `1.0 -> 1.35` + blur. **Di puncak kilat (`opacity: 1`)**: `set` beat lama `autoAlpha: 0` dan beat baru `autoAlpha: 1`. Paruh kedua: kilat `1 -> 0` sambil beat baru `scale 0.9 -> 1.0`, lalu kilat `autoAlpha: 0`. | Potong bab / pergantian topik keras |
-| **7. `spill_wipe` (Color Spill from Bottom)** | `8–12 frame` | Bidang `#ff5a00` (`z-index: 40`, `clip-path: polygon(...)` sepadan) naik dari tepi bawah **menutup penuh beat lama**. Di titik tutup penuh: `set` beat lama `autoAlpha: 0` dan beat baru `autoAlpha: 1`, lalu bidang menyusut ke atas dan di-`set` `autoAlpha: 0`. | Pergantian bab terang ↔ gelap / klimaks angka |
-| **8. `liquid_wave_flood` (2-Layer Liquid Wave Flood)** | `20–24 frame` | Dua gelombang sinus `#ff5a00` (`z-index: 40`, lapisan belakang lebih cepat `2–3 frame` & transparan) naik dari bawah. Saat menutup penuh kanvas (`y <= 0%`), `set` beat lama `autoAlpha: 0` dan beat baru (`z-index: 30`) `autoAlpha: 1` di balik masker cairan. | Klimaks angka / perubahan status besar |
-
-Transisi yang sama tidak dipakai lebih dari 2 kali berturut-turut. Transisi `contrast_cut` adalah satu-satunya beat kontras penuh gaya ini (maksimal 1 per video) dan menutup ke penutup blueprint. Untuk mekanik *Card Priority Swap* (`12 frame` dari `gerak-hemat`) di gaya ini, pil pemenang memakai `tilted_pill` `#ff5a00` agar tetap tepat 1 elemen oranye dominan per beat.
+Aturan **khusus gaya Format 2** saat memakai katalog bersama:
+- Warna cincin (`ring_iris`), bilah (`slash_wipe`), bidang tumpahan (`spill_wipe`), dan gelombang (`liquid_wave_flood`) memakai aksen **`#ff5a00`**; kata kunci `Anton` `#f7f3ea` pada `liquid_wave_flood` terpasang di dalam masker cairan.
+- **DILARANG** memudarkan beat lama dan memunculkan beat baru di tempat yang sama (`opacity 1->0` + `0->1` di posisi statis).
+- Transisi yang sama tidak dipakai lebih dari 2 kali berturut-turut.
+- `contrast_cut` adalah satu-satunya beat kontras penuh gaya ini (maksimal 1 per video, latar `#141414` + interpolasi warna tinta HUD `#141414 <-> #f7f3ea`) dan menutup ke grid blueprint tipis (`90px x 90px`, `rgba(20,20,20,0.10)`) untuk CTA.
+- Untuk mekanik *Card Priority Swap* (`12 frame` dari `gerak-hemat`) di gaya ini, pil pemenang memakai `tilted_pill` `#ff5a00` agar tetap tepat 1 elemen oranye dominan per beat.
 
 ---
 
@@ -120,7 +114,7 @@ Transisi dan penempatan gaya ini bukan potong-tempel, tapi morph. Aturan mengika
 - **TIDAK ADA** font sistem default (`Arial`, `Georgia`); wajib `Anton`, `Playfair Display`, `Plus Jakarta Sans`.
 - **TIDAK ADA** caption karaoke bakar, label internal (`b1`, `segmen`), atau lebih dari 1 elemen oranye dominan per beat.
 - **TIDAK ADA** penyalinan aset, teks, atau brand video referensi.
-- **TIDAK ADA** pemakaian HUD barcode, palet putih tulang, atau 7 transisi di atas pada gaya lain; itu milik Format 2.
+- **TIDAK ADA** pemakaian HUD barcode atau palet putih tulang `#f7f3ea` + `#ff5a00` pada gaya lain; itu milik Format 2. (Katalog 8 transisi kini milik bersama di `skills/_bersama/katalog-transisi/SKILL.md`.)
 
 ---
 
