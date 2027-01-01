@@ -7,7 +7,7 @@ Hasil panen **pola pemakaian SFX** dari bedah 3 video referensi (`DhkzA5HhSZC`, 
 - **Berkas utama tetap tepat 10 berkas `free-sfx-vol1-*.wav`** di `assets/sfx/` (`assets/sfx/README.md`). Jenis baru di bawah ini seluruhnya dipetakan ke 10 berkas tersebut tanpa menambah berkas audio baru.
 - **Peringatan lisensi**: lisensi ke-10 berkas `free-sfx-vol1-*.wav` wajib diverifikasi dan dicatat per berkas di `manifest.json` sebelum distribusi komersial.
 
-> **Catatan keterbatasan ukur:** audio video referensi sudah berupa trek campuran (VO + BGM + SFX). Kolom `Δ vs VO p90` menunjukkan selisih puncak RMS **trek campuran** terhadap persentil ke-90 energi VO aktif (`-12.0 dB` pada `DhkzA5HhSZC`, `-12.5 dB` pada `DhU0FM5hT7C`, `-13.1 dB` pada `DhSpXHShrAn`), **bukan** level stem SFX terisolasi. Untuk produksi AveniaSTD, **semua SFX wajib tetap di bawah puncak VO** (`-18..-9 dB` relatif terhadap puncak VO).
+> **Catatan alur baru (REA Video):** bedah referensi berikutnya memakai **REA Video** (`skills/_bersama/bedah-video-referensi/SKILL.md`) yang memisahkan trek suara (`stems/vocals.wav`), musik (`stems/music.wav`), dan efek (`stems/effects.wav`), dirangkum di `video/sound.md`. Untuk 3 referensi awal di tabel bawah, angka `Δ vs VO p90` berasal dari **trek campuran** terhadap persentil ke-90 energi VO aktif (`-12.0 dB` pada `DhkzA5HhSZC`, `-12.5 dB` pada `DhU0FM5hT7C`, `-13.1 dB` pada `DhSpXHShrAn`), **bukan** level stem SFX terisolasi. Untuk produksi AveniaSTD, **semua SFX wajib tetap di bawah puncak VO** (`-18..-9 dB` relatif terhadap puncak VO).
 
 ---
 

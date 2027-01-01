@@ -1,157 +1,132 @@
 ---
 name: bedah-video-referensi
-description: Metode membedah video referensi menjadi skill gaya, skill gerak, skill narasi, dan scene spec HyperFrames untuk AveniaSTD. Ukur dulu sebelum menafsir, pisahkan sistem visual, gerak, dan narasi, ambil sistemnya bukan isi dan asetnya. Dipakai saat Adryan mengirim video contoh dan meminta dianalisis atau dijadikan skill/gaya.
+description: Jembatan AveniaSTD ke REA Video untuk membedah video referensi dan memanen sistem metafora, teknik ilustrasi terukur, serta pola SFX ke katalog Director tanpa menyalin isi, aset, merek, atau audio mentah referensi. Dipakai saat Adryan mengirim video contoh untuk dianalisis, dijadikan gaya/gerak, atau dipanen ke katalog Director.
 ---
 
-# Bedah Video Referensi
+# Bedah Video Referensi (Jembatan REA Video)
 
-Metode mengubah video contoh menjadi bahan produksi kita sendiri:
-skill gaya yang bisa dipakai ulang dan scene spec HyperFrames yang bisa
-dirender. Lahir dari praktik membedah dua video @saungmedia pada
-30 Desember 2026, yang menghasilkan skill poster-editorial-kinetik dan
-gerak-hemat, digabung metode pengukuran
-dan pemilihan representasi yang diadaptasi dari OpenMotion.
+Metode baku AveniaSTD untuk membedah video contoh menggunakan **REA Video** (`https://github.com/JuneYaooo/rea-video`, lisensi Apache 2.0) sebagai mesin bedah di luar repo, lalu memanen **sistemnya** ke katalog Director.
 
-Aturan pokoknya satu: **sistemnya diambil, isinya tidak.** Palet,
-komposisi, prinsip gerak, dan pola narasi boleh dipelajari dan
-ditulis ulang dengan kata-kata sendiri. Teks, aset, logo, musik,
-suara, dan komposisi persis video referensi tidak disalin ke kanal
-kita. Aset pengganti wajib berlisensi tercatat per berkas di manifest.
+Aturan pokok: **sistemnya dipanen, isinya tidak.** Metafora fisik, teknik ilustrasi terukur, pola gerak, dan pola SFX boleh dipelajari dan ditulis ulang dengan bahasa sendiri. Aset, teks, angka, merek, kalimat, audio mentah, dan video mentah referensi tidak disalin dan tidak masuk repo AveniaSTD.
 
-## 1. Amankan dan ukur referensi dulu
+> **REA Video berada di luar repo.** Repo AveniaSTD hanya merujuk cara memasang dan memakainya; kode sumber, skill, dan berkas keluaran mentah REA tidak disimpan di dalam repo ini.
 
-Sebelum menafsir apa pun, pegang salinan lokal yang bisa dibaca
-mesin dan catat sumbernya: tautan atau berkas asal, kreator, durasi,
-rasio dan resolusi, fps, ada tidaknya audio. Bila video hanya bisa
-dilihat sekilas dan tidak bisa diukur, katakan itu sebagai batas,
-jangan mengarang angka.
+## 0. Pastikan REA Video Terpasang (di luar repo)
 
-Pengukuran baku:
+Kebutuhan: `ffmpeg` dan Python 3.10+.
 
-- **Kontak sheet frame**: ekstrak frame berkala, misalnya tiap
-  2–3 detik, susun jadi lembar kontak, baca urutan beat-nya dari
-  sana. Tambahkan frame rapat di sekitar perubahan penting,
-  transisi, dan momen kata kunci.
-- **Transkrip narasi**: transkrip audio dengan ASR bahasa yang
-  sesuai, lengkap tanda waktu per kalimat. Narasi video panduan
-  adalah kurikulumnya; tanpa transkrip, bedah narasi hanya tebakan.
-- **Palet dan tipografi**: warna dominan dan aksen, berapa warna
-  yang benar-benar dipakai, hierarki ukuran teks, kata mana yang
-  dibesarkan atau diwarnai, posisi teks terhadap subjek.
-- **Gerak per beat**: apa yang bergerak, easing-nya terasa linear
-  atau berakselerasi, jeda antar elemen, antisipasi, masa diam,
-  cara beat berganti, elemen apa yang dibawa menyeberang transisi.
-- **Suara**: hubungan VO, musik, dan SFX dengan beat; di mana jeda
-  ditaruh; apakah suara memimpin atau mengikuti gambar.
+```bash
+# 1. Pasang skill Antigravity (sekali per mesin)
+npx skills add JuneYaooo/rea-video -g -a antigravity -y
 
-Hasil ukur ditulis apa adanya, termasuk yang tidak terbaca. Angka
-yang tidak terukur tidak diganti kesan.
+# 2. Pasang CLI (dengan dukungan OCR; jika Python <= 3.12 rapikan opencv-python-headless)
+pip install "rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video"
+pip uninstall -y opencv-python && pip install --force-reinstall --no-deps "opencv-python-headless>=4.8,<5"
 
-## 2. Pisahkan tiga lapisan
+# 3. Verifikasi
+rea-video --help
+```
 
-Bedah selalu memisahkan tiga lapisan, karena masing-masing jadi
-skill atau keputusan yang berbeda:
+Untuk lingkungan Python yang berstatus *externally-managed*, gunakan `pipx install` atau venv khusus di luar repo.
 
-1. **Sistem visual**: kanvas, palet, jangkar komposisi, tipografi,
-   motif tetap, perlakuan subjek, struktur beat. Keluarannya skill
-   gaya atau catatan gaya kanal.
-2. **Prinsip gerak**: easing, jeda, antisipasi, diam, konsistensi
-   elemen lintas beat, relasi suara-gambar. Keluarannya aturan
-   gerak yang bisa diperiksa di preflight, bukan daftar efek.
-3. **Pola narasi**: bentuk hook, janji dan pembayaran isi, susunan
-   poin, simpulan, CTA, ukuran kalimat dan tempo. Keluarannya pola
-   naskah, bukan kalimat referensi.
+## 1. Jalankan REA Video pada Video Referensi
 
-Lapisan yang tidak ada di referensi dinyatakan tidak ada. Video
-tanpa narasi tidak dipaksa punya pola narasi.
+Simpan video referensi dan hasil bedah di direktori kerja sementara **di luar repo** (misalnya `/tmp/rea-out/<kode>`). Jangan menaruh video mentah atau hasil `decompose` ke dalam folder AveniaSTD.
 
-## 3. Pilih representasi sebelum membangun
+```bash
+# Jalankan bedah utama (bahasa laporan: en atau zh; opsional --ocr-lang / --vlm sesuai kebutuhan)
+rea-video decompose /path/ke/referensi.mp4 -o /tmp/rea-out/<kode> --lang en
 
-Tentukan dulu tiap bagian akan diwakili bagaimana di HyperFrames, sebelum
-menulis adegan:
+# Lihat ringkasan cepat (pastikan status VLM/ASR tertulis apa adanya)
+rea-video summary /tmp/rea-out/<kode>/breakdown.json
+```
 
-- **Kode native HyperFrames** untuk semua yang bisa dibawa kode: teks,
-  bentuk, diagram, grafik, caption, gerak kamera dan lapisan.
-  Ini pilihan pertama, mengikuti tangga keputusan bahan di skill
-  gerak-hemat.
-- **Aset diam** untuk subjek yang kode tidak bisa buat, misalnya
-  foto atau ilustrasi kolase, digerakkan kode native, berlisensi
-  tercatat.
-- **Klip generate** hanya untuk bagian yang dua cara di atas tidak
-  sanggup, lewat gerbang persetujuan biaya Adryan, dan tidak pernah
-  menggantikan struktur gerak yang sudah dirancang.
-- Teks, logo, dan label kanal kita selalu lapisan native di atas,
-  tidak dibakar ke dalam gambar generate.
+Bila perlu verifikasi potongan gerak/transisi tertentu, gunakan perintah bantu REA seperti `rea-video tiles` atau `rea-video review` → `rea-video apply-review`. Keluaran wajib yang dicek sebelum memanen:
+- `/tmp/rea-out/<kode>/VIDEO.md` (indeks berlapis untuk dibaca agent),
+- `/tmp/rea-out/<kode>/report.html` (laporan visual untuk ditinjau manusia),
+- `/tmp/rea-out/<kode>/stems/` (trek `vocals.wav`, `music.wav`, `effects.wav`, dan `original.wav`).
 
-Catat keputusan representasi dan celah yang diketahui di catatan
-produksi episode, supaya pilihan itu bisa diaudit, bukan diingat.
+**Selesai jika:** `VIDEO.md` dan `report.html` terbit tanpa galat, dan keterbatasan alat (mis. tanpa VLM, tanpa ASR, atau kandidat SFX berkepercayaan rendah) dicatat apa adanya.
 
-## 4. Tulis keluarannya
+## 2. Baca `VIDEO.md` Secara Berlapis
 
-Sesuai permintaan Adryan, keluaran bedah adalah satu atau beberapa
-dari:
+Hemat konteks dengan membaca berlapis sesuai peta file di `VIDEO.md`:
 
-- **Skill baru atau tambahan skill** di `skills/_bersama/` AveniaSTD,
-  atau `skills/<kanal>/` bila gayanya khas satu kanal. Skill ditulis
-  sebagai aturan yang bisa diperiksa: prinsip, larangan, dan
-  pemeriksaan preflight, bukan esai kesan. Salinan global dipasang
-  hanya bila Adryan memerintahkan.
-- **Scene spec HyperFrames** untuk pilot: beat per kalimat, kata kunci,
-  elemen jangkar, gerak dan easing tercatat, onset menempel kata VO,
-  mengikuti kontrak artifact dan preflight AveniaSTD.
-- **Laporan bedah** singkat: yang terukur, sistem yang ditemukan,
-  yang sengaja tidak diambil dan alasannya.
-- **Panen ke katalog Director**: setiap metafora visual dan teknik ilustrasi terukur frame yang ditemukan dari referensi wajib ditambahkan ke `skills/_bersama/director/reference/metafora.md` dan `skills/_bersama/director/reference/teknik-ilustrasi.md` (hanya sistem dan polanya, tanpa video mentah atau aset referensi).
+1. Baca **`VIDEO.md`** lebih dulu (kartu ringkas, komposisi shot, peta file).
+2. Buka **`video/timeline.md`** untuk urutan shot, durasi, ritme cut, dan transisi.
+3. Buka **`video/rhythm.md`**, **`video/sound.md`**, dan (bila tersedia) **`video/packaging.md`** untuk pola tempo, pemisahan trek audio, overlay teks, dan kandidat SFX.
+4. Buka **`video/shots/<nomor>.md`** hanya untuk shot yang benar-benar mengandung metafora atau perilaku ilustrasi yang akan dipanen.
+5. Hindari membaca `breakdown.json` penuh atau menyalin `report.md` mentah ke dalam repo.
 
-Nama skill menyebut sistemnya, bukan nama kreator referensi.
-Atribusi sumber inspirasi ditulis di dalam skill, bukan jadi merek.
+Pisahkan selalu tiga lapisan hasil baca:
+- **Sistem visual & metafora**: benda konkret, kata kerja fisik, struktur beat.
+- **Prinsip gerak & transisi**: durasi terukur (konversi ke `30 fps` bila sumber berbeda), easing, jeda/hold, mode estafet lintas beat.
+- **Pola audio & SFX**: hubungan trek suara (VO), musik latar, dan efek suara terhadap peristiwa gerak.
 
-## 5. Bandingkan, perbaiki satu batch, vonis mata
+## 3. Panen ke Katalog Director
 
-Bila bedah diteruskan jadi pilot render:
+Salin **hanya pola dan angka sistem** dengan tag sumber `panen:<kode-rujukan>` (tanpa merek atau nama kreator referensi):
 
-- Bandingkan pratinjau pilot dengan referensi pada maksimal empat
-  momen kunci yang mewakili: hook, beat tengah terkuat, beat diam,
-  penutup. Bandingkan sistemnya, kepadatan visual, skala teks,
-  ritme, kontras, bukan kemiripan piksel.
-- Perbaiki cacat yang jelas dalam satu batch perbaikan, lalu
-  periksa ulang momen yang terdampak. Jangan berputar tanpa henti
-  mengejar skor kemiripan; vonis akhir adalah mata dan telinga
-  Adryan.
-- Pisahkan dua vonis dalam laporan: vonis teknis, berkas utuh,
-  spesifikasi, preflight dan QC terukur, dan vonis kreatif, apakah
-  gayanya terasa benar. Render yang lulus teknis belum tentu lulus
-  kreatif, dan sebaliknya.
+1. **Metafora → [`skills/_bersama/director/reference/metafora.md`](../director/reference/metafora.md)**
+   - Tambah baris baru berurutan (`M25`, `M26`, ...) mengikuti templat di Bagian 2 `metafora.md`.
+   - Tulis pasangan **benda konkret + kata kerja fisik**, teknik pasangan, transisi & kamera alami, isyarat SFX, dan rentang frame terukur.
+2. **Teknik ilustrasi → [`skills/_bersama/director/reference/teknik-ilustrasi.md`](../director/reference/teknik-ilustrasi.md)**
+   - **Perkaya, jangan duplikat:** bila teknik sudah ada di Keluarga A–F, perbarui/tambahkan angka durasi frame, stagger, atau catatan mekanik pada entri yang ada.
+   - Tambah ID baru hanya untuk perilaku gerak yang benar-benar belum ada, lengkap dengan mekanik GSAP deterministik (`paused: true`, `hf-seek`, `immediateRender: false`), syarat pakai, mode estafet alami, dan pantangan.
+3. **Pola SFX wajib → [`skills/_bersama/director/reference/sfx.md`](../director/reference/sfx.md) dan [`assets/sfx/README.md`](../../../assets/sfx/README.md)**
+   - Manfaatkan hasil pemisahan trek REA (**suara / VO**, **musik**, dan **efek** di `stems/vocals.wav`, `stems/music.wav`, `stems/effects.wav`, serta `video/sound.md`).
+   - Catat **bunyi apa di gerak apa**, durasi terukur (`ms` / `frame`), dan level relatif terhadap puncak VO.
+   - Petakan seluruh temuan ke **10 berkas utama `free-sfx-vol1-*.wav`** di `assets/sfx/` — tanpa menambah berkas audio ke-11:
+
+| Jenis SFX | Status | Berkas Utama (`assets/sfx/`) | Pemicu Utama |
+| :--- | :---: | :--- | :--- |
+| **`tick`** | Lama | `free-sfx-vol1-iphone-notification.wav` | Onset kata kunci, notifikasi, percikan ambang |
+| **`whoosh`** | Lama | `free-sfx-vol1-flash-whoosh.wav` | Awal `transition_out`, sapuan bersih, `zoom_portal` |
+| **`pop`** | Lama | `free-sfx-vol1-button-scrolling.wav` | Kemunculan elemen utama, papan panah, tukar kartu |
+| **`naik`** | Lama | `free-sfx-vol1-riser-metallic.wav` | Grafik naik, akumulasi titik, *build-up* puncak bab |
+| **`koin`** | Lama | `free-sfx-vol1-digital-counting.wav` | Angka uang, `digit_morph`, 7-segment roll |
+| **`klik CTA`** | Lama | `free-sfx-vol1-mouse-click.wav` | Ajakan penutup, saklar/toggle, kunci `slot_reel_lock` |
+| **`isi`** | Baru | `free-sfx-vol1-camera-charging.wav` | *Build-up* energi pendek sebelum pivot lampu menyala, pra-portal `zoom_portal`, *charge* sebelum retak |
+| **`ketik`** | Baru | `free-sfx-vol1-mechanical-keyboard.wav` | Baris keluar `receipt_feed`, sapuan kisi `calendar_range_sweep`, putaran awal `slot_reel_lock`, flip `split_flap_countdown` |
+| **`regang`** | Baru | `free-sfx-vol1-latex-glove-stretch.wav` | Tegangan tali `fraying_thread_hang`, celah `spread_gap_widen`, retak `lightning_crack_split`, tekanan beban `weight_crush_tilt` / `card_drop_to_stage` |
+| **`fokus`** | Baru | `free-sfx-vol1-lens-adjustment.wav` | Lirikan `eye_gaze_shift`, sapuan `highlighter_sweep`, sinar `card_flip_3d` / `scanner_bar_reveal`, bingkai `perimeter_draw` |
+
+   - Untuk temuan yang masih berupa kandidat sinyal otomatis REA tanpa verifikasi VLM/telinga, tandai sebagai kandidat/perlu verifikasi — jangan dipresentasikan sebagai kepastian.
+   - Produksi AveniaSTD tetap menjaga seluruh level SFX di bawah puncak VO (`-18..-9 dB` relatif terhadap puncak VO).
+
+## 4. Kurasi: Yang Ditolak Masuk Katalog
+
+Tolak dan **catat penolakannya** di Bagian 8 (`Kurasi: Pola Referensi yang Sengaja Ditolak`) pada [`skills/_bersama/director/reference/teknik-ilustrasi.md`](../director/reference/teknik-ilustrasi.md):
+
+- Pola khas **sponsor**, **kupon / *gift code***, **kotak komentar ketik**, dan identitas penutup satu kreator.
+- **Caption kalimat penuh / karaoke yang dibakar** mengikuti seluruh VO (yang boleh dipanen hanya perlakuan *blur-to-sharp* pendek khusus frasa pengantar & kata kunci).
+- Animasi *idle* / loop latar terus-menerus yang merusak aturan `hold_ratio >= 55%` dan nol *idle* saat hold.
+- Logo, palet merek eksklusif, HUD kreator, serta aset 3D/foto pihak ketiga di luar jalur HyperFrames native.
+
+## 5. Otonomi Kreatif & Implementasi
+
+- **Variasi animasi, transisi, metafora, dan penempatan gerak bebas dilakukan tanpa menunggu persetujuan Adryan.** Yang tetap melalui gerbang Adryan hanya generate berbayar, vonis mata/telinga (sampel & gaya baru), dan publikasi.
+- Semua hasil panen yang dipakai dalam episode diimplementasikan murni di **HyperFrames native** (`DOM/SVG/Canvas/WebGL 2` + GSAP `paused: true` + `hf-seek`). Jangan memasang mesin render dari ekosistem referensi.
+- Jika bedah diteruskan ke pilot render, susun `00_plan/scene-spec.json` dan `00_plan/brief.json` lewat skill `director`, lalu uji `python3 tools/preflight.py`.
 
 ## Larangan
 
-- Menyalin teks, aset, logo, musik, suara, atau komposisi persis
-  referensi; mempertahankan brand dan kata referensi apa adanya.
-- Membangun sebelum mengukur, atau memilih representasi sebelum
-  melihat referensi utuh.
-- Mengisi bagian yang tidak terbaca dengan karangan; nyatakan
-  celahnya dan dampaknya.
-- Memasang alat atau mesin dari ekosistem referensi hanya karena
-  referensinya memakainya. Implementasi AveniaSTD tetap HyperFrames murni.
-- Generate berbayar tanpa persetujuan Adryan, termasuk untuk
-  menambal bagian yang sebenarnya bisa dibawa kode native.
+- Memasukkan berkas REA Video, video mentah, screenshot berhak cipta, atau audio mentah referensi ke dalam repo AveniaSTD.
+- Menyalin teks, angka konten, kalimat VO, merek, logo, atau palet kreator referensi ke katalog maupun episode.
+- Menduplikasi entri teknik yang sudah ada di `teknik-ilustrasi.md` alih-alih memperkaya angkanya.
+- Meloloskan pola sponsor, kupon, kotak komentar, atau caption kalimat penuh bakar ke katalog Director.
+- Mengarang angka ukur yang tidak dihasilkan REA; jika tidak terbaca atau tidak terdeteksi, tulis celahnya apa adanya.
 
-## Pemeriksaan hasil bedah
+## Pemeriksaan Hasil Bedah
 
-- Sumber, durasi, rasio, dan cara ukur tercatat; transkrip ada bila
-  referensi bernarasi.
-- Tiga lapisan terpisah jelas, atau dinyatakan tidak ada.
-- Tiap aturan yang ditulis bisa diperiksa, ada larangan dan
-  pemeriksaan preflight-nya.
-- Tidak ada isi dan aset referensi yang tersalin; aset pengganti
-  berlisensi tercatat.
-- Keputusan representasi dan celah yang diketahui tertulis.
+- `VIDEO.md` dan `report.html` dihasilkan REA di luar repo; keterbatasan VLM/ASR/SFX tertulis jujur.
+- Metafora baru tercatat di `metafora.md` dengan tag `panen:<kode-rujukan>`.
+- Teknik di `teknik-ilustrasi.md` diperkaya angkanya (tanpa duplikasi), atau ditambah ID baru bila memang belum ada.
+- Pola SFX dipetakan ke 10 berkas utama `free-sfx-vol1-*` (termasuk `isi`, `ketik`, `regang`, `fokus`) di `sfx.md` dan `assets/sfx/README.md`.
+- Pola yang ditolak (sponsor, kupon, komentar, caption penuh bakar) dicatat di Bagian 8 `teknik-ilustrasi.md`.
+- Grep kebocoran nama merek/kreator referensi di file yang diubah menghasilkan **nol** temuan.
+- Repo bersih dari video mentah, audio mentah, maupun kode REA Video.
 
 ---
 
-Metode pengukuran, pemilihan representasi, dan perbandingan momen
-kunci di skill ini diadaptasi dengan parafrase dari skill
-openmotion-recreate dan openmotion-video-to-template, proyek
-OpenMotion (github.com/nexu-io/openmotion), lisensi Apache 2.0.
-Mesin, templat, dan alat OpenMotion tidak dipakai; keluaran bedah
-adalah skill dan scene spec HyperFrames AveniaSTD.
+Alur bedah video berlapis dan pemisahan trek audio di skill ini merujuk ke **REA Video** (`github.com/JuneYaooo/rea-video`, lisensi Apache 2.0), dipasang terpisah di luar repository AveniaSTD.
