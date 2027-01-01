@@ -27,6 +27,7 @@ Buka secara berurutan sebelum memutuskan satu beat pun:
 4. **Rujukan internal Director** (buka tepat saat keputusan terkait):
    - `reference/metafora.md` — buka pada **Keputusan 2** untuk memetakan gagasan narasi menjadi benda dan kata kerja fisik.
    - `reference/teknik-ilustrasi.md` — buka pada **Keputusan 3** untuk memilih perilaku ilustrasi terukur frame dan keluarga geraknya.
+   - `reference/sfx.md` — buka pada **Keputusan 4** untuk memetakan pola bunyi, jenis SFX (6 lama + 4 baru), dan level relatif terhadap VO pada 10 berkas `free-sfx-vol1-*`.
    - `reference/kontrak-scene-spec.md` — buka pada **Keputusan 5** untuk mengunci keputusan menjadi `scene-spec.json` dan `brief.json` yang lulus `tools/preflight.py`.
 
 ---

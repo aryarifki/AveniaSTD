@@ -259,6 +259,6 @@ Gunakan tabel ini untuk memastikan **0 `GAGAL` dan 0 `TIDAK BISA DIPERIKSA`**:
 
 - **Audio & SFX**: dirancang sejak menyusun teks narasi (selaras `skills/_bersama/voice-over/SKILL.md`), menggunakan registri `assets/sfx/README.md` (`free-sfx-vol1-*.wav`).
   - Maksimal **2 SFX per beat** (satu per peristiwa gerak); beat hening ditulis eksplisit `"hening yang dirancang"`.
-  - Puncak semua SFX **di bawah puncak VO** (`tick` `-18..-15 dB`, `koin` `-16..-13 dB`, `pop`/`klik CTA` `-15..-12 dB`, `naik` `-14..-11 dB`, `whoosh` `-12..-9 dB` relatif terhadap puncak VO).
+  - Pemetaan lengkap 6 jenis lama + 4 jenis baru (`isi`, `ketik`, `regang`, `fokus`), durasi, dan level relatif terhadap puncak VO (`-18..-9 dB`) ada di **`skills/_bersama/director/reference/sfx.md`**.
   - Status **lisensi tercatat per berkas** di `assets[]` dan `manifest.json` sebelum dipakai (10 berkas `free-sfx-vol1-*.wav` masih perlu verifikasi lisensi sebelum publikasi komersial).
 - **Sampul & metadata**: tentukan slot sampul (`metadata.cover_slot`) dan draf judul sejak penyusunan `scene-spec.json`; finalisasi dan posting menunggu persetujuan Adryan di `workflow/07-publish/`.
