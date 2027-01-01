@@ -1,0 +1,356 @@
+/**
+ * Format 4 — Infografis Data Kinetik (AveniaSTD / Jaritangan)
+ * Theme & Liquid Glass UI Kit
+ *
+ * Palet resmi (rujukan warna #1):
+ *   #1A0C12  Dark Burgundy-Black (dasar latar & kedalaman)
+ *   #6D261F  Deep Burnt Crimson  (midtone & bayangan hangat)
+ *   #F15A3A  Coral-Orange        (aksen utama / highlight data)
+ *   #FF9B77  Warm Peach          (aksen sekunder / gradien halus)
+ *   #FFE2D2  Soft Warm Cream     (teks utama kontras tinggi & kilau kaca)
+ *
+ * Tipografi (3 font):
+ *   Utama      : Helvetica Neue (Regular 400, Medium 500, Semibold 600)
+ *                [Catatan lisensi: komersial; fallback sistem aman tersedia]
+ *   Pendamping 1: Instrument Serif (italic editorial emphasis) — SIL OFL 1.1
+ *   Pendamping 2: JetBrains Mono (angka tabular, metrik, kode) — SIL OFL 1.1
+ *
+ * Prinsip Liquid Glass UI (rujukan #2):
+ *   1. Transparency  — permukaan berlapis tembus pandang dengan tepi bercahaya
+ *   2. Blur          — pemisahan latar & konten lewat backdrop-filter blur
+ *   3. Depth         — hierarki lewat lapisan inset highlight & bayangan hangat
+ *   4. Light         — pantulan spekular tipis, kilau sudut, dan bola kaca
+ *   5. Layering      — elemen tumpang tindih cair (plat kaca & badge pil)
+ *   6. Motion        — transisi halus berbasis easing natural
+ */
+
+:root {
+  /* Core Palette (Exact from Reference #1) */
+  --f4-obsidian: #1A0C12;
+  --f4-crimson: #6D261F;
+  --f4-coral: #F15A3A;
+  --f4-peach: #FF9B77;
+  --f4-cream: #FFE2D2;
+
+  /* RGB helpers for translucent liquid glass */
+  --f4-obsidian-rgb: 26, 12, 18;
+  --f4-crimson-rgb: 109, 38, 31;
+  --f4-coral-rgb: 241, 90, 58;
+  --f4-peach-rgb: 255, 155, 119;
+  --f4-cream-rgb: 255, 226, 210;
+
+  /* Typography */
+  --f4-font-primary: "Helvetica Neue", Helvetica, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --f4-font-editorial: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --f4-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Liquid Glass Tokens */
+  --f4-glass-blur: blur(22px) saturate(145%);
+  --f4-glass-blur-soft: blur(14px) saturate(130%);
+  --f4-glass-surface: linear-gradient(
+    145deg,
+    rgba(255, 226, 210, 0.16) 0%,
+    rgba(255, 155, 119, 0.08) 38%,
+    rgba(109, 38, 31, 0.16) 72%,
+    rgba(26, 12, 18, 0.34) 100%
+  );
+  --f4-glass-surface-strong: linear-gradient(
+    145deg,
+    rgba(255, 226, 210, 0.22) 0%,
+    rgba(241, 90, 58, 0.14) 42%,
+    rgba(109, 38, 31, 0.24) 76%,
+    rgba(26, 12, 18, 0.42) 100%
+  );
+  --f4-glass-border: rgba(255, 226, 210, 0.34);
+  --f4-glass-border-accent: rgba(241, 90, 58, 0.56);
+  --f4-glass-shadow:
+    0 24px 56px rgba(10, 4, 7, 0.52),
+    0 6px 20px rgba(109, 38, 31, 0.26),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.48),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.22),
+    inset 1px 0 0 rgba(255, 226, 210, 0.16);
+  --f4-glass-shadow-accent:
+    0 24px 56px rgba(10, 4, 7, 0.56),
+    0 0 36px rgba(241, 90, 58, 0.22),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.62),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.45);
+
+  /* Motion */
+  --f4-ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --f4-radius-card: 28px;
+  --f4-radius-inner: 20px;
+  --f4-radius-pill: 999px;
+}
+
+/* ==========================================================================
+   1. Warm Glowing Mesh Background (Format 4 Signature)
+   ========================================================================== */
+
+.f4-bg-mesh {
+  background-color: var(--f4-obsidian);
+  background-image:
+    radial-gradient(65% 58% at 14% 72%, rgba(255, 155, 119, 0.82) 0%, rgba(241, 90, 58, 0.58) 28%, rgba(109, 38, 31, 0.24) 62%, transparent 86%),
+    radial-gradient(52% 46% at 6% 42%, rgba(241, 90, 58, 0.64) 0%, rgba(109, 38, 31, 0.26) 52%, transparent 82%),
+    radial-gradient(68% 60% at 86% 18%, rgba(26, 12, 18, 0.96) 0%, rgba(109, 38, 31, 0.42) 48%, transparent 85%),
+    radial-gradient(45% 40% at 54% 88%, rgba(255, 226, 210, 0.22) 0%, transparent 70%),
+    linear-gradient(155deg, #1A0C12 0%, #3A1617 34%, #6D261F 66%, #1A0C12 100%);
+}
+
+/* Subtle 90px Liquid Glass Data Grid */
+.f4-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 226, 210, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 226, 210, 0.085) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(255, 226, 210, 0.26) 0 1.5px, transparent 2.5px);
+  background-size: 90px 90px;
+}
+
+.f4-bg-vignette {
+  background: radial-gradient(circle at 46% 48%, transparent 38%, rgba(26, 12, 18, 0.68) 100%);
+}
+
+.f4-glow-radial {
+  background: radial-gradient(
+    circle,
+    rgba(255, 155, 119, 0.34) 0%,
+    rgba(241, 90, 58, 0.22) 32%,
+    rgba(109, 38, 31, 0.08) 58%,
+    rgba(26, 12, 18, 0) 76%
+  );
+}
+
+/* ==========================================================================
+   2. Typography Utilities (Helvetica Neue + Instrument Serif + JetBrains Mono)
+   ========================================================================== */
+
+.f4-type-primary {
+  font-family: var(--f4-font-primary);
+  color: var(--f4-cream);
+}
+
+.f4-type-editorial {
+  font-family: var(--f4-font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.f4-type-mono {
+  font-family: var(--f4-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.f4-text-gradient {
+  background: linear-gradient(96deg, #FFE2D2 0%, #FF9B77 52%, #F15A3A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   3. Liquid Glass Core Components (Mandatory on Grids & Illustrations)
+   ========================================================================== */
+
+.f4-glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--f4-radius-card);
+  background: var(--f4-glass-surface);
+  backdrop-filter: var(--f4-glass-blur);
+  -webkit-backdrop-filter: var(--f4-glass-blur);
+  border: 1.5px solid var(--f4-glass-border);
+  box-shadow: var(--f4-glass-shadow);
+  transition: transform 0.35s var(--f4-ease-liquid), border-color 0.35s var(--f4-ease-liquid);
+}
+
+/* Specular rim sweep across top-left corner */
+.f4-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 70% at 12% 0%, rgba(255, 226, 210, 0.24) 0%, rgba(255, 226, 210, 0.02) 45%, transparent 70%),
+    radial-gradient(80% 60% at 96% 100%, rgba(241, 90, 58, 0.22) 0%, transparent 64%);
+  pointer-events: none;
+}
+
+/* Subtle diagonal sheen highlight */
+.f4-glass-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 70%;
+  height: 180%;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 226, 210, 0.08) 46%,
+    rgba(255, 226, 210, 0.02) 54%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.f4-glass-card--accent {
+  background: var(--f4-glass-surface-strong);
+  border-color: var(--f4-glass-border-accent);
+  box-shadow: var(--f4-glass-shadow-accent);
+}
+
+/* Capsule Pill (Source labels, Swatch containers, Tags) */
+.f4-glass-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--f4-radius-pill);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 226, 210, 0.14) 0%,
+    rgba(109, 38, 31, 0.18) 55%,
+    rgba(26, 12, 18, 0.30) 100%
+  );
+  backdrop-filter: var(--f4-glass-blur-soft);
+  -webkit-backdrop-filter: var(--f4-glass-blur-soft);
+  border: 1.25px solid rgba(255, 226, 210, 0.36);
+  box-shadow:
+    0 10px 28px rgba(10, 4, 7, 0.34),
+    inset 0 1px 0 rgba(255, 226, 210, 0.45),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.18);
+}
+
+/* Circular Numbered Badge (Reference #2 style: 01, 02, ...) */
+.f4-glass-badge-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--f4-font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--f4-cream);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 226, 210, 0.34), rgba(241, 90, 58, 0.24) 55%, rgba(109, 38, 31, 0.42) 100%);
+  border: 1.25px solid rgba(255, 226, 210, 0.56);
+  box-shadow:
+    0 8px 20px rgba(241, 90, 58, 0.28),
+    inset 0 1.5px 2px rgba(255, 226, 210, 0.65);
+}
+
+/* Grid Wrapper — enforces liquid glass accents on grid layouts */
+.f4-glass-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.f4-glass-grid > * {
+  position: relative;
+  border-radius: var(--f4-radius-card);
+  background: var(--f4-glass-surface);
+  backdrop-filter: var(--f4-glass-blur);
+  -webkit-backdrop-filter: var(--f4-glass-blur);
+  border: 1.5px solid var(--f4-glass-border);
+  box-shadow: var(--f4-glass-shadow);
+}
+
+/* Illustration Wrapper — enforces liquid glass accents on every illustration/diagram */
+.f4-glass-illus {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--f4-radius-inner);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 226, 210, 0.16) 0%,
+    rgba(241, 90, 58, 0.10) 50%,
+    rgba(26, 12, 18, 0.28) 100%
+  );
+  backdrop-filter: var(--f4-glass-blur-soft);
+  -webkit-backdrop-filter: var(--f4-glass-blur-soft);
+  border: 1.25px solid rgba(255, 226, 210, 0.36);
+  box-shadow:
+    0 18px 38px rgba(10, 4, 7, 0.42),
+    0 0 28px rgba(241, 90, 58, 0.18),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.52),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.28);
+  overflow: hidden;
+}
+
+.f4-glass-illus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 55% at 20% 0%, rgba(255, 226, 210, 0.28) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Liquid Glass Specular Orb / Bubble (Reference #2 decorative light accent) */
+.f4-glass-orb {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 26%,
+    rgba(255, 226, 210, 0.85) 0%,
+    rgba(255, 155, 119, 0.38) 22%,
+    rgba(241, 90, 58, 0.24) 48%,
+    rgba(109, 38, 31, 0.35) 72%,
+    rgba(26, 12, 18, 0.65) 100%
+  );
+  border: 1.25px solid rgba(255, 226, 210, 0.52);
+  box-shadow:
+    0 14px 34px rgba(10, 4, 7, 0.48),
+    0 0 32px rgba(241, 90, 58, 0.36),
+    inset -6px -10px 20px rgba(26, 12, 18, 0.45),
+    inset 4px 6px 14px rgba(255, 226, 210, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Liquid Glass Data Bar (for infographics) */
+.f4-glass-bar {
+  position: relative;
+  border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 226, 210, 0.55) 0%,
+    rgba(255, 155, 119, 0.42) 32%,
+    rgba(109, 38, 31, 0.56) 100%
+  );
+  border: 1.25px solid rgba(255, 226, 210, 0.42);
+  box-shadow:
+    0 10px 24px rgba(26, 12, 18, 0.36),
+    inset 0 2px 0 rgba(255, 226, 210, 0.72),
+    inset 2px 0 8px rgba(255, 226, 210, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.f4-glass-bar--accent {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 226, 210, 0.72) 0%,
+    rgba(241, 90, 58, 0.88) 38%,
+    rgba(109, 38, 31, 0.82) 100%
+  );
+  border-color: rgba(255, 226, 210, 0.68);
+  box-shadow:
+    0 12px 30px rgba(241, 90, 58, 0.36),
+    inset 0 2px 0 rgba(255, 226, 210, 0.85);
+}
+
+/* Layered Overlapping Glass Plate */
+.f4-glass-plate {
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 226, 210, 0.24), rgba(241, 90, 58, 0.08) 55%, rgba(26, 12, 18, 0.22));
+  border: 1.25px solid rgba(255, 226, 210, 0.48);
+  box-shadow:
+    0 10px 24px rgba(10, 4, 7, 0.34),
+    inset 0 1px 0 rgba(255, 226, 210, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

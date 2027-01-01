@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Format 4 — Brand Sheet, Tipografi &amp; Liquid Glass UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../kit/format4-theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--f4-obsidian);
+      font-family: var(--f4-font-primary);
+      color: var(--f4-cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      min-height: 1920px;
+      overflow: hidden;
+      padding: 64px 68px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .bg-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .bg-vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .orb-deco-a {
+      position: absolute;
+      top: 1050px;
+      right: -32px;
+      width: 130px;
+      height: 130px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .orb-deco-b {
+      position: absolute;
+      bottom: 240px;
+      left: -26px;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(255, 226, 210, 0.88);
+    }
+    .topbar .brand {
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--f4-cream);
+      letter-spacing: -0.01em;
+    }
+
+    /* Section labels */
+    .section-label {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: rgba(255, 226, 210, 0.78);
+      margin-bottom: 18px;
+    }
+
+    /* Typography Hero (Reference #1 style) */
+    .type-hero {
+      text-align: center;
+      padding: 20px 0 8px;
+    }
+    .type-hero h1 {
+      font-family: var(--f4-font-primary);
+      font-size: clamp(58px, 8.8vw, 102px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+    .weights-row {
+      display: flex;
+      justify-content: center;
+      gap: clamp(32px, 8vw, 128px);
+      font-size: 20px;
+      color: rgba(255, 226, 210, 0.88);
+    }
+    .weights-row span:nth-child(1) { font-weight: 400; }
+    .weights-row span:nth-child(2) { font-weight: 500; }
+    .weights-row span:nth-child(3) { font-weight: 600; }
+
+    /* Companion Fonts Grid (Liquid Glass mandatory) */
+    .companion-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 28px;
+    }
+    .companion-card {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .companion-tag {
+      font-family: var(--f4-font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--f4-peach);
+    }
+    .companion-sample-serif {
+      font-family: var(--f4-font-editorial);
+      font-style: italic;
+      font-size: 46px;
+      line-height: 1.04;
+      color: var(--f4-cream);
+    }
+    .companion-sample-mono {
+      font-family: var(--f4-font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--f4-cream);
+    }
+    .companion-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255, 226, 210, 0.74);
+    }
+    .license-note {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--f4-font-mono);
+      font-size: 12px;
+      color: rgba(255, 226, 210, 0.56);
+    }
+
+    /* Colour Palette Pills (Exact Reference #1 layout) */
+    .palette-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    .swatch-pill {
+      min-width: 248px;
+      padding: 12px 30px 12px 14px;
+      gap: 20px;
+    }
+    .swatch-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 226, 210, 0.78);
+      box-shadow:
+        0 8px 18px rgba(10, 4, 7, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    }
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-hex {
+      font-family: var(--f4-font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--f4-cream);
+    }
+    .swatch-role {
+      font-size: 12px;
+      color: rgba(255, 226, 210, 0.68);
+    }
+
+    /* Liquid Glass UI Showcase (Reference #2 architecture in Warm Palette) */
+    .lg-header-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    .lg-header-banner {
+      position: relative;
+      padding: 20px 64px;
+      border-radius: 26px;
+      text-align: center;
+    }
+    .lg-header-banner h2 {
+      font-size: clamp(32px, 4.8vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--f4-cream);
+    }
+    .lg-orb-tl {
+      position: absolute;
+      top: -18px;
+      left: -20px;
+      width: 44px;
+      height: 44px;
+    }
+    .lg-orb-br {
+      position: absolute;
+      bottom: -14px;
+      right: -18px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .lg-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .lg-card {
+      padding: 26px;
+      min-height: 214px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .lg-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .lg-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--f4-cream);
+    }
+    .lg-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255, 226, 210, 0.78);
+    }
+
+    .lg-visual {
+      height: 152px;
+      width: 100%;
+    }
+
+    /* 01 Transparency: layered translucent glass cards */
+    .vis-sheets {
+      position: relative;
+      width: 120px;
+      height: 106px;
+    }
+    .vis-sheets .sheet {
+      position: absolute;
+      width: 72px;
+      height: 88px;
+      border-radius: 14px;
+    }
+    .vis-sheets .s1 { left: 0; bottom: 0; opacity: 0.45; transform: rotate(-6deg); }
+    .vis-sheets .s2 { left: 24px; bottom: 8px; opacity: 0.72; transform: rotate(-1deg); }
+    .vis-sheets .s3 { left: 48px; bottom: 16px; opacity: 0.96; transform: rotate(5deg); border-color: rgba(255, 226, 210, 0.72); }
+
+    /* 02 Blur: frosted lens card with coral glow */
+    .vis-blur-box {
+      position: relative;
+      width: 126px;
+      height: 108px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255, 155, 119, 0.72), transparent 55%),
+        linear-gradient(155deg, rgba(241, 90, 58, 0.55), rgba(109, 38, 31, 0.72) 55%, rgba(26, 12, 18, 0.9));
+      border: 1.5px solid rgba(255, 226, 210, 0.56);
+      overflow: hidden;
+    }
+    .vis-blur-wave {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      bottom: 0;
+      height: 46px;
+      background: linear-gradient(180deg, rgba(255, 226, 210, 0.28), rgba(26, 12, 18, 0.65));
+      filter: blur(4px);
+    }
+    .vis-blur-lens {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 226, 210, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 226, 210, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(26, 12, 18, 0.45);
+    }
+
+    /* 03 Depth: isometric stacked planes */
+    .vis-depth {
+      position: relative;
+      width: 112px;
+      height: 112px;
+    }
+    .vis-depth .plane {
+      position: absolute;
+      left: 16px;
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      transform: rotateX(60deg) rotateZ(-45deg);
+    }
+    .vis-depth .p1 { top: 44px; opacity: 0.45; }
+    .vis-depth .p2 { top: 24px; opacity: 0.72; }
+    .vis-depth .p3 { top: 4px; opacity: 0.98; border-color: rgba(255, 226, 210, 0.8); box-shadow: 0 0 24px rgba(241, 90, 58, 0.35), inset 0 1px 0 rgba(255, 226, 210, 0.8); }
+
+    /* 04 Light: specular glass sphere with warm caustic */
+    .vis-light-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .vis-light-caustic {
+      width: 86px;
+      height: 16px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255, 155, 119, 0.65) 0%, rgba(241, 90, 58, 0.22) 55%, transparent 80%);
+      filter: blur(4px);
+    }
+
+    /* 05 Layering: overlapping glass bars chart */
+    .vis-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 98px;
+      width: 120px;
+      padding: 6px;
+    }
+    .vis-bars .f4-glass-bar {
+      flex: 1;
+    }
+
+    /* 06 Motion: layered play card */
+    .vis-motion {
+      position: relative;
+      width: 108px;
+      height: 92px;
+    }
+    .vis-motion .m-back {
+      position: absolute;
+      left: 20px;
+      top: 4px;
+      width: 78px;
+      height: 78px;
+      transform: rotate(10deg);
+      opacity: 0.52;
+    }
+    .vis-motion .m-front {
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      width: 78px;
+      height: 78px;
+      transform: rotate(-8deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-color: rgba(255, 226, 210, 0.72);
+      box-shadow: 0 14px 28px rgba(241, 90, 58, 0.28), inset 0 1.5px 0 rgba(255, 226, 210, 0.8);
+    }
+
+    /* Footer pills */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-pill {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--f4-cream);
+    }
+    .footer-pill.mono {
+      font-family: var(--f4-font-mono);
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 36px 24px 56px; }
+      .companion-grid, .lg-grid { grid-template-columns: 1fr; }
+      .lg-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page f4-bg-mesh">
+    <div class="bg-grid-overlay f4-bg-grid"></div>
+    <div class="bg-vignette-overlay f4-bg-vignette"></div>
+    <div class="f4-glass-orb orb-deco-a"></div>
+    <div class="f4-glass-orb orb-deco-b"></div>
+
+    <div class="content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <span>Infografis Data Kinetik · Format 4</span>
+        <span class="brand">Jaritangan · AveniaSTD</span>
+      </header>
+
+      <!-- Typography Hero -->
+      <section class="type-hero">
+        <div class="section-label">Typography</div>
+        <h1><span class="f4-text-gradient">Helvetica Neue</span></h1>
+        <div class="weights-row">
+          <span>Regular</span>
+          <span>Medium</span>
+          <span>Semibold</span>
+        </div>
+
+        <div class="f4-glass-grid companion-grid">
+          <div class="f4-glass-card companion-card" style="text-align: left;">
+            <span class="companion-tag">Pendamping 01 · Editorial Accent</span>
+            <div class="companion-sample-serif">Instrument Serif</div>
+            <div class="companion-desc">Dipakai italic untuk penekanan kata kunci, simpulan reflektif, dan kontras tipografi emosional di atas judul Helvetica Neue.</div>
+          </div>
+          <div class="f4-glass-card f4-glass-card--accent companion-card" style="text-align: left;">
+            <span class="companion-tag">Pendamping 02 · Data &amp; Tabular</span>
+            <div class="companion-sample-mono">Rp4.800.000</div>
+            <div class="companion-desc">JetBrains Mono (tabular-nums) untuk angka Rupiah, kode warna, sumbu grafik, dan label sumber agar sejajar presisi saat bergerak.</div>
+          </div>
+        </div>
+        <div class="license-note">Lisensi: Helvetica Neue (komersial; fallback Inter/Arial) · Instrument Serif (SIL OFL 1.1) · JetBrains Mono (SIL OFL 1.1)</div>
+      </section>
+
+      <!-- Colour Palette Pills (Exact Reference #1) -->
+      <section class="palette-section">
+        <div class="section-label">Colour Palette</div>
+        <div class="palette-row">
+          <div class="f4-glass-pill swatch-pill">
+            <span class="swatch-circle" style="background: #1A0C12;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-hex">#1A0C12</span>
+              <span class="swatch-role">Obsidian Base</span>
+            </div>
+          </div>
+          <div class="f4-glass-pill swatch-pill">
+            <span class="swatch-circle" style="background: #6D261F;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-hex">#6D261F</span>
+              <span class="swatch-role">Burnt Crimson</span>
+            </div>
+          </div>
+          <div class="f4-glass-pill swatch-pill">
+            <span class="swatch-circle" style="background: #F15A3A;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-hex">#F15A3A</span>
+              <span class="swatch-role">Signal Coral</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-row">
+          <div class="f4-glass-pill swatch-pill">
+            <span class="swatch-circle" style="background: #FF9B77;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-hex">#FF9B77</span>
+              <span class="swatch-role">Warm Peach</span>
+            </div>
+          </div>
+          <div class="f4-glass-pill swatch-pill">
+            <span class="swatch-circle" style="background: #FFE2D2;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-hex">#FFE2D2</span>
+              <span class="swatch-role">Cream Highlight</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Liquid Glass UI System (Reference #2 in Format 4 Palette) -->
+      <section>
+        <div class="lg-header-wrap">
+          <div class="f4-glass-card f4-glass-card--accent lg-header-banner">
+            <h2>Liquid Glass UI</h2>
+          </div>
+          <div class="f4-glass-orb lg-orb-tl"></div>
+          <div class="f4-glass-orb lg-orb-br"></div>
+        </div>
+        <div class="section-label" style="margin-bottom: 24px;">Wajib pada setiap grid &amp; ilustrasi Format 4</div>
+
+        <div class="f4-glass-grid lg-grid">
+          <!-- 01 Transparency -->
+          <article class="f4-glass-card lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">01</span>
+              <h3 class="lg-title">Transparency</h3>
+              <p class="lg-desc">Permukaan kaca berlapis lembut dengan tepi spekular tipis.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-sheets">
+                <div class="f4-glass-plate sheet s1"></div>
+                <div class="f4-glass-plate sheet s2"></div>
+                <div class="f4-glass-plate sheet s3"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Blur -->
+          <article class="f4-glass-card lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">02</span>
+              <h3 class="lg-title">Blur</h3>
+              <p class="lg-desc">Pemisahan visual jelas lewat backdrop-filter blur hangat.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-blur-box">
+                <div class="vis-blur-wave"></div>
+                <div class="vis-blur-lens">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFE2D2" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="6"></circle>
+                    <line x1="16" y1="16" x2="21" y2="21"></line>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Depth -->
+          <article class="f4-glass-card lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">03</span>
+              <h3 class="lg-title">Depth</h3>
+              <p class="lg-desc">Hierarki visual lebih kuat dengan bidang berlapis &amp; inset.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-depth">
+                <div class="f4-glass-plate plane p1"></div>
+                <div class="f4-glass-plate plane p2"></div>
+                <div class="f4-glass-plate plane p3"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Light -->
+          <article class="f4-glass-card lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">04</span>
+              <h3 class="lg-title">Light</h3>
+              <p class="lg-desc">Pantulan halus, kilau sudut, dan kaustik coral di dasar.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-light-wrap">
+                <div class="f4-glass-orb" style="width: 82px; height: 82px;"></div>
+                <div class="vis-light-caustic"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Layering -->
+          <article class="f4-glass-card f4-glass-card--accent lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">05</span>
+              <h3 class="lg-title">Layering</h3>
+              <p class="lg-desc">Batang &amp; ilustrasi data tembus pandang berlapis cair.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-bars">
+                <div class="f4-glass-bar" style="height: 36%;"></div>
+                <div class="f4-glass-bar" style="height: 54%;"></div>
+                <div class="f4-glass-bar" style="height: 70%;"></div>
+                <div class="f4-glass-bar f4-glass-bar--accent" style="height: 94%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Motion -->
+          <article class="f4-glass-card f4-glass-card--accent lg-card">
+            <div class="lg-copy">
+              <span class="f4-glass-badge-num">06</span>
+              <h3 class="lg-title">Motion</h3>
+              <p class="lg-desc">Transisi halus &amp; natural mengikuti easing liquid GSAP.</p>
+            </div>
+            <div class="f4-glass-illus lg-visual">
+              <div class="vis-motion">
+                <div class="f4-glass-plate m-back"></div>
+                <div class="f4-glass-plate m-front">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFE2D2">
+                    <polygon points="7,4 20,12 7,20"></polygon>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-left">
+          <span class="f4-glass-pill footer-pill mono">format-4</span>
+          <span class="f4-glass-pill footer-pill">@jaritangan.studio</span>
+        </div>
+        <span class="f4-glass-pill footer-pill mono">styles/format-4/kit/format4-theme.css</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

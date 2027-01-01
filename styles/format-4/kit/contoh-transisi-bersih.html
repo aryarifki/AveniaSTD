@@ -4,15 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
   <title>Contoh Katalog Transisi Bersama — Format 4 Jaritangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./format4-theme.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #06101F;
-      font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #F1F5F9;
+      background: var(--f4-obsidian);
+      font-family: var(--f4-font-primary);
+      color: var(--f4-cream);
     }
 
     #stage {
@@ -20,7 +24,6 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: linear-gradient(160deg, #0D2142 0%, #0A1834 38%, #0A1628 70%, #06101F 100%);
     }
 
     /* bg_far (parallax 0.35x, z-index: 10) */
@@ -33,26 +36,37 @@
     .grid-90 {
       position: absolute;
       inset: -90px;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.10) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.10) 1px, transparent 1px);
-      background-size: 90px 90px;
       will-change: transform;
+      opacity: 0.78;
     }
     .glow-radial {
       position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 960px;
-      height: 960px;
+      left: 42%;
+      top: 52%;
+      width: 1080px;
+      height: 1080px;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(13, 33, 66, 0) 68%);
       will-change: transform, opacity;
     }
     .vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(3, 8, 18, 0.72) 100%);
+    }
+    .bg-orb-1 {
+      position: absolute;
+      top: 210px;
+      right: 54px;
+      width: 112px;
+      height: 112px;
+      opacity: 0.78;
+    }
+    .bg-orb-2 {
+      position: absolute;
+      bottom: 240px;
+      left: 42px;
+      width: 78px;
+      height: 78px;
+      opacity: 0.7;
     }
 
     /* Lapisan beat (default tersembunyi, dikendalikan timeline GSAP) */
@@ -66,16 +80,11 @@
       opacity: 0;
       pointer-events: none;
       will-change: transform, opacity, clip-path;
-      background: linear-gradient(160deg, #0D2142 0%, #0A1834 38%, #0A1628 70%, #06101F 100%);
     }
-    .beat::before {
-      content: "";
+    .beat-grid-overlay {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.10) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.10) 1px, transparent 1px);
-      background-size: 90px 90px;
+      opacity: 0.55;
       pointer-events: none;
     }
     .beat-inner {
@@ -90,81 +99,81 @@
       gap: 44px;
     }
 
-    /* Kartu data Format 4 */
+    /* Kartu data Liquid Glass Format 4 */
     .card {
-      background: #12233F;
-      border: 2px solid rgba(148, 197, 255, 0.24);
-      border-radius: 32px;
       padding: 52px 48px;
-      box-shadow: 0 28px 64px rgba(2, 8, 20, 0.50);
-    }
-    .card-coral {
-      border-color: rgba(255, 107, 87, 0.45);
+      border-radius: 32px;
     }
     .eyebrow {
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #93C5FD;
+      font-family: var(--f4-font-mono);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--f4-peach);
       text-transform: uppercase;
       margin-bottom: 14px;
     }
     .big-num {
-      font-size: 112px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: var(--f4-font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 104px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       line-height: 1.02;
-      color: #FACC15;
+      color: var(--f4-cream);
     }
-    .big-num.coral { color: #FF6B57; }
-    .big-num.xl { font-size: 128px; }
+    .big-num.coral { color: var(--f4-coral); }
+    .big-num.xl { font-size: 112px; }
     .headline {
+      font-family: var(--f4-font-primary);
       font-size: 62px;
-      font-weight: 800;
+      font-weight: 600;
       line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: #F8FAFC;
+      letter-spacing: -0.025em;
+      color: var(--f4-cream);
+    }
+    .headline em {
+      font-family: var(--f4-font-editorial);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--f4-peach);
+      letter-spacing: 0.005em;
     }
     .subtext {
-      font-size: 36px;
-      font-weight: 500;
-      line-height: 1.38;
-      color: #CBD5E1;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 226, 210, 0.80);
       margin-top: 18px;
     }
     .source-pill {
-      display: inline-block;
       align-self: flex-start;
       margin-top: 28px;
       padding: 12px 24px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(148, 197, 255, 0.30);
-      background: rgba(15, 23, 42, 0.55);
-      font-size: 24px;
-      font-weight: 600;
-      color: #BAE6FD;
+      font-family: var(--f4-font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--f4-cream);
     }
 
+    .bars-wrap {
+      margin-top: 32px;
+      padding: 28px 24px 20px;
+      width: 100%;
+    }
     .bars {
       display: flex;
       align-items: flex-end;
-      gap: 16px;
-      height: 220px;
-      margin-top: 32px;
+      gap: 18px;
+      height: 210px;
+      width: 100%;
     }
-    .bar {
-      flex: 1;
-      border-radius: 12px 12px 6px 6px;
-      background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%);
-    }
-    .bar.accent {
-      background: linear-gradient(180deg, #FF6B57 0%, #C2410C 100%);
-    }
+    .bar { flex: 1; }
 
     .split-row { display: flex; gap: 28px; align-items: stretch; }
     .split-col { flex: 1; }
 
-    /* Layer transisi katalog bersama (z-index: 40, warna palet Format 4) */
+    /* Layer transisi katalog bersama (z-index: 40, warna palet baru Format 4) */
     #spill-layer {
       position: absolute;
       inset: 0;
@@ -172,7 +181,7 @@
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, #FF6B57 0%, #C2410C 60%, #0D2142 100%);
+      background: linear-gradient(180deg, #FF9B77 0%, #F15A3A 40%, #6D261F 76%, #1A0C12 100%);
       will-change: clip-path, opacity;
     }
     #iris-ring {
@@ -184,8 +193,10 @@
       margin-left: -450px;
       margin-top: -450px;
       border-radius: 50%;
-      border: 14px solid rgba(56, 189, 248, 0.92);
-      box-shadow: 0 0 70px rgba(56, 189, 248, 0.65), inset 0 0 40px rgba(255, 107, 87, 0.35);
+      border: 14px solid rgba(255, 226, 210, 0.88);
+      box-shadow:
+        0 0 80px rgba(241, 90, 58, 0.72),
+        inset 0 0 46px rgba(255, 155, 119, 0.45);
       z-index: 40;
       visibility: hidden;
       opacity: 0;
@@ -203,117 +214,132 @@
       position: absolute;
       top: 96px;
       right: 84px;
-      font-size: 24px;
-      font-weight: 700;
+      font-family: var(--f4-font-mono);
+      font-size: 22px;
+      font-weight: 600;
       letter-spacing: 0.22em;
-      color: rgba(241, 245, 249, 0.28);
+      color: rgba(255, 226, 210, 0.34);
     }
     .hud-source {
       position: absolute;
       left: 80px;
       bottom: 120px;
-      font-size: 24px;
+      font-family: var(--f4-font-mono);
+      font-size: 22px;
       font-weight: 500;
-      color: rgba(203, 213, 225, 0.62);
+      color: rgba(255, 226, 210, 0.62);
     }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="format4-katalog-bersama" data-width="1080" data-height="1920" data-fps="30" data-duration="8.0">
+  <div id="stage" class="f4-bg-mesh" data-composition-id="format4-katalog-bersama" data-width="1080" data-height="1920" data-fps="30" data-duration="8.0">
     <div id="bg-far">
-      <div class="grid-90" id="bg-grid"></div>
-      <div class="glow-radial" id="bg-glow"></div>
-      <div class="vignette"></div>
+      <div class="grid-90 f4-bg-grid" id="bg-grid"></div>
+      <div class="glow-radial f4-glow-radial" id="bg-glow"></div>
+      <div class="f4-glass-orb bg-orb-1"></div>
+      <div class="f4-glass-orb bg-orb-2"></div>
+      <div class="vignette f4-bg-vignette"></div>
     </div>
 
     <!-- Adegan 1: kartu_atas_teks_bawah -->
-    <section id="beat-1" class="beat">
+    <section id="beat-1" class="beat f4-bg-mesh">
+      <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="justify-content: flex-start; padding-top: 260px;">
-        <div class="card">
+        <div class="f4-glass-card card">
           <div class="eyebrow">Pengeluaran Harian</div>
-          <div class="big-num">Rp20.000</div>
-          <div class="bars">
-            <div class="bar" style="height: 36%;"></div>
-            <div class="bar" style="height: 48%;"></div>
-            <div class="bar" style="height: 42%;"></div>
-            <div class="bar" style="height: 55%;"></div>
-            <div class="bar accent" style="height: 68%;"></div>
+          <div class="big-num"><span class="f4-text-gradient">Rp20.000</span></div>
+          <div class="f4-glass-illus bars-wrap">
+            <div class="bars">
+              <div class="bar f4-glass-bar" style="height: 36%;"></div>
+              <div class="bar f4-glass-bar" style="height: 48%;"></div>
+              <div class="bar f4-glass-bar" style="height: 42%;"></div>
+              <div class="bar f4-glass-bar" style="height: 55%;"></div>
+              <div class="bar f4-glass-bar f4-glass-bar--accent" style="height: 68%;"></div>
+            </div>
           </div>
-          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+          <span class="f4-glass-pill source-pill">Contoh ilustrasi, bukan data survei</span>
         </div>
         <div>
-          <div class="headline">Jajan kecil terasa ringan tiap hari</div>
+          <div class="headline">Jajan kecil terasa <em>ringan</em> tiap hari</div>
           <div class="subtext">Namun angkanya terus berjalan diam-diam.</div>
         </div>
       </div>
     </section>
 
     <!-- Adegan 2 (dua separuh DOM untuk split_curtain dari katalog bersama) -->
-    <section id="beat-2-left" class="beat">
+    <section id="beat-2-left" class="beat f4-bg-mesh">
+      <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 320px;">
         <div>
-          <div class="headline">Dalam sebulan langsung terasa besar</div>
+          <div class="headline">Dalam sebulan langsung terasa <em>besar</em></div>
           <div class="subtext">Hitungannya 20 hari kerja tanpa jeda.</div>
         </div>
-        <div class="card card-coral">
+        <div class="f4-glass-card f4-glass-card--accent card">
           <div class="eyebrow">Akumulasi 20 Hari</div>
           <div class="big-num coral">Rp400.000</div>
-          <div class="bars">
-            <div class="bar" style="height: 30%;"></div>
-            <div class="bar" style="height: 46%;"></div>
-            <div class="bar" style="height: 62%;"></div>
-            <div class="bar" style="height: 78%;"></div>
-            <div class="bar accent" style="height: 94%;"></div>
+          <div class="f4-glass-illus bars-wrap">
+            <div class="bars">
+              <div class="bar f4-glass-bar" style="height: 30%;"></div>
+              <div class="bar f4-glass-bar" style="height: 46%;"></div>
+              <div class="bar f4-glass-bar" style="height: 62%;"></div>
+              <div class="bar f4-glass-bar" style="height: 78%;"></div>
+              <div class="bar f4-glass-bar f4-glass-bar--accent" style="height: 94%;"></div>
+            </div>
           </div>
-          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+          <span class="f4-glass-pill source-pill">Contoh ilustrasi, bukan data survei</span>
         </div>
       </div>
     </section>
-    <section id="beat-2-right" class="beat">
+    <section id="beat-2-right" class="beat f4-bg-mesh">
+      <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="justify-content: flex-end; padding-bottom: 320px;">
         <div>
-          <div class="headline">Dalam sebulan langsung terasa besar</div>
+          <div class="headline">Dalam sebulan langsung terasa <em>besar</em></div>
           <div class="subtext">Hitungannya 20 hari kerja tanpa jeda.</div>
         </div>
-        <div class="card card-coral">
+        <div class="f4-glass-card f4-glass-card--accent card">
           <div class="eyebrow">Akumulasi 20 Hari</div>
           <div class="big-num coral">Rp400.000</div>
-          <div class="bars">
-            <div class="bar" style="height: 30%;"></div>
-            <div class="bar" style="height: 46%;"></div>
-            <div class="bar" style="height: 62%;"></div>
-            <div class="bar" style="height: 78%;"></div>
-            <div class="bar accent" style="height: 94%;"></div>
+          <div class="f4-glass-illus bars-wrap">
+            <div class="bars">
+              <div class="bar f4-glass-bar" style="height: 30%;"></div>
+              <div class="bar f4-glass-bar" style="height: 46%;"></div>
+              <div class="bar f4-glass-bar" style="height: 62%;"></div>
+              <div class="bar f4-glass-bar" style="height: 78%;"></div>
+              <div class="bar f4-glass-bar f4-glass-bar--accent" style="height: 94%;"></div>
+            </div>
           </div>
-          <span class="source-pill">Contoh ilustrasi, bukan data survei</span>
+          <span class="f4-glass-pill source-pill">Contoh ilustrasi, bukan data survei</span>
         </div>
       </div>
     </section>
 
     <!-- Adegan 3: angka_tengah -->
-    <section id="beat-3" class="beat">
+    <section id="beat-3" class="beat f4-bg-mesh">
+      <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner" style="align-items: center; text-align: center;">
-        <div class="card" style="width: 100%; padding: 80px 56px;">
+        <div class="f4-glass-card f4-glass-card--accent card" style="width: 100%; padding: 80px 56px; display: flex; flex-direction: column; align-items: center;">
           <div class="eyebrow">Terkumpul 12 Bulan</div>
-          <div class="big-num xl">Rp4.800.000</div>
+          <div class="big-num xl"><span class="f4-text-gradient">Rp4.800.000</span></div>
           <div class="subtext" style="margin-top: 28px;">Dua puluh ribu per hari menjadi dana darurat utuh.</div>
-          <span class="source-pill" style="align-self: center;">Contoh ilustrasi, bukan data survei</span>
+          <span class="f4-glass-pill source-pill" style="align-self: center;">Contoh ilustrasi, bukan data survei</span>
         </div>
       </div>
     </section>
 
     <!-- Adegan 4: split_data_teks -->
-    <section id="beat-4" class="beat">
+    <section id="beat-4" class="beat f4-bg-mesh">
+      <div class="beat-grid-overlay f4-bg-grid"></div>
       <div class="beat-inner">
-        <div class="split-row">
-          <div class="split-col card card-coral" style="display: flex; flex-direction: column; justify-content: center;">
+        <div class="f4-glass-grid split-row" style="grid-template-columns: 1fr 1fr; display: grid;">
+          <div class="split-col f4-glass-card f4-glass-card--accent card" style="display: flex; flex-direction: column; justify-content: center;">
             <div class="eyebrow">Target 2 Tahun</div>
-            <div class="big-num coral" style="font-size: 76px;">Rp9.600.000</div>
-            <span class="source-pill" style="font-size: 20px; padding: 10px 18px;">Contoh ilustrasi</span>
+            <div class="big-num coral" style="font-size: 64px;">Rp9.600.000</div>
+            <span class="f4-glass-pill source-pill" style="font-size: 18px; padding: 10px 18px;">Contoh ilustrasi</span>
           </div>
-          <div class="split-col" style="display: flex; flex-direction: column; justify-content: center; padding-left: 12px;">
-            <div class="headline" style="font-size: 54px;">Disiplin kecil memberi bantalan nyata</div>
-            <div class="subtext" style="font-size: 32px;">Mulai dari angka yang paling mudah dijaga hari ini.</div>
+          <div class="split-col f4-glass-card card" style="display: flex; flex-direction: column; justify-content: center;">
+            <div class="headline" style="font-size: 50px;">Disiplin kecil memberi <em>bantalan</em> nyata</div>
+            <div class="subtext" style="font-size: 30px;">Mulai dari angka yang paling mudah dijaga hari ini.</div>
           </div>
         </div>
       </div>
@@ -346,7 +372,6 @@
     tl.fromTo("#bg-glow", { scale: 0.96, opacity: 0.72 }, { scale: 1.06, opacity: 0.95, duration: f(120), ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
 
     // Transisi 1 katalog bersama (frame 50..62, 12f): spill_wipe
-    // Beat 2 tampil penuh di belakang (left+right keduanya aktif di frame 56)
     spillWipe(tl, "#beat-1", ["#beat-2-left", "#beat-2-right"], "#spill-layer", f(50), f(12));
 
     // Transisi 2 katalog bersama (frame 112..121, 9f): split_curtain dua separuh DOM

@@ -92,3 +92,15 @@ teks terang kontras tinggi, kartu #12233F. Variasi antar beat
 datang dari infografis hidupnya, bukan pergantian background.
 Aturan gaya ini mengikuti bukti itu; satu background dongker
 gradient sepanjang video adalah ciri Format 4, bukan kekurangan.
+
+## Pembaruan identitas visual & Liquid Glass UI (keputusan Adryan 1 Jan 2027)
+
+Identitas visual Format 4 diperbaiki menggantikan tema biru dongker sebelumnya, dengan rujukan resmi di `styles/format-4/assets/format4-brand-sheet.html` dan token reusable di `styles/format-4/kit/format4-theme.css`:
+
+- **Palet resmi**: `#1A0C12` (Obsidian Base), `#6D261F` (Burnt Crimson), `#F15A3A` (Signal Coral), `#FF9B77` (Warm Peach), `#FFE2D2` (Cream Highlight) di atas latar mesh radial glow hangat `.f4-bg-mesh` + grid `90px` halus beraksen liquid glass.
+- **Tipografi 3 font**:
+  - Utama: `Helvetica Neue` (Regular 400, Medium 500, Semibold 600) — catatan lisensi komersial; fallback sistem aman tersedia.
+  - Pendamping 01: `Instrument Serif` (italic, SIL OFL 1.1) untuk aksen editorial/penekanan kata kunci.
+  - Pendamping 02: `JetBrains Mono` (`tabular-nums`, SIL OFL 1.1) untuk angka Rupiah, kode hex, metrik, dan label sumber.
+- **Aturan wajib Liquid Glass UI**: setiap **grid** dan **ilustrasi/diagram** yang muncul di Format 4 wajib memiliki aksen **liquid glass** berbasis 6 prinsip (`Transparency`, `Blur`, `Depth`, `Light`, `Layering`, `Motion`).
+

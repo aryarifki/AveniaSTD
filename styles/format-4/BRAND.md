@@ -16,56 +16,52 @@ identitas baru yang dikarang di sini.
 - **Janji visual**: data digambar sebagai adegan dinamis, bukan slide
   statis; angka konsisten dan bisa diaudit.
 
-## Palet dan peran
+## Palet dan peran (pembaruan 1 Jan 2027)
 
-| Warna | Peran | Larangan |
-|---|---|---|
-| `linear-gradient(160deg,#0D2142,#0A1834 / #0A1628,#06101F)` | satu latar dongker tetap sepanjang video | dilarang berganti background per beat; dilarang pustaka latar per beat |
-| `rgba(56,189,248,0.10)` | grid data halus `90px`, bergeser pelan | dilarang jadi warna teks |
-| glow radial biru | cahaya bernapas di latar | dilarang jadi aksen utama per beat |
-| `#12233F` | kartu panggung angka/diagram | dilarang jadi latar penuh |
-| coral | satu aksen per beat | lebih dari satu aksen coral dominan dilarang |
-| kuning koin | aksen nilai uang | bukan warna teks badan |
-| teks terang | kontras tinggi di atas dongker | bukan teks gelap di atas dongker |
+Palet resmi Format 4 mengikuti referensi brand sheet `styles/format-4/assets/format4-brand-sheet.html` dan token CSS di `styles/format-4/kit/format4-theme.css` (menggantikan tema biru dongker `#0D2142` / `#12233F` sebelumnya):
 
-README gaya juga menyebut "latar hijau tua dalam #0c2b26, aksen kuning
-koin, krem, satu aksen coral" sebagai ciri pilot tahap 1; seksi
-"Koreksi background" (31 Des 2026) menetapkan dongker gradient sebagai
-aturan yang berlaku. Dua catatan itu dibiarkan apa adanya di README
-gaya; yang mengikat adalah aturan koreksi.
+| Warna | Kode | Peran | Larangan |
+|---|---|---|---|
+| Obsidian Base | `#1A0C12` | dasar latar gelap, kedalaman bayangan, kontras pinggir | dilarang jadi warna teks di atas latar gelap |
+| Burnt Crimson | `#6D261F` | midtone mesh latar & bayangan hangat kaca | dilarang jadi warna teks badan utama |
+| Signal Coral | `#F15A3A` | aksen utama, highlight data, batas kartu penting | maksimal satu elemen coral dominan per beat |
+| Warm Peach | `#FF9B77` | gradien cahaya, label eyebrow, aksen sekunder | bukan latar penuh tanpa kedalaman gelap |
+| Cream Highlight | `#FFE2D2` | teks utama kontras tinggi & pantulan spekular kaca | dilarang jadi latar blok solid terang penuh |
 
-## Tipografi
+- **Latar resmi**: `.f4-bg-mesh` (radial glow hangat `#1A0C12 → #6D261F → #F15A3A → #FF9B77`), tetap sepanjang video, ditambah grid `90px` halus beraksen liquid glass (`.f4-bg-grid`) dan vignette hangat (`.f4-bg-vignette`).
 
-- **Custom font**: belum dipilih (antrean perkaya vonis Adryan 30 Des
-  2026); masuk hanya dengan lisensi tercatat per berkas.
-- Angka: format Indonesia dengan titik ribuan (`Rp4.800.000`), ukuran
-  besar, satu angka utama per beat.
-- Font bersama `assets/fonts/` belum ditetapkan untuk format ini.
+## Tipografi (3 font)
 
-## Sistem visual
+- **Font utama**: `Helvetica Neue` (Regular `400`, Medium `500`, Semibold `600`) untuk judul, subjudul, dan teks badan. *Catatan lisensi*: komersial — bila berkas `.woff2` berlisensi belum tersedia di repo, gunakan CSS stack fallback (`Inter`, `-apple-system`, `Segoe UI`, `Arial`).
+- **Pendamping 01 (Editorial Accent)**: `Instrument Serif` (*italic*, SIL OFL 1.1) untuk penekanan kata kunci emosional dan simpulan reflektif di dalam headline.
+- **Pendamping 02 (Data & Tabular)**: `JetBrains Mono` (`tabular-nums`, SIL OFL 1.1) untuk angka Rupiah format Indonesia (`Rp4.800.000`), kode hex, metrik, sumbu grafik, dan label sumber agar sejajar presisi saat bergerak.
 
-- Grid data halus `90px`, glow radial biru bernapas, titik data
-  paralaks berdrift lambat, scrim dongker dan vignette supaya teks
-  tetap kontras tinggi.
+## Sistem visual & Liquid Glass UI (Wajib)
+
+**Aturan wajib**: setiap **grid** dan **ilustrasi/diagram** yang muncul di Format 4 wajib memiliki aksen **liquid glass** (mengikuti 6 prinsip di `format4-brand-sheet.html`):
+
+1. **Transparency** — permukaan berlapis tembus pandang dengan tepi spekular tipis (`rgba(255,226,210,0.34)`).
+2. **Blur** — pemisahan visual jelas lewat `backdrop-filter: blur(22px) saturate(145%)` (`.f4-glass-card`, `.f4-glass-pill`).
+3. **Depth** — hierarki bidang lewat inset highlight (`inset 0 1.5px 0 rgba(255,226,210,0.48)`) dan bayangan hangat.
+4. **Light** — pantulan sudut, kilau diagonal tipis, dan aksen bola kaca spekular (`.f4-glass-orb`) dengan kaustik coral.
+5. **Layering** — plat kaca bertumpuk/tumpang tindih (`.f4-glass-plate`), badge nomor bulat (`.f4-glass-badge-num`), dan batang data kaca (`.f4-glass-bar`).
+6. **Motion** — transisi halus natural mengikuti easing liquid (`cubic-bezier(0.22, 1, 0.36, 1)`) atau kurva GSAP bersih.
+
 - Zona aman teks: `x = 80..1000`, `y = 140..1650`.
-- Variasi antar beat datang dari infografis hidupnya, bukan
-  pergantian background.
-- Label "Contoh ilustrasi, bukan data survei" wajib tampil di segmen
-  data.
+- Variasi antar beat datang dari infografis hidupnya, bukan pergantian background.
+- Label "Contoh ilustrasi, bukan data survei" wajib tampil di segmen data.
 
 ## Diagram hidup per beat
 
-- Batang hari/bulan masuk stagger `2–4 frame`.
-- Garis akumulasi naik; toples terisi 12 lapisan; penghitung angka
-  bergerak lalu berhenti di nilai final.
+- Batang hari/bulan kaca (`.f4-glass-bar`) masuk stagger `2–4 frame`.
+- Garis akumulasi naik; toples terisi 12 lapisan; penghitung angka (`JetBrains Mono`, `tabular-nums`) bergerak lalu berhenti di nilai final.
 - Minimal 1 beat diam `>= 45 frame` sesudah angka final.
-- Contoh angka pilot: Rp20.000/hari x 20 hari = Rp400.000/bulan x 12
-  = Rp4.800.000/tahun.
+- Contoh angka pilot: Rp20.000/hari x 20 hari = Rp400.000/bulan x 12 = Rp4.800.000/tahun.
 
 ## HUD dan elemen jangkar
 
-- HUD tetap: label sumber dan label kanal bila ada, `parallax = 0.0`.
-- `anchor_element.wujud`: kartu data `#12233F` atau glow radial.
+- HUD tetap: label sumber (`.f4-glass-pill`) dan label kanal bila ada, `parallax = 0.0`.
+- `anchor_element.wujud`: kartu data liquid glass (`.f4-glass-card`) atau glow radial hangat.
 - Tidak memakai barcode atau label tepi vertikal Format 2.
 
 ## Zona, transisi, aksen
