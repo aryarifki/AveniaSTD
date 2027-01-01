@@ -1,9 +1,22 @@
 # Registri SFX
 
-Berkas sintesis lama bebas lisensi dari pustaka Wealthnest
-(`video/public/sfx/`), tercatat di KATALOG-SFX sebagai sintesis
-lama bebas lisensi. Dipakai atas aturan audio otomatis Adryan
-31 Desember 2026, titik pakai per beat dicatat di manifest episode.
+Sepuluh berkas SFX utama bersama di `assets/sfx/` (ditetapkan Adryan
+1 Januari 2027, menggantikan 6 berkas sintesis lama yang sudah dihapus).
+Dipakai atas aturan audio otomatis Adryan 31 Desember 2026, titik pakai
+per beat dicatat di manifest episode.
 
-whoosh.wav transisi, pop.wav elemen masuk, ding.wav kata kunci,
-koin.wav angka uang, klik.wav CTA, naik.wav data naik.
+**Peringatan lisensi**: lisensi 10 berkas SFX baru ini **belum terverifikasi**
+— wajib diverifikasi sebelum distribusi/publikasi komersial.
+
+Daftar berkas dan peran utama:
+- `flash-whoosh.wav` — transisi
+- `button-scrolling.wav` — elemen masuk
+- `iphone-notification.wav` — kata kunci / notifikasi
+- `digital-counting.wav` — angka uang / hitung data
+- `mouse-click.wav` — CTA / klik antarmuka
+- `free-sfx-vol1-riser-metallic.wav` — data naik / build-up
+- `camera-charging.wav` — pengisian / fokus kamera
+- `mechanical-keyboard.wav` — ketikan / input teks
+- `latex-glove-stretch.wav` — tarikan / tegangan fisik
+- `lens-adjustment.wav` — penyesuaian fokus / bidik lensa
+

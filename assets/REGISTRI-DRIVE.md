@@ -18,15 +18,22 @@ Keputusan Adryan 31 Des 2026: aset biner dan master di Google Drive folder BARU 
 | jakarta-700.woff2 | aset bersama | lihat README folder aset | 27348 | 153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79 | AveniaSTD/ | terunggah 2026-12-31 |
 | jakarta-800.woff2 | aset bersama | lihat README folder aset | 27348 | 153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79 | AveniaSTD/ | terunggah 2026-12-31 |
 | playfair-700i.woff2 | aset bersama | lihat README folder aset | 23196 | de2f4041e7ef84f418bd0144484e521e8df849aff47762230c981704b9661877 | AveniaSTD/ | terunggah 2026-12-31 |
-| ding.wav | aset bersama | lihat README folder aset | 79424 | 6e83314c4dc70bd1a4b66c7f06f95e43c3f02fc1a6c1b7c5f1bcc0fd39ed1ff5 | AveniaSTD/ | terunggah 2026-12-31 |
-| klik.wav | aset bersama | lihat README folder aset | 5336 | dbd291b9e14578f5b1ec817c44c57199f929f89dc82044188ee5a1d9df539c01 | AveniaSTD/ | terunggah 2026-12-31 |
-| koin.wav | aset bersama | lihat README folder aset | 34442 | e3f8e78d30db6098dd1c1e084023af966a7f05f292cf645dcbc4dca2f3ecc5ef | AveniaSTD/ | terunggah 2026-12-31 |
-| naik.wav | aset bersama | lihat README folder aset | 48554 | c53038f51bd257aa633feb7ec7f82428aa538f9b387706afe81d2ed7400e8ddf | AveniaSTD/ | terunggah 2026-12-31 |
-| pop.wav | aset bersama | lihat README folder aset | 11510 | 09f2e639cecd37b9d5826a612714b9bc74398db0a3548a9473dcf755d5c54ae2 | AveniaSTD/ | terunggah 2026-12-31 |
-| whoosh.wav | aset bersama | lihat README folder aset | 39734 | 3f753bc7582a56fde50202f4c59adc43c3d9e46c7d78e2d5dac3202602f4e06c | AveniaSTD/ | terunggah 2026-12-31 |
+| free-sfx-vol1-riser-metallic.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| button-scrolling.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| camera-charging.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| mechanical-keyboard.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| mouse-click.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| latex-glove-stretch.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| flash-whoosh.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| lens-adjustment.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| digital-counting.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
+| iphone-notification.wav | aset bersama | belum terverifikasi (lihat assets/sfx/README.md) | — | — | AveniaSTD/ | antre sinkron |
 | diskon-bukan-berarti-hemat.mp4 | master siap unggah | milik sendiri | 9197207 | 086acfe7ac5fd89abe737586c505878ec5dbe2343dc895c12759a949fe3c6b6e | AveniaSTD/ | terunggah 2026-12-31 |
 | gaji-naik-gaya-ikut-naik.mp4 | master siap unggah | milik sendiri | 15169149 | c5089a564df36f05207fce83033e4d5c86b879d64a2a29c283c96df4d21e651e | AveniaSTD/ | terunggah 2026-12-31 |
 | langganan-kecil-tagihan-besar.mp4 | master siap unggah | milik sendiri | 12443903 | a0b08f8755decb264db944df33fbdccadea67611c336ca8378beec5bdde17809 | AveniaSTD/ | terunggah 2026-12-31 |
 | video-investor-paradox-format4-v1.mp4 | master Jaritangan Format 4 ep36 | milik sendiri | 11847123 | cab8c9164b8b114f84f491be36a51e14d526b7fa8bfa6f93537ae8290115f297 | AveniaSTD/ | terunggah 2026-12-31 |
 
 Sinkron 31 Des 2026 malam: folder Drive `AveniaSTD` dibuat baru di root, 33 berkas terverifikasi di dalamnya (23 berkas registri di atas + sampul/metadata tiga master siap-unggah + VO final, sampul, dan storyboard Investor Paradox). Folder Vexy dan Wealthnest tidak disentuh untuk unggahan ini. Sesudah verifikasi, folder contoh gaya lokal `your_files/master-tahap1`, `your_files/pilot-tahap1`, dan `your_files/siap-unggah` dihapus atas perintah Adryan 31 Des 2026.
+
+Pembaruan 1 Jan 2027: 6 berkas SFX sintesis lama dikeluarkan dari registri aktif dan diganti 10 berkas SFX utama baru (`antre sinkron`; ukuran dan sha256 diisi saat sinkron; lisensi SFX baru belum terverifikasi).
+
