@@ -44,37 +44,36 @@
   --f4-font-editorial: "Instrument Serif", "Playfair Display", Georgia, serif;
   --f4-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Liquid Glass Tokens (kontras WCAG: lapisan obsidian >= 70% di balik sheen) */
+  /* Liquid Glass Tokens */
   --f4-glass-blur: blur(22px) saturate(145%);
   --f4-glass-blur-soft: blur(14px) saturate(130%);
-  --f4-glass-obsidian-scrim: rgba(26, 12, 18, 0.78);
   --f4-glass-surface: linear-gradient(
     145deg,
-    rgba(26, 12, 18, 0.78) 0%,
-    rgba(36, 16, 20, 0.80) 45%,
-    rgba(52, 20, 22, 0.82) 78%,
-    rgba(26, 12, 18, 0.88) 100%
+    rgba(255, 226, 210, 0.16) 0%,
+    rgba(255, 155, 119, 0.08) 38%,
+    rgba(109, 38, 31, 0.16) 72%,
+    rgba(26, 12, 18, 0.34) 100%
   );
   --f4-glass-surface-strong: linear-gradient(
     145deg,
-    rgba(26, 12, 18, 0.80) 0%,
-    rgba(58, 22, 20, 0.82) 48%,
-    rgba(68, 24, 21, 0.84) 78%,
-    rgba(26, 12, 18, 0.90) 100%
+    rgba(255, 226, 210, 0.22) 0%,
+    rgba(241, 90, 58, 0.14) 42%,
+    rgba(109, 38, 31, 0.24) 76%,
+    rgba(26, 12, 18, 0.42) 100%
   );
   --f4-glass-border: rgba(255, 226, 210, 0.34);
-  --f4-glass-border-accent: rgba(241, 90, 58, 0.72);
+  --f4-glass-border-accent: rgba(241, 90, 58, 0.56);
   --f4-glass-shadow:
-    0 24px 56px rgba(10, 4, 7, 0.56),
-    0 6px 20px rgba(109, 38, 31, 0.28),
-    inset 0 1.5px 0 rgba(255, 226, 210, 0.42),
-    inset 0 -1px 0 rgba(241, 90, 58, 0.26),
-    inset 1px 0 0 rgba(255, 226, 210, 0.14);
+    0 24px 56px rgba(10, 4, 7, 0.52),
+    0 6px 20px rgba(109, 38, 31, 0.26),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.48),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.22),
+    inset 1px 0 0 rgba(255, 226, 210, 0.16);
   --f4-glass-shadow-accent:
-    0 24px 56px rgba(10, 4, 7, 0.60),
-    0 0 36px rgba(241, 90, 58, 0.24),
-    inset 0 1.5px 0 rgba(255, 226, 210, 0.52),
-    inset 0 -1px 0 rgba(241, 90, 58, 0.48);
+    0 24px 56px rgba(10, 4, 7, 0.56),
+    0 0 36px rgba(241, 90, 58, 0.22),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.62),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.45);
 
   /* Motion */
   --f4-ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
@@ -85,29 +84,16 @@
 
 /* ==========================================================================
    1. Warm Glowing Mesh Background (Format 4 Signature)
-      Glow terang digeser ke tepi/sudut agar zona teks tengah tetap gelap kontras.
    ========================================================================== */
 
 .f4-bg-mesh {
   background-color: var(--f4-obsidian);
   background-image:
-    radial-gradient(48% 42% at 6% 94%, rgba(255, 155, 119, 0.62) 0%, rgba(241, 90, 58, 0.44) 30%, rgba(109, 38, 31, 0.22) 60%, transparent 86%),
-    radial-gradient(42% 38% at 96% 88%, rgba(241, 90, 58, 0.42) 0%, rgba(109, 38, 31, 0.20) 52%, transparent 82%),
-    radial-gradient(72% 62% at 50% 42%, rgba(26, 12, 18, 0.92) 0%, rgba(26, 12, 18, 0.72) 55%, transparent 88%),
-    radial-gradient(64% 52% at 88% 12%, rgba(26, 12, 18, 0.96) 0%, rgba(109, 38, 31, 0.32) 52%, transparent 86%),
-    linear-gradient(155deg, #1A0C12 0%, #2B1015 36%, #4A1B1A 70%, #1A0C12 100%);
-}
-
-/* Scrim obsidian opsional di belakang blok teks yang menempel langsung di atas mesh */
-.f4-text-scrim {
-  background: radial-gradient(
-    ellipse 85% 75% at 50% 50%,
-    rgba(26, 12, 18, 0.80) 0%,
-    rgba(26, 12, 18, 0.56) 58%,
-    rgba(26, 12, 18, 0) 100%
-  );
-  border-radius: var(--f4-radius-card);
-  padding: 20px 28px;
+    radial-gradient(65% 58% at 14% 72%, rgba(255, 155, 119, 0.82) 0%, rgba(241, 90, 58, 0.58) 28%, rgba(109, 38, 31, 0.24) 62%, transparent 86%),
+    radial-gradient(52% 46% at 6% 42%, rgba(241, 90, 58, 0.64) 0%, rgba(109, 38, 31, 0.26) 52%, transparent 82%),
+    radial-gradient(68% 60% at 86% 18%, rgba(26, 12, 18, 0.96) 0%, rgba(109, 38, 31, 0.42) 48%, transparent 85%),
+    radial-gradient(45% 40% at 54% 88%, rgba(255, 226, 210, 0.22) 0%, transparent 70%),
+    linear-gradient(155deg, #1A0C12 0%, #3A1617 34%, #6D261F 66%, #1A0C12 100%);
 }
 
 /* Subtle 90px Liquid Glass Data Grid */
@@ -120,14 +106,14 @@
 }
 
 .f4-bg-vignette {
-  background: radial-gradient(circle at 46% 48%, transparent 38%, rgba(26, 12, 18, 0.72) 100%);
+  background: radial-gradient(circle at 46% 48%, transparent 38%, rgba(26, 12, 18, 0.68) 100%);
 }
 
 .f4-glow-radial {
   background: radial-gradient(
     circle,
-    rgba(255, 155, 119, 0.22) 0%,
-    rgba(241, 90, 58, 0.16) 32%,
+    rgba(255, 155, 119, 0.34) 0%,
+    rgba(241, 90, 58, 0.22) 32%,
     rgba(109, 38, 31, 0.08) 58%,
     rgba(26, 12, 18, 0) 76%
   );
@@ -154,71 +140,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Gradient teks khusus angka/headline besar di atas obsidian/kaca gelap */
 .f4-text-gradient {
-  background: linear-gradient(96deg, #FFE2D2 0%, #FFE2D2 48%, #FF9B77 100%);
+  background: linear-gradient(96deg, #FFE2D2 0%, #FF9B77 52%, #F15A3A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* Kicker / eyebrow peach — hanya sah di atas obsidian/crimson/kaca gelap >= 70% */
-.f4-kicker {
-  font-family: var(--f4-font-mono);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--f4-peach);
-}
-
-/* Teks besar coral — dilarang dipakai untuk teks kecil (< 24px) */
-.f4-text-coral-large {
-  color: var(--f4-coral);
-  font-size: max(24px, 1em);
-}
-
-/* Watermark resmi kanal Format 4 (24px, opacity 0.72) */
-.f4-watermark {
-  font-family: var(--f4-font-mono);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: rgba(255, 226, 210, 0.72);
-}
-
-/* Stempel resmi Format 4:
-   - dark : teks cream, border coral, latar kaca gelap (>= 82% obsidian)
-   - coral: teks obsidian, isian coral solid
-   - peach: teks obsidian, isian peach solid */
-.f4-stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: var(--f4-radius-pill);
-  font-family: var(--f4-font-mono);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.f4-stamp--dark {
-  color: var(--f4-cream);
-  background: rgba(26, 12, 18, 0.84);
-  border: 1.5px solid var(--f4-coral);
-  box-shadow: 0 6px 18px rgba(10, 4, 7, 0.45), inset 0 1px 0 rgba(255, 226, 210, 0.24);
-}
-
-.f4-stamp--coral {
-  color: var(--f4-obsidian);
-  background: var(--f4-coral);
-  border: 1.5px solid rgba(255, 226, 210, 0.55);
-}
-
-.f4-stamp--peach {
-  color: var(--f4-obsidian);
-  background: var(--f4-peach);
-  border: 1.5px solid rgba(26, 12, 18, 0.24);
 }
 
 /* ==========================================================================
@@ -237,30 +163,22 @@
   transition: transform 0.35s var(--f4-ease-liquid), border-color 0.35s var(--f4-ease-liquid);
 }
 
-/* Ensure card content always sits cleanly above specular pseudo-layers */
-.f4-glass-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Specular rim sweep kept tight at outer edge so interior text contrast stays >= 4.5:1 */
+/* Specular rim sweep across top-left corner */
 .f4-glass-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
   border-radius: inherit;
   background:
-    radial-gradient(90% 34% at 10% 0%, rgba(255, 226, 210, 0.10) 0%, rgba(255, 226, 210, 0.02) 48%, transparent 72%),
-    radial-gradient(70% 45% at 98% 100%, rgba(241, 90, 58, 0.12) 0%, transparent 64%);
+    radial-gradient(120% 70% at 12% 0%, rgba(255, 226, 210, 0.24) 0%, rgba(255, 226, 210, 0.02) 45%, transparent 70%),
+    radial-gradient(80% 60% at 96% 100%, rgba(241, 90, 58, 0.22) 0%, transparent 64%);
   pointer-events: none;
 }
 
-/* Subtle diagonal sheen highlight (<= 0.05 so text stays crisp) */
+/* Subtle diagonal sheen highlight */
 .f4-glass-card::after {
   content: "";
   position: absolute;
-  z-index: 0;
   top: -40%;
   left: -30%;
   width: 70%;
@@ -269,8 +187,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 226, 210, 0.05) 46%,
-    rgba(255, 226, 210, 0.015) 54%,
+    rgba(255, 226, 210, 0.08) 46%,
+    rgba(255, 226, 210, 0.02) 54%,
     transparent 100%
   );
   pointer-events: none;
@@ -289,20 +207,19 @@
   align-items: center;
   gap: 12px;
   border-radius: var(--f4-radius-pill);
-  color: var(--f4-cream);
   background: linear-gradient(
     135deg,
-    rgba(26, 12, 18, 0.80) 0%,
-    rgba(48, 18, 20, 0.82) 58%,
-    rgba(26, 12, 18, 0.88) 100%
+    rgba(255, 226, 210, 0.14) 0%,
+    rgba(109, 38, 31, 0.18) 55%,
+    rgba(26, 12, 18, 0.30) 100%
   );
   backdrop-filter: var(--f4-glass-blur-soft);
   -webkit-backdrop-filter: var(--f4-glass-blur-soft);
   border: 1.25px solid rgba(255, 226, 210, 0.36);
   box-shadow:
-    0 10px 28px rgba(10, 4, 7, 0.42),
-    inset 0 1px 0 rgba(255, 226, 210, 0.38),
-    inset 0 -1px 0 rgba(241, 90, 58, 0.22);
+    0 10px 28px rgba(10, 4, 7, 0.34),
+    inset 0 1px 0 rgba(255, 226, 210, 0.45),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.18);
 }
 
 /* Circular Numbered Badge (Reference #2 style: 01, 02, ...) */
@@ -317,11 +234,11 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--f4-cream);
-  background: radial-gradient(circle at 30% 25%, rgba(109, 38, 31, 0.88), rgba(48, 16, 18, 0.90) 60%, rgba(26, 12, 18, 0.96) 100%);
-  border: 1.5px solid rgba(241, 90, 58, 0.78);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 226, 210, 0.34), rgba(241, 90, 58, 0.24) 55%, rgba(109, 38, 31, 0.42) 100%);
+  border: 1.25px solid rgba(255, 226, 210, 0.56);
   box-shadow:
-    0 8px 20px rgba(10, 4, 7, 0.45),
-    inset 0 1.5px 2px rgba(255, 226, 210, 0.36);
+    0 8px 20px rgba(241, 90, 58, 0.28),
+    inset 0 1.5px 2px rgba(255, 226, 210, 0.65);
 }
 
 /* Grid Wrapper — enforces liquid glass accents on grid layouts */
@@ -349,18 +266,18 @@
   border-radius: var(--f4-radius-inner);
   background: linear-gradient(
     145deg,
-    rgba(26, 12, 18, 0.74) 0%,
-    rgba(42, 17, 19, 0.78) 55%,
-    rgba(26, 12, 18, 0.86) 100%
+    rgba(255, 226, 210, 0.16) 0%,
+    rgba(241, 90, 58, 0.10) 50%,
+    rgba(26, 12, 18, 0.28) 100%
   );
   backdrop-filter: var(--f4-glass-blur-soft);
   -webkit-backdrop-filter: var(--f4-glass-blur-soft);
-  border: 1.25px solid rgba(255, 226, 210, 0.32);
+  border: 1.25px solid rgba(255, 226, 210, 0.36);
   box-shadow:
-    0 18px 38px rgba(10, 4, 7, 0.48),
-    0 0 28px rgba(241, 90, 58, 0.16),
-    inset 0 1.5px 0 rgba(255, 226, 210, 0.36),
-    inset 0 -1px 0 rgba(241, 90, 58, 0.24);
+    0 18px 38px rgba(10, 4, 7, 0.42),
+    0 0 28px rgba(241, 90, 58, 0.18),
+    inset 0 1.5px 0 rgba(255, 226, 210, 0.52),
+    inset 0 -1px 0 rgba(241, 90, 58, 0.28);
   overflow: hidden;
 }
 
@@ -368,14 +285,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
-  background: radial-gradient(85% 35% at 18% 0%, rgba(255, 226, 210, 0.08) 0%, transparent 65%);
+  background: radial-gradient(90% 55% at 20% 0%, rgba(255, 226, 210, 0.28) 0%, transparent 65%);
   pointer-events: none;
-}
-
-.f4-glass-illus > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Liquid Glass Specular Orb / Bubble (Reference #2 decorative light accent) */
