@@ -1,6 +1,6 @@
 # 01-riset-naskah — Riset & naskah
 
-Kartu ide, jangkar fakta terverifikasi, brief terukur, naskah.
+Pencarian topik mandiri (marketing skills), jangkar fakta terverifikasi, brief terukur, naskah.
 Yang belum terverifikasi ditandai PERLU VERIFIKASI dan tidak naik
 naskah.
 Keluaran ke styles/format-N/artifacts/<ep>/00_plan/.

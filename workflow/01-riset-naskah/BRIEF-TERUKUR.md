@@ -79,27 +79,27 @@ bila episode memakai karakter).
 - <kriteria khas episode ini>
 ```
 
-## Contoh terisi singkat (vertikal 30 detik)
+## Contoh struktur terukur (vertikal 30 detik)
 
 - Format: `styles/format-2` (poster-kinetik) ·
   Kanal: jaritangan · Akun: instagram-jaritangan.studio ·
   Gaya: poster-kinetik (nama gaya = folder `styles/format-N/`, bukan
   nama skill; skill gayanya `poster-editorial-kinetik`)
-- Janji hook: rahasia membuat uang tidak bocor di akhir bulan.
+- Janji hook: `<satu kalimat janji hook hasil riset mandiri>`.
 - Spesifikasi: 1080x1920, 30fps, 30 detik = tepat 900 frame;
   audio 48.000 Hz = tepat 1.440.000 sampel per kanal.
 
 | Mulai | Akhir | Kalimat narasi | Kata kunci | Prinsip |
 |---|---|---|---|---|
-| 0 | 4 | Gaji baru masuk, tapi akhir bulan selalu kosong. | kosong | staging, exaggeration |
-| 4 | 11 | Masalahnya bukan penghasilanmu yang kecil. | kecil | anticipation |
-| 11 | 18 | Uang bocor lewat pengeluaran yang tidak terasa. | bocor | arcs, secondary action |
-| 18 | 25 | Pisahkan kebutuhan dan keinginan sejak hari pertama. | pertama | timing, moving hold |
-| 25 | 30 | Bukan soal seberapa besar gaji, tapi seberapa sadar mengelolanya. | mengelolanya | moving hold |
+| 0 | 4 | `<kalimat hook>` | `<kata kunci 1>` | staging, exaggeration |
+| 4 | 11 | `<kalimat premis>` | `<kata kunci 2>` | anticipation |
+| 11 | 18 | `<kalimat mekanisme>` | `<kata kunci 3>` | arcs, secondary action |
+| 18 | 25 | `<kalimat langkah>` | `<kata kunci 4>` | timing, moving hold |
+| 25 | 30 | `<kalimat simpulan>` | `<kata kunci 5>` | moving hold |
 
 - Larangan: tidak ada janji kaya, tidak ada rekomendasi produk,
   tidak ada label beat atau nomor internal di layar.
-- Aset: lingkaran oranye dan grid dibuat sendiri di HyperFrames (SVG/DOM), milik sendiri.
+- Aset: `<daftar aset & lisensi tercatat>`.
 - Verifikasi: tepat 900 frame, tepat 1.440.000 sampel, peak maks
   -1 dB, RMS antara -40 dan -10 dB, keyframe lima segmen bersih.
 
