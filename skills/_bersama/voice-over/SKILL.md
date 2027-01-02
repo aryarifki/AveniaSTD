@@ -43,7 +43,7 @@ Skill lintas format untuk seluruh produksi Voice Over di repo AveniaSTD (Format 
    - **Kloning suara dilarang** untuk kanal dan format mana pun.
    - **ElevenLabs ditolak** — jangan dipakai sebagai jalur utama, cadangan, maupun uji coba.
 3. **Gaya pengarahan studio**:
-   - Teks ucap dan catatan pengarahan dipisah (blok `### DIRECTOR'S NOTES` dan `### TRANSCRIPT` pada jalur `tools/vo-gemini.py`).
+   - Teks ucap dan catatan pengarahan dipisah (berkas terpisah lewat `--style-file` atau `--style`; `tools/vo-gemini.py` mengirim arahan gaya lewat `annotations` `speech_metadata.style` pada Interactions API, bukan ditempel di dalam teks transkrip).
    - Kata pertama VO harus sama persis dengan kalimat pertama naskah.
    - Untuk naskah berbahasa Indonesia, eja `QRIS` sebagai `"kris"` di teks ucap TTS/VO (sesuai `docs/ATURAN-TERKUNCI.md`).
 4. **Kondisi Take GAGAL**:

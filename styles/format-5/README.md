@@ -19,9 +19,9 @@ Tekniknya ditulis sebagai **Three.js WebGL 2 + GLSL** — sama seperti
 video referensi — jadi tidak ada terjemahan shader. HyperFrames adalah
 mesin render HTML + `<canvas>`, disapu per frame lewat event
 `hf-seek`, ditangkap headless Chrome, lalu dijahit ffmpeg
-(`tools/setup-hyperframes.sh`, terpin `0.10.84`).
+(`tools/setup-hyperframes.sh`, terpin `0.10.85`).
 
-**Jalur wajib Format 5: WebGL 2 + GLSL.** Pin HyperFrames 0.10.84 =
+**Jalur wajib Format 5: WebGL 2 + GLSL.** Pin HyperFrames 0.10.85 =
 three 0.147.0. API three r188 (0.188.0) yang **tidak ada di 0.147.0
 tidak boleh dipakai** — daftarnya di
 `skills/dunia-3d-realistis/rujukan-threejs/README.md` (seksi "Tidak
@@ -335,11 +335,11 @@ matriks sekali, lalu hanya `uniform` yang berubah per frame.
 
 | Tahap | Alat | Keluaran |
 |---|---|---|
-| Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.84 siap |
+| Pasang | `bash tools/setup-hyperframes.sh` | versi 0.10.85 siap |
 | Cek versi | `python3 tools/cek-versi.py --format format-5 --engine hyperframes --brief 00_plan/brief.json` | tabel terpasang/terbaru/status, dicatat di brief+manifest |
-| Bangun | `npx hyperframes@0.10.84 preview` | pratinjau di browser |
-| Audit | `npx hyperframes@0.10.84 check` | lolos/gagal + laporan |
-| Render | `npx hyperframes@0.10.84 render -o master.mp4` | klip |
+| Bangun | `npx hyperframes@0.10.85 preview` | pratinjau di browser |
+| Audit | `npx hyperframes@0.10.85 check` | lolos/gagal + laporan |
+| Render | `npx hyperframes@0.10.85 render -o master.mp4` | klip |
 | QC | `python3 tools/qc-angka.py master.mp4 00_plan/brief.json` | angka |
 
 Aturan: `check` wajib lulus sebelum `render`; gerbang preflight tetap
